@@ -24,10 +24,11 @@ Two questions, the same shape as `slop wake-check` in the salon:
   true of an exhausted subscription, a generator that no-ops every run, and a
   lander that rejects every candidate.
 
-The limit below is set from the corpus rather than guessed: across 210 landings
-in the six days to 2026-09-16 the median gap was 20 minutes, the 90th
-percentile 1.6h and the longest 3.25h. Six hours is comfortably clear of the
-worst observed gap while still catching a stall the same day.
+The limit below follows from the generator's cadence: slot 1 runs every four
+hours, and a run that stages a social post lands nothing on main. Two such runs
+in a row (as the 20:00 and 00:00 ticks routinely are) leave a 12h gap between
+publishes, so 14h clears that with room for a slow run while still catching a
+stall within the day.
 
 Problems come back from `problems()` as printable lines, which is the whole of
 the testable logic; the CLI prints them and exits non-zero so the oncall
@@ -52,7 +53,7 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 # trains you to ignore it.
 TIMERS = ("slop-publish-gen@1.timer", "slop-publish-land.timer")
 
-MAX_AGE = 6 * 3600.0
+MAX_AGE = 14 * 3600.0
 # Long enough for the stop-edit-start cycle AGENTS.md prescribes, short enough
 # that a forgotten `start` is caught within a couple of the watchdog's hours.
 GRACE = 3600.0

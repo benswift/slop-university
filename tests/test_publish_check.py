@@ -48,13 +48,19 @@ def test_healthy_pipeline_is_silent():
 
 
 def test_a_landing_inside_the_limit_passes():
-    assert found(newest_publish=ago(hours=5, minutes=55)) == []
+    assert found(newest_publish=ago(hours=13, minutes=55)) == []
+
+
+def test_two_social_post_ticks_in_a_row_pass():
+    # The nightly 20:00 and 00:00 ticks both stage social posts, so the newest
+    # publish is 16:10 when the 04:10 candidate is still landing.
+    assert found(newest_publish=ago(hours=12, minutes=5)) == []
 
 
 def test_a_stalled_pipeline_is_reported():
-    result = found(newest_publish=ago(hours=7))
+    result = found(newest_publish=ago(hours=15))
     assert len(result) == 1
-    assert "nothing has landed for 7.0h" in result[0]
+    assert "nothing has landed for 15.0h" in result[0]
 
 
 def test_a_stopped_timer_past_grace_is_reported():
