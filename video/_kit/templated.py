@@ -143,10 +143,15 @@ def cuts(slug: str) -> dict[str, str]:
         (html, f"{slug}-{html.stem}")
         for html in sorted((proj / "compositions").glob("*.html"))
     ]
-    return {
-        re.search(r'data-aspect="(\w+)"', html.read_text())[1]: name
-        for html, name in htmls
-    }
+    return {aspect(html): name for html, name in htmls}
+
+
+def aspect(html: Path) -> str:
+    """The orientation a composition declares in its data-aspect attribute."""
+    found = re.search(r'data-aspect="(\w+)"', html.read_text())
+    if found is None:
+        raise ValueError(f"{html} declares no data-aspect")
+    return found[1]
 
 
 def slugify(title: str) -> str:

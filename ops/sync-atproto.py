@@ -513,8 +513,9 @@ def sync_documents(
         # A document goes out with its cover or waits for the next run: the
         # reconcile never adds a cover to a record that was written without one.
         covers_spent = False
-        for i, (action, _, eid, record) in enumerate(batch):
-            if action != "delete" and "coverImage" not in record:
+        for i, (_, _, eid, record) in enumerate(batch):
+            # A delete carries neither an id nor a record.
+            if eid is not None and record is not None and "coverImage" not in record:
                 if not pds.can_upload():
                     batch, covers_spent = batch[:i], True
                     break

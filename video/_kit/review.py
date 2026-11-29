@@ -848,7 +848,7 @@ def review(vid: str, offline: bool) -> dict:
     proj = VIDEO / vid
     timing = json.loads((proj / "timing.json").read_text())
     spec = json.loads((proj / "spec.json").read_text())
-    checks = {}
+    checks: dict[str, dict] = {}
     for name, run in CHECKS.items():
         if name == "transcript" and offline:
             checks[name] = {"ran": False, "findings": []}
