@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime as dt
 import importlib.util
+import itertools
 from pathlib import Path
 
 import pytest
@@ -27,6 +28,7 @@ SPEC.loader.exec_module(publish_check)
 
 NOW = dt.datetime(2026, 9, 16, 12, 0, tzinfo=dt.UTC)
 ARMED = {"slop-publish-gen@1.timer": None, "slop-publish-land.timer": None}
+LIMIT = 14 * 3600.0
 
 
 def ago(**kwargs: float) -> dt.datetime:
@@ -38,6 +40,7 @@ def found(**overrides) -> list[str]:
         "now": NOW,
         "newest_publish": ago(minutes=20),
         "stopped_for": ARMED,
+        "max_age": LIMIT,
     }
     kwargs.update(overrides)
     return publish_check.problems(**kwargs)
@@ -49,12 +52,6 @@ def test_healthy_pipeline_is_silent():
 
 def test_a_landing_inside_the_limit_passes():
     assert found(newest_publish=ago(hours=13, minutes=55)) == []
-
-
-def test_two_social_post_ticks_in_a_row_pass():
-    # The nightly 20:00 and 00:00 ticks both stage social posts, so the newest
-    # publish is 16:10 when the 04:10 candidate is still landing.
-    assert found(newest_publish=ago(hours=12, minutes=5)) == []
 
 
 def test_a_stalled_pipeline_is_reported():
@@ -124,6 +121,54 @@ def test_an_empty_corpus_still_reports_a_stopped_timer():
         },
     )
     assert len(result) == 2
+
+
+def every(hours: float, count: int = 12) -> list[dt.datetime]:
+    return [NOW + dt.timedelta(hours=hours * i) for i in range(count)]
+
+
+def test_a_four_hourly_generator_allows_three_ticks_plus_slack():
+    # Land at 16:00, social posts at 20:00 and 00:00, land again from 04:00.
+    assert publish_check.stall_limit(every(4)) == 14 * 3600
+
+
+def test_the_limit_follows_a_cadence_change():
+    assert publish_check.stall_limit(every(1)) == 5 * 3600
+
+
+def test_an_uneven_schedule_is_sized_by_its_widest_span():
+    # 08:00, 12:00, 16:00 and 20:00 daily: a span across the night, such as
+    # 12:00 to 08:00, is 20h against the daytime 12h.
+    ticks = [
+        NOW.replace(hour=0) + dt.timedelta(days=day, hours=hour)
+        for day in range(4)
+        for hour in (8, 12, 16, 20)
+    ]
+    assert publish_check.stall_limit(ticks) == (20 + 2) * 3600
+
+
+def test_too_few_ticks_to_size_a_limit_is_an_error():
+    with pytest.raises(ValueError):
+        publish_check.stall_limit(every(4, count=3))
+
+
+def test_calendar_ticks_expands_a_spec():
+    ticks = publish_check.calendar_ticks(["*-*-* 00/4:00:00"], iterations=6)
+    assert len(ticks) == 6
+    assert {b - a for a, b in itertools.pairwise(ticks)} == {dt.timedelta(hours=4)}
+
+
+def test_the_live_generator_timer_sizes_a_limit():
+    specs = publish_check.calendar_specs(publish_check.GENERATOR_TIMER)
+    assert specs
+    assert (
+        publish_check.stall_limit(publish_check.calendar_ticks(specs))
+        > publish_check.SLACK
+    )
+
+
+def test_an_unknown_timer_has_no_schedule():
+    assert publish_check.calendar_specs("slop-does-not-exist.timer") == []
 
 
 @pytest.mark.parametrize(

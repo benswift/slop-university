@@ -24,11 +24,12 @@ Two questions, the same shape as `slop wake-check` in the salon:
   true of an exhausted subscription, a generator that no-ops every run, and a
   lander that rejects every candidate.
 
-The limit below follows from the generator's cadence: slot 1 runs every four
-hours, and a run that stages a social post lands nothing on main. Two such runs
-in a row (as the 20:00 and 00:00 ticks routinely are) leave a 12h gap between
-publishes, so 14h clears that with room for a slow run while still catching a
-stall within the day.
+The limit is read off the generator timer's schedule, so it follows any change
+to its OnCalendar. Every generator run lands a publish commit except a 2G run,
+which stages social posts instead, and the platforms come due separately, so a
+healthy pipeline can land on one tick, nothing on the next QUIET_TICKS, and
+land again on the one after. The limit is the widest such span on the
+schedule plus SLACK for the last run to finish and land.
 
 Problems come back from `problems()` as printable lines, which is the whole of
 the testable logic; the CLI prints them and exits non-zero so the oncall
@@ -38,6 +39,8 @@ pattern does the alerting.
 from __future__ import annotations
 
 import datetime as dt
+import os
+import re
 import subprocess
 import sys
 import time
@@ -53,7 +56,15 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 # trains you to ignore it.
 TIMERS = ("slop-publish-gen@1.timer", "slop-publish-land.timer")
 
-MAX_AGE = 14 * 3600.0
+GENERATOR_TIMER = TIMERS[0]
+# One per platform in assess-ladder.py's assess_socials: each has its own quiet
+# gate, so each can take a tick of its own.
+QUIET_TICKS = 2
+# Room for the run on the landing tick to generate and land.
+SLACK = 2 * 3600.0
+# Enough expanded ticks to show the schedule's widest span; 200 four-hourly ticks
+# cover a month.
+TICK_ITERATIONS = 200
 # Long enough for the stop-edit-start cycle AGENTS.md prescribes, short enough
 # that a forgotten `start` is caught within a couple of the watchdog's hours.
 GRACE = 3600.0
@@ -73,7 +84,7 @@ def problems(
     now: dt.datetime,
     newest_publish: dt.datetime | None,
     stopped_for: dict[str, float | None],
-    max_age: float = MAX_AGE,
+    max_age: float,
     grace: float = GRACE,
 ) -> list[str]:
     """Everything wrong right now, as printable lines. Empty means healthy.
@@ -105,6 +116,51 @@ def problems(
         )
 
     return found
+
+
+def stall_limit(
+    ticks: list[dt.datetime], quiet_ticks: int = QUIET_TICKS, slack: float = SLACK
+) -> float:
+    """The longest a healthy pipeline goes without landing, in seconds.
+
+    The widest span from one tick to the tick `quiet_ticks + 1` after it, plus
+    `slack`. `ticks` must be sorted.
+    """
+    span = quiet_ticks + 1
+    if len(ticks) <= span:
+        raise ValueError(
+            f"need more than {span} ticks to size the limit, got {len(ticks)}"
+        )
+    widest = max((b - a).total_seconds() for a, b in zip(ticks, ticks[span:]))
+    return widest + slack
+
+
+def calendar_specs(timer: str) -> list[str]:
+    """The timer's OnCalendar expressions as systemd normalised them."""
+    shown = _systemctl_show(timer, "TimersCalendar")
+    return re.findall(r"OnCalendar=(.*?) ;", shown.get("TimersCalendar", ""))
+
+
+def calendar_ticks(
+    specs: list[str], iterations: int = TICK_ITERATIONS
+) -> list[dt.datetime]:
+    """The next `iterations` elapses of each spec, merged and sorted.
+
+    Expanded in UTC so the output parses without guessing a zone abbreviation;
+    that moves a local-time spec's ticks only across a DST change, by an hour
+    that SLACK absorbs.
+    """
+    out = subprocess.run(
+        ["systemd-analyze", "calendar", f"--iterations={iterations}", *specs],
+        capture_output=True,
+        text=True,
+        check=True,
+        env={**os.environ, "TZ": "UTC"},
+    ).stdout
+    stamps = re.findall(r"(?:Next elapse|Iteration #\d+): \w+ (\S+ \S+) UTC", out)
+    return sorted(
+        {dt.datetime.fromisoformat(stamp).replace(tzinfo=dt.UTC) for stamp in stamps}
+    )
 
 
 def timer_stopped_for(timer: str) -> float | None:
@@ -163,15 +219,15 @@ app = typer.Typer(add_completion=False, pretty_exceptions_enable=False)
 @app.command(help=__doc__)
 def main(
     max_age: Annotated[
-        float,
+        float | None,
         typer.Option(
             "--max-age",
             metavar="HOURS",
             show_default=False,
             help="how long without a landing counts as a stall"
-            f" (default: {MAX_AGE / 3600})",
+            f" (default: read off {GENERATOR_TIMER}'s schedule)",
         ),
-    ] = MAX_AGE / 3600,
+    ] = None,
     grace: Annotated[
         float,
         typer.Option(
@@ -184,11 +240,16 @@ def main(
 ) -> None:
     now = dt.datetime.now().astimezone()
     newest = newest_publish()
+    limit = (
+        max_age * 3600
+        if max_age is not None
+        else stall_limit(calendar_ticks(calendar_specs(GENERATOR_TIMER)))
+    )
     found = problems(
         now=now,
         newest_publish=newest,
         stopped_for={timer: timer_stopped_for(timer) for timer in TIMERS},
-        max_age=max_age * 3600,
+        max_age=limit,
         grace=grace * 3600,
     )
     if found:
@@ -200,7 +261,10 @@ def main(
     # means there is one to date the healthy line from.
     assert newest is not None
     age = format_age((now - newest).total_seconds())
-    print(f"ok: {', '.join(TIMERS)} armed, newest landing {age} old")
+    print(
+        f"ok: {', '.join(TIMERS)} armed, newest landing {age} old"
+        f" (limit {format_age(limit)})"
+    )
 
 
 if __name__ == "__main__":
