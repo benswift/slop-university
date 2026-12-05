@@ -659,20 +659,15 @@ Use `#quote(block: true)` --- typst's block-quote form (the template's
 `> ...` does NOT render as a block quote in typst; it shows up as a literal
 greater-than character.
 
-**Known template bug**: the core template's block-quote show rule renders only
-the body and silently drops `attribution:` --- so carry the attribution inside
-the body, right-aligned:
+Pass the attribution as the `attribution:` parameter; the template renders it
+right-aligned below the quote, with its own leading dash, so don't write one:
 
 ```typst
-#quote(block: true)[
+#quote(block: true, attribution: [Deputy Secretary, a federal infrastructure department])[
   "Working with the School over three years gave us the methodology
   vocabulary we now use across the department."
-  #align(right)[--- Deputy Secretary, a federal infrastructure department]
 ]
 ```
-
-(When the core template's rule learns to render `it.attribution`, revert to the
-`attribution:` parameter.)
 
 Attributions name partner-archetype roles (described, never a real or invented
 proper-noun organisation) or roster researchers with their canonical title.

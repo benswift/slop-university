@@ -292,9 +292,8 @@ Read these before generating:
 [framing paragraph, present-tense marketing prose]
 #figure(image("/output/slop-brochure-<slug>-<seed>-images/inline-2.jpg"))
 
-#quote(block: true)[
+#quote(block: true, attribution: [<Roster Name>, <canonical title>, <School>])[
   "<marketing pull-quote --- no verifiable claim>"
-  #align(right)[--- <Roster Name>, <canonical title>, <School>]
 ]
 
 == <Feature 2 …>
@@ -327,9 +326,9 @@ figures (a real report says "graduates across every state"; the notch too far is
 
 ### Pull-quotes
 
-Use `#quote(block: true)` (typst's block-quote form). Per the known template bug
-(the core rule drops `attribution:`), carry the attribution inside the body,
-right-aligned --- see the skeleton above and `impact-report.md` › "Pull-quotes".
+Use `#quote(block: true, attribution: [...])` (typst's block-quote form); the
+template renders the attribution right-aligned with its own leading dash. See
+the skeleton above and `impact-report.md` › "Pull-quotes".
 Attributions here name **roster researchers** (canonical name + title), the one
 preset where a marketing quote is spoken by a named person.
 
