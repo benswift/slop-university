@@ -262,6 +262,9 @@ def fetch(slug: str) -> None:
             people.add(ref["headshot"])
     for beat in spec["beats"]:
         people.update(beat.get("people", []))
+    # review.py reads an explainer's source PDF whether or not a beat shows a page.
+    if oid := spec.get("output"):
+        download(f"{PDF}/{oid}.pdf", assets / "pdf" / f"{oid}.pdf")
     roster = {
         p["id"]: p
         for p in yaml.safe_load((ROOT / "canon" / "roster.yml").read_text())[
