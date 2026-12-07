@@ -1,0 +1,266 @@
+{
+  "kind": "explainer",
+  "title": "The Time on the Sign, Explained",
+  "subtitle": "Marek Solheim and Anneke Tolan on the shopfront 'back at' clock sign, and whether anyone still sets it",
+  "summary": "A research explainer from the School of Emergent Priorities on Marek Solheim and Anneke Tolan's street audit of 268 shopfront 'back at' clock signs. The sign itself is redrawn on screen and followed across eleven weekly visits, then its census sorts into the paper's own groups, from the factory-default position to the few signs that moved. Solheim and Tolan describe the fieldwork in their own words.",
+  "topic": "A research explainer of the paper that audits 268 shopfront 'back at' clock signs over eleven weekly visits and finds 91.4% never move, more than a third still at the factory-default hand position, with a postcard prompt changing nothing measurable",
+  "authors": [
+    "Marek Solheim",
+    "Anneke Tolan"
+  ],
+  "school": "School of Emergent Priorities",
+  "output": "slop-paper-the-analogue-back-r207x0",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-the-analogue-back-r207x0"
+      },
+      "title": "The Time on the Sign",
+      "tagline": "An Ethnographic Street Audit of the Shopfront 'Back At' Clock",
+      "byline": "Marek Solheim and Anneke Tolan, School of Emergent Priorities"
+    },
+    {
+      "type": "scene",
+      "name": "sign",
+      "line": 0,
+      "from": "Does",
+      "at": "Does",
+      "hands": [
+        2,
+        15
+      ],
+      "speaker": {
+        "id": "marek-solheim",
+        "at": [
+          1,
+          "We"
+        ],
+        "image": {
+          "headshot": "marek-solheim"
+        }
+      },
+      "cues": {
+        "grid": [
+          1,
+          "There"
+        ],
+        "count": [
+          1,
+          "sixty-eight"
+        ],
+        "photo": [
+          1,
+          "photographed"
+        ]
+      },
+      "total": 268
+    },
+    {
+      "type": "scene",
+      "name": "visits",
+      "line": 2,
+      "at": "every",
+      "weeks": 10,
+      "held": [
+        [
+          1,
+          50
+        ]
+      ],
+      "moved": [
+        [
+          2,
+          15
+        ],
+        [
+          1,
+          30
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movedAt": [
+        0,
+        4,
+        8
+      ],
+      "cues": {
+        "start": "every",
+        "end": "sat",
+        "moved": "moved",
+        "held": "Most"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "census",
+      "line": 3,
+      "at": "forty-five",
+      "total": 268,
+      "held": 245,
+      "pct": 91.4,
+      "factory": [
+        10,
+        10
+      ],
+      "groups": [
+        {
+          "label": "Factory-default position",
+          "share": 34.7
+        },
+        {
+          "label": "Other unmoved position",
+          "share": 56.7
+        },
+        {
+          "label": "Moved at least once",
+          "share": 8.6
+        }
+      ],
+      "speaker": {
+        "id": "anneke-tolan",
+        "at": [
+          4,
+          "We"
+        ],
+        "image": {
+          "headshot": "anneke-tolan"
+        }
+      },
+      "cues": {
+        "moved": [
+          3,
+          "forty-five"
+        ],
+        "count": [
+          3,
+          "showed"
+        ],
+        "pct": [
+          3,
+          "Ninety-one"
+        ],
+        "box": [
+          4,
+          "unboxed"
+        ],
+        "ship": [
+          4,
+          "ship"
+        ],
+        "gold": [
+          4,
+          "third"
+        ],
+        "sort": [
+          4,
+          "street"
+        ]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "open",
+      "line": 5,
+      "at": "sixty-one",
+      "pct": 61.2,
+      "label": "of visits: the sign displayed\nwhile the shop was open",
+      "cues": {
+        "sign": "sign",
+        "open": "open"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "reasons",
+      "line": 6,
+      "at": "asked",
+      "of": 38,
+      "rows": [
+        {
+          "label": "Inherited from previous tenant",
+          "n": 14
+        },
+        {
+          "label": "Decorative, expected shopfront furniture",
+          "n": 10
+        },
+        {
+          "label": "Still adjusted occasionally",
+          "n": 6
+        },
+        {
+          "label": "Meant to fix it eventually",
+          "n": 5
+        },
+        {
+          "label": "No reason offered",
+          "n": 3
+        }
+      ],
+      "speaker": {
+        "id": "anneke-tolan",
+        "at": [
+          6,
+          "We"
+        ],
+        "image": {
+          "headshot": "anneke-tolan"
+        }
+      },
+      "cues": {
+        "drop": "thirty-eight",
+        "gold": "commonest"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "postcard",
+      "line": 7,
+      "at": "Nineteen",
+      "arms": [
+        {
+          "label": "Postcard",
+          "n": 19,
+          "adjusted": 3,
+          "at": [
+            7,
+            "three"
+          ]
+        },
+        {
+          "label": "No postcard",
+          "n": 19,
+          "adjusted": 2,
+          "at": [
+            7,
+            "two"
+          ]
+        }
+      ],
+      "cues": {
+        "card": "Nineteen",
+        "send": "postcard",
+        "row2": "without"
+      }
+    },
+    {
+      "type": "quote",
+      "line": 8,
+      "spoken": true,
+      "image": {
+        "person": "marek-solheim"
+      },
+      "text": "In most cases, we read the sign as a lapsed commitment, one that persists because no one holds standing authority to retire it.",
+      "highlight": "no one holds standing authority to retire it.",
+      "attribution": "Dr Marek Solheim, School of Emergent Priorities"
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
