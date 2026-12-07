@@ -11,6 +11,11 @@
 //   { output: id }   the output's hero      { thumb: id }    its first page
 //   { page: [id, n] } page n of its PDF      { person: id }   a person's hero
 //   { headshot: id } a roster headshot      { file: "assets/x.png" }
+//
+// A `scene` beat is the one a video draws for itself: `name` picks a function
+// from the video's own scenes.js (beside its index.html), which gets what a
+// beat here gets and returns what to clear. A scenes.js may also export
+// `load`, awaited before the build, whose result every scene finds at `A.data`.
 
 import * as M from "./motion/motion.js";
 import * as B from "./motion/brand.js";
@@ -31,7 +36,7 @@ const COVER_AR = 1.414; // an A-series page, portrait
 const LEAD = 0.25; // a beat arrives this far ahead of its line
 const OUT = 0.45; // and clears this long before the next one arrives
 
-const text = (parent, cls, s, style = {}) => {
+export const text = (parent, cls, s, style = {}) => {
   const d = M.el("div", { class: `layer ${cls}`, text: s }, parent);
   Object.assign(d.style, style);
   return d;
@@ -72,11 +77,16 @@ export async function prepare() {
   const images = Object.fromEntries(
     await Promise.all([...refs].map(async (s) => [s, await B.image(s, "")])),
   );
+  const scenes = spec.beats.some((b) => b.type === "scene")
+    ? await import(new URL("scenes.js", document.baseURI).href)
+    : {};
   const assets = {
     theme,
     spec,
     people,
     images,
+    scenes,
+    data: scenes.load ? await scenes.load({ spec, people, images, theme }) : null,
     logo: await B.image(logos[theme], "Slop University"),
     mark: await B.svgText(lockups[theme].src),
     lockup: lockups[theme],
@@ -116,8 +126,11 @@ export function build(tl, S, T, A) {
   beats.forEach((b, k) => {
     const t0 = starts[k];
     const t1 = ends[k] - OUT;
-    const render = BEATS[b.type];
-    if (!render) throw new Error(`unknown beat type ${b.type}`);
+    const render = b.type === "scene" ? A.scenes[b.name] : BEATS[b.type];
+    if (!render)
+      throw new Error(
+        b.type === "scene" ? `no scene "${b.name}" in scenes.js` : `unknown beat type ${b.type}`,
+      );
     const els = render({
       b,
       t0,
