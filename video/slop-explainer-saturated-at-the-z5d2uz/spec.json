@@ -1,0 +1,137 @@
+{
+  "kind": "explainer",
+  "title": "Saturated at the Tank, Explained",
+  "subtitle": "Ragnhild Uzoma and Vigdis Emenike on thirty-one cored runs through rock salt, and the one arrangement that puts them on a line",
+  "summary": "A research explainer from the School of Underlying Conditions on Ragnhild Uzoma and Vigdis Emenike's poster on rock-salt core lost to a recirculated drilling brine. It keeps the poster's 31 cored runs on screen as one set of marks and rearranges them by halite lost, by tank reading, against drilled length and bit hours, and against the brine's undersaturation at the bit, where they fall on a single line. The twelve runs cut within one circulation of a make-up water addition are gold throughout, and the authors say in their own words why a brine that reads saturated in the tank is not saturated at the bit.",
+  "topic": "A research explainer of the poster reconstructing the saturation state at the bit of a recirculated sodium chloride brine for 31 cored runs through one halite interval, in which the tank brine read saturated on every run (Ω ≥ 0.99), the flush at the bit ran 0.9 to 6.1 per cent undersaturated, halite lost per run rose with that undersaturation (r = 0.97, about 6 cm per percent), the twelve runs cut within one circulation of a make-up addition lost 11 to 36 cm each, and drilled length and bit hours explained little (|r| < 0.2)",
+  "authors": [
+    "Ragnhild Uzoma",
+    "Vigdis Emenike"
+  ],
+  "school": "School of Underlying Conditions",
+  "output": "slop-poster-rock-salt-core-lost-k3vz8q",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-poster-rock-salt-core-lost-k3vz8q"
+      },
+      "title": "Saturated at the Tank",
+      "tagline": "Rock-salt core lost to a recirculated brine drilling fluid",
+      "byline": "Ragnhild Uzoma and Vigdis Emenike"
+    },
+    {
+      "type": "scene",
+      "name": "runs",
+      "line": 1,
+      "cues": {
+        "stack": "losses",
+        "low": "nothing",
+        "high": "thirty-six",
+        "done": "salt"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "tank",
+      "line": 2,
+      "speaker": {
+        "headshot": "ragnhild-uzoma"
+      },
+      "speakerName": "Assoc. Prof. Ragnhild Uzoma",
+      "cues": {
+        "fly": "checked",
+        "count": "saturated",
+        "zero": "every"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "length",
+      "line": 3,
+      "cues": {
+        "r": "nothing",
+        "swap": "hours"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "bit",
+      "line": 4,
+      "speaker": {
+        "headshot": "vigdis-emenike"
+      },
+      "speakerName": "Dr Vigdis Emenike",
+      "cues": {
+        "axis": "bit",
+        "warm": "warmer",
+        "range": [
+          5,
+          "six"
+        ],
+        "rise": [
+          5,
+          "more"
+        ],
+        "fit": [
+          5,
+          "lost"
+        ],
+        "slope": [
+          5,
+          "centimetres"
+        ]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "makeup",
+      "line": 6,
+      "cues": {
+        "most": "most",
+        "twelve": "twelve",
+        "water": "water"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "fix",
+      "line": 7,
+      "speaker": {
+        "headshot": "ragnhild-uzoma"
+      },
+      "speakerName": "Assoc. Prof. Ragnhild Uzoma",
+      "quote": "Saturated is a temperature, not a tank.",
+      "cues": {
+        "next": [
+          8,
+          "advice"
+        ],
+        "one": [
+          8,
+          "saturate"
+        ],
+        "two": [
+          8,
+          "pause"
+        ]
+      }
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "people": [
+        "ragnhild-uzoma",
+        "vigdis-emenike"
+      ],
+      "at": [
+        "The",
+        "Vigdis"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
