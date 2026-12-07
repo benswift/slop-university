@@ -1,0 +1,123 @@
+{
+  "kind": "explainer",
+  "title": "Calling It at the Lamp, Explained",
+  "subtitle": "Odalys Penhallow, Clemency Tredinnick and Ylva Onyekwere on how a synthesis group decides a reaction is finished, and why its disputes end overnight",
+  "summary": "A research explainer from the School of Settled Matters on Odalys Penhallow, Clemency Tredinnick and Ylva Onyekwere's poster on how one synthesis group calls a reaction finished at its UV lamp. It replays all 214 plate readings from the poster's own chart through a drawn UV cabinet, sorting each into its outcome as the tallies fill, and redraws the chart that shows when the group's disputes are left to stir overnight. All three authors describe the work in their own words.",
+  "topic": "A research explainer of the poster on how a synthesis group decides at its UV cabinet that a reaction is finished, replaying the poster's 214 TLC plate readings as animation: of 55 disputed readings, 19 settled at the lamp and 36 left to stir overnight, with nobody returning next morning to who had been right",
+  "authors": [
+    "Odalys Penhallow",
+    "Clemency Tredinnick",
+    "Ylva Onyekwere"
+  ],
+  "school": "School of Settled Matters",
+  "output": "slop-poster-calling-the-reaction-t83rb5",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-poster-calling-the-reaction-t83rb5"
+      },
+      "title": "Calling It at the Lamp",
+      "tagline": "How a synthesis group decides a reaction is finished, and why disputes end overnight",
+      "byline": "Odalys Penhallow, Clemency Tredinnick and Ylva Onyekwere, School of Settled Matters"
+    },
+    {
+      "type": "scene",
+      "name": "lamp",
+      "line": 1,
+      "at": "plate",
+      "lamp": "lamp",
+      "spots": "spots",
+      "call": "says"
+    },
+    {
+      "type": "scene",
+      "name": "log",
+      "line": 2,
+      "speaker": {
+        "headshot": "odalys-penhallow"
+      },
+      "at": "eleven",
+      "count": "logged",
+      "fields": [
+        "held",
+        "looked",
+        "said",
+        "done"
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "replay",
+      "line": 3,
+      "at": "all",
+      "run": "each",
+      "uncontested": "uncontested",
+      "disputed": "Fifty-five",
+      "lamp": [
+        4,
+        "Nineteen"
+      ],
+      "overnight": [
+        4,
+        "Thirty-six"
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "clock",
+      "line": 5,
+      "speaker": {
+        "headshot": "clemency-tredinnick"
+      },
+      "at": "overnight",
+      "four": "four",
+      "stirring": "stirring"
+    },
+    {
+      "type": "scene",
+      "name": "morning",
+      "line": 6,
+      "at": "fresh",
+      "worked": "worked",
+      "none": "none"
+    },
+    {
+      "type": "quote",
+      "line": 7,
+      "image": {
+        "person": "ylva-onyekwere"
+      },
+      "text": "What the group learns from a dispute is how to avoid one: newer members began to read their plates in the evening, when “leave it” was always available.",
+      "highlight": "in the evening,",
+      "attribution": "Ylva Onyekwere",
+      "spoken": true
+    },
+    {
+      "type": "statement",
+      "line": 8,
+      "kicker": "Discussion",
+      "text": "The overnight stir is the group’s procedure for ending a disagreement without deciding it. The question is outlasted, not answered.",
+      "highlight": "outlasted,"
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "from": "Odalys",
+      "people": [
+        "odalys-penhallow",
+        "clemency-tredinnick",
+        "ylva-onyekwere"
+      ],
+      "at": [
+        "Odalys",
+        "Clemency",
+        "Ylva"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
