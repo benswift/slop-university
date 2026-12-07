@@ -1,0 +1,130 @@
+{
+  "kind": "promo",
+  "title": "Round the Clock",
+  "subtitle": "Research publishing at Slop University",
+  "summary": "A short film from Slop University follows its research output day by day since its first publication in July, as a wall calendar fills with every output in the order it appeared. The same outputs then sort by the hour they were published, showing a University whose research keeps no office hours, and by kind, from research papers and posters to strategic plans, theses and films. It closes on the University's output for every academic on its staff.",
+  "topic": "a promo of Slop University's research productivity, in the narrator's voice: every output since 4 July filling a wall calendar day by day, its busiest day, the same outputs sorted onto a 24-hour clock by the hour of publication, then into rows by kind of output, and its outputs per academic FTE",
+  "authors": [],
+  "school": "",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "file": "assets/press.avif"
+      },
+      "title": "Round the Clock",
+      "tagline": "Research publishing at Slop University"
+    },
+    {
+      "type": "scene",
+      "name": "calendar",
+      "line": 1,
+      "first": "July",
+      "fill": [
+        [
+          1,
+          "July"
+        ],
+        [
+          2,
+          "eighty"
+        ]
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "busiest",
+      "line": 3,
+      "ring": "Monday",
+      "count": "two"
+    },
+    {
+      "type": "scene",
+      "name": "clock",
+      "line": 4,
+      "fly": "keeps",
+      "labels": "clock",
+      "gold": "busiest",
+      "count": "ten"
+    },
+    {
+      "type": "scene",
+      "name": "kinds",
+      "line": 5,
+      "light": [
+        [
+          "papers",
+          [
+            "paper"
+          ]
+        ],
+        [
+          "posters",
+          [
+            "research-poster"
+          ]
+        ],
+        [
+          "brochures",
+          [
+            "brochure"
+          ]
+        ],
+        [
+          "strategic",
+          [
+            "strategy"
+          ]
+        ],
+        [
+          "submissions",
+          [
+            "submission"
+          ]
+        ],
+        [
+          "theses",
+          [
+            "thesis"
+          ]
+        ],
+        [
+          "films",
+          [
+            "video-explainer",
+            "video-promo"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "academics",
+      "line": 6,
+      "count": "almost",
+      "every": "every"
+    },
+    {
+      "type": "close",
+      "line": 7,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "They're"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ],
+        [
+          "Email",
+          "outputs@slop.university",
+          "email"
+        ]
+      ]
+    }
+  ]
+}
