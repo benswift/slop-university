@@ -41,8 +41,8 @@ research explainer: what the question was, what was done, what was found, why it
 matters to someone outside the field. Follow one example through (the paper's
 own case), and land its numbers. The narrator carries it; the authors speak a
 line or two each in the first person about their own work
-(`**VO (ragnhild-uzoma):** We drilled ...`). Open on the output's hero; show its
-pages and figures; close on the authors, then the lockup.
+(`**VO (ragnhild-uzoma):** We drilled ...`). Open on the output's hero; draw its
+data and mechanism as scenes; close on the authors, then the lockup.
 
 **Promo** (35--60 s, 5--8 lines). Breezy, upbeat university marketing: a
 researcher's profile, the University itself, or whatever the steering names. It
@@ -83,7 +83,12 @@ University promo is the narrator. The register is the comms one
    `at` is a word that line really says.
 5. **Make it**, from `video/`: `_kit/templated.py fetch <id>`, then `./video.sh`
    (the styled-video skill's `video.py`) `voice`, `music`, `mix` (it must log
-   the master on target), `check`, `render`, `stills`, each with the id.
+   the master on target), `check`, `render`, `stills`, each with the id. After
+   every `voice`, run `_kit/fix-voice.py <id>`: speakers come back at different
+   levels and takes keep dead air, and it matches and trims them (its docstring
+   says how, and when to add `--from-mix`). When making several videos in one
+   sitting, copy `assets/music.mp3` from an earlier video of the same kind
+   instead of running `music`.
 6. **Review**, the gate. Open every contact sheet in `video/out/<id>/stills/`
    and look: nothing overlaps or runs off the frame, each beat shows what its
    line says while it says it, the numbers on screen match the source, no frame
@@ -91,9 +96,12 @@ University promo is the narrator. The register is the comms one
    stills cannot show, and each finding names its line and time: speaker levels,
    dead air and clicks at a take's end, a transcript of the voice against the
    script, burnt phrases, every number and source quote against the source, beat
-   hold times and blank frames. Fix the spec or the script (or level-match or
-   zero a gap in `assets/voice.wav` before `mix`) and go again; at most three
-   rounds, then stop and report what is still wrong.
+   hold times and blank frames. Fix the spec or the script and go again; at most
+   three rounds, then stop and report what is still wrong. The transcript check
+   is literal, so write for the transcriber: where it mishears a word (a
+   possessive, "dock" as "doc", "tonnes" as "tons"), reword the line. Changing a
+   `[beat]` pause re-runs the transcription without a new synthesis, and
+   sometimes clears a mishearing for free.
 7. **Encode and stage**: `./video.sh signage <id>`, `./video.sh web <id>`, then
    `_kit/templated.py stage <id>`, which writes the outputs and videos entries
    and stages the encodes and images under `data/pending-uploads/<id>/`.
@@ -121,6 +129,7 @@ references: `{"output": id}` (its hero), `{"thumb": id}` (its first page),
 | `stat`      | `value`, `label`, `format` (`number`, `money`, `decimal`), `prefix`, `suffix`, `at`              | one number, counting up                                    |
 | `stats`     | `items`: two or three stats, each with its own `at`                                              | numbers side by side                                       |
 | `figure`    | `image` (a `page`), `crop` [x, y, w, h], `label`, `focus`: [{`at`, `box`}]                       | a page or figure, pushing in                               |
+| `scene`     | `name` (an export of the video's `scenes.js`), `at`, and any fields the scene reads              | the source's data or mechanism, drawn and animated         |
 | `pages`     | `outputs` (ids), `at`, `until`                                                                   | covers dropping into a grid                                |
 | `people`    | `people` (ids), `at` (one word, or one per person)                                               | the researchers; one is shown large                        |
 | `quote`     | `text` (verbatim), `highlight` (a phrase of it), `attribution`, `image`, `spoken`, `at`, `until` | a passage quoted from the source, or a speaker's own words |
@@ -135,8 +144,37 @@ sits under a scrim. With `spoken: true` the line's voice reads it and each word
 lights as it is said, with the attribution up from the start; otherwise it
 builds phrase by phrase until `until`. A `quote` over a researcher's `person`
 hero is that researcher speaking, in their own words; every other quote is the
-source's, word for word, and the review checks it. A `figure` is for what only a
-picture holds: a chart, a diagram, a photograph, a table.
+source's, word for word, and the review checks it.
+
+What a picture holds (a chart, a table, a mechanism, a count) is a `scene`: draw
+it from the source's numbers and animate it, in the video's own
+`video/<id>/scenes.js`. A `figure` crop is the fallback for what cannot be
+redrawn, such as a photograph. An explainer wants three or more scenes, one of
+them a centrepiece of eight seconds or longer that carries the finding; the
+standard beats frame them (`hero` first, a `quote` or `people`, `close` last).
+
+- A scene is an exported function that gets what a beat in `beats.js` gets
+  (`{ b, t0, t1, tl, S, T, A, P, W, H, cx, cy, scene, img, cue }`), builds DOM,
+  SVG or canvas under `scene`, and returns the elements for the engine to clear.
+  An exported `load()` runs before the build and its result is at `A.data` (a
+  `data.json` written by a generator script beside it, for a promo drawn from
+  the ledger). `video/_kit/motion/README.md` has the timeline rules: absolute
+  times, hidden at t = 0, seeded randomness only, tokens for colour.
+- Consecutive scenes that share one picture keep it in module-level state: the
+  first builds it, the middle ones return `[]`, the last returns it. Returning
+  the elements at every scene leaves about 0.4 s of empty frame at each seam.
+- Give the picture one idea and carry it through (a table whose columns become
+  axes, one unit followed through the system, a control a drawn cursor
+  operates), and let each scene grow out of the one before.
+- Every number on screen is the source's. Whatever is schematic (where a mark
+  sits within a bin, the order things arrive) is named in the script's header,
+  and a value read off a figure's geometry is never printed as a number.
+- Fill the frame the orientation gives (`W`, `H`), with type at 30 px or more.
+  Hide a full-frame canvas outside its own scene and mark it
+  `data-layout-allow-occlusion`, or `check` reports the text under it.
+- After the scenes work, pull one frame a second from the draft and fix the
+  three weakest moments (an empty stretch while a line plays, a cramped layout,
+  a number that arrives before its word).
 
 Fractions (`crop`, `box`) are of the whole page image. To find a figure, look at
 the page: `pdftoppm -png -r 60 -f n -l n` gives a quick view to measure from.
