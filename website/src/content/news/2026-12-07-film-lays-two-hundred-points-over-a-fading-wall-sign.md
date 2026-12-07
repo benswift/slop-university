@@ -1,7 +1,6 @@
 ---
 title: Film lays two hundred points over a fading wall sign
-subtitle:
-  An Exclosure of Record, Explained sorts a county seat's 52 painted
+subtitle: An Exclosure of Record, Explained sorts a county seat's 52 painted
   advertisements by the leases on their titles, and finds where the paint held
 date: 2026-12-07
 description:
