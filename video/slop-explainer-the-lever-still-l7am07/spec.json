@@ -1,0 +1,58 @@
+{
+  "kind": "explainer",
+  "title": "The Lever Still Gets a Visit, Explained",
+  "subtitle": "Vigdis Emenike and Brynjar Obiora on how long a lever goes on being pressed once it stops giving water, and where in the session the last presses fall",
+  "summary": "A research explainer from the School of Underlying Conditions on Vigdis Emenike and Brynjar Obiora's poster following one cohort of 48 rats after a lever press stops being rewarded with water. It opens the operant chamber as a cutaway plate, withdraws the reward at once for one group and thins it over six sessions for the other, and runs the session count until each animal meets the extinction criterion. The authors describe in their own words how the last of the pressing gathered into the first two minutes of each session.",
+  "topic": "A research explainer of the poster on resistance to extinction in one cohort of 48 water-restricted rats, in which the group whose water reward was thinned over six sessions took a median of 14 unrewarded sessions to reach the extinction criterion against 6 for the group whose reward was withdrawn at once, four of 24 thinned animals were still pressing when observation closed at 24 sessions, and in both groups 64 per cent of presses in the final three sessions before criterion fell in the first two minutes of a thirty-minute session, against 9 per cent in the first unrewarded session",
+  "authors": ["Vigdis Emenike", "Brynjar Obiora"],
+  "school": "School of Underlying Conditions",
+  "output": "slop-poster-resistance-to-extinction-9dhf9o",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-poster-resistance-to-extinction-9dhf9o" },
+      "title": "The Lever Still Gets a Visit",
+      "tagline": "Resistance to extinction of a water-reinforced lever press after abrupt versus thinned withdrawal",
+      "byline": "Vigdis Emenike and Brynjar Obiora"
+    },
+    {
+      "type": "scene",
+      "name": "chamber",
+      "line": 0,
+      "from": "where",
+      "speaker": { "headshot": "vigdis-emenike" },
+      "speakerName": "Dr Vigdis Emenike"
+    },
+    {
+      "type": "scene",
+      "name": "withdrawal",
+      "line": 2,
+      "speaker": { "headshot": "brynjar-obiora" },
+      "speakerName": "Dr Brynjar Obiora"
+    },
+    { "type": "scene", "name": "rack", "line": 3 },
+    { "type": "scene", "name": "session", "line": 5, "from": "But" },
+    {
+      "type": "scene",
+      "name": "visit",
+      "line": 7,
+      "speaker": { "headshot": "vigdis-emenike" },
+      "speakerName": "Dr Vigdis Emenike"
+    },
+    {
+      "type": "scene",
+      "name": "sooner",
+      "line": 8,
+      "speaker": { "headshot": "brynjar-obiora" },
+      "speakerName": "Dr Brynjar Obiora"
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "people": ["vigdis-emenike", "brynjar-obiora"],
+      "at": ["The", "Brynjar"]
+    },
+    { "type": "close" }
+  ]
+}
