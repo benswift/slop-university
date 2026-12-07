@@ -1,0 +1,37 @@
+{
+  "kind": "explainer",
+  "title": "Whose Number Gives Way, Explained",
+  "subtitle": "Anselm Threlkeld, Vigdis Emenike and Brynjar Obiora on which side is revised when a wind tunnel and a simulation disagree",
+  "summary": "A research explainer from the School of Settled Matters on Anselm Threlkeld, Vigdis Emenike and Brynjar Obiora's poster about one aerodynamics group's log of 312 disagreements between wind-tunnel results and CFD solutions. It plays as an article being read: the entries sort into four programme phases and take their coding, a phase filter is dragged from concept to pre-freeze as the share of tunnel data corrected grows from 14% to 46%, and the pre-freeze entries are counted by the reason they record. The three authors describe the work in their own words.",
+  "topic": "A research explainer of the poster that codes 312 logged disagreements between wind-tunnel results and CFD solutions across nine design programmes for the side revised, and finds the simulation revised in 62% of concept-phase disagreements, the tunnel data corrected in 46% of pre-freeze ones, and the share carried as a band rising from 12% to 30%",
+  "authors": ["Anselm Threlkeld", "Vigdis Emenike", "Brynjar Obiora"],
+  "school": "School of Settled Matters",
+  "output": "slop-poster-when-the-wind-np940u",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-poster-when-the-wind-np940u" },
+      "title": "Whose Number Gives Way",
+      "tagline": "Wind-tunnel and CFD disagreements across nine aerodynamic design programmes",
+      "byline": "Anselm Threlkeld, Vigdis Emenike and Brynjar Obiora, School of Settled Matters"
+    },
+    { "type": "scene", "name": "question", "line": 0, "from": "Doctrine" },
+    { "type": "scene", "name": "log", "line": 1 },
+    { "type": "scene", "name": "phases", "line": 2, "speaker": { "headshot": "anselm-threlkeld" } },
+    { "type": "scene", "name": "early", "line": 3 },
+    { "type": "scene", "name": "filter", "line": 4 },
+    { "type": "scene", "name": "band", "line": 5 },
+    { "type": "scene", "name": "reasons", "line": 6, "speaker": { "headshot": "vigdis-emenike" } },
+    {
+      "type": "quote",
+      "line": 7,
+      "spoken": true,
+      "image": { "person": "brynjar-obiora" },
+      "text": "By freeze, the simulation has become the design's own description, and the remaining tunnel slots are spoken for. A disagreement is then settled on whichever side is cheaper to revise.",
+      "highlight": "cheaper to revise.",
+      "attribution": "Dr Brynjar Obiora, School of Underlying Conditions"
+    },
+    { "type": "close" }
+  ]
+}
