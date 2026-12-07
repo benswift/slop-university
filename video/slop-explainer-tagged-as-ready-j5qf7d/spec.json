@@ -1,0 +1,112 @@
+{
+  "kind": "explainer",
+  "title": "Tagged as Ready, Explained",
+  "subtitle": "Renke Sabel, Casimir Beng and Osei Vandermeer on the campus defibrillator ledger whose published readiness figure barely registers whether a cabinet's pads are in date",
+  "summary": "A research explainer from the School of Continuous Improvement on Renke Sabel, Casimir Beng and Osei Vandermeer's paper on Facilities' AED Fleet Readiness Ledger. It builds the ledger's instrument at the bench, a Readiness gauge, a cabinet scorecard and a strip chart, and puts cabinets to it one at a time before turning the formula's weight to rebuild the paper's sensitivity result live. All three authors describe the work in their own words.",
+  "topic": "A research explainer of the paper evaluating the AED Fleet Readiness Ledger, which weights each of 42 defibrillator cabinets' scan recency at 90 per cent and pad expiry at 10, so that dropping the pad term moves the published 96.2 per cent Readiness figure by 0.6 of a point, with the formula and Figure 2 drawn as a working instrument",
+  "authors": [
+    "Renke Sabel",
+    "Casimir Beng",
+    "Osei Vandermeer"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-paper-the-scan-tag-compliance-wfyo68",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-the-scan-tag-compliance-wfyo68"
+      },
+      "title": "Tagged as Ready",
+      "tagline": "Building the Campus AED Fleet Readiness Ledger From a Monthly Tag Scan",
+      "byline": "Renke Sabel, Casimir Beng and Osei Vandermeer, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "fleet",
+      "line": 1,
+      "at": "scans",
+      "roll": "rolls",
+      "fig": "figure"
+    },
+    {
+      "type": "scene",
+      "name": "formula",
+      "line": 2,
+      "speaker": {
+        "headshot": "renke-sabel"
+      },
+      "at": "built",
+      "scan": "ninety",
+      "pads": "ten",
+      "table": "table"
+    },
+    {
+      "type": "scene",
+      "name": "bench",
+      "line": 3,
+      "at": "bench",
+      "full": "hundred",
+      "lapsed": "lapsed",
+      "still": "ninety",
+      "late": "late",
+      "ten": "ten"
+    },
+    {
+      "type": "scene",
+      "name": "semester",
+      "line": 4,
+      "at": "median",
+      "nineteen": "nineteen",
+      "six": "Six",
+      "window": "window",
+      "four": "four"
+    },
+    {
+      "type": "scene",
+      "name": "dial",
+      "line": 5,
+      "speaker": {
+        "headshot": "osei-vandermeer"
+      },
+      "second": {
+        "headshot": "casimir-beng"
+      },
+      "at": "weight",
+      "current": "current",
+      "drop": "Drop",
+      "double": "Double",
+      "gap": [
+        6,
+        "moved"
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "verdict",
+      "line": 7,
+      "at": "construction",
+      "walk": "walk",
+      "work": "work"
+    },
+    {
+      "type": "people",
+      "line": 8,
+      "from": "Renke",
+      "people": [
+        "renke-sabel",
+        "casimir-beng",
+        "osei-vandermeer"
+      ],
+      "at": [
+        "Renke",
+        "Casimir",
+        "Osei"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
