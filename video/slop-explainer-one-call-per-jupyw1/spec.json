@@ -1,0 +1,102 @@
+{
+  "kind": "explainer",
+  "title": "One Call Per Cycle, Explained",
+  "subtitle": "Kwame Lindqvist, Anouk Mensah and Marek Solheim on what a crossing's push-button log keeps of the people waiting at the kerb",
+  "summary": "A research explainer from the School of Emergent Priorities on Kwame Lindqvist, Anouk Mensah and Marek Solheim's study of push-button crossings, whose controllers log at most one call per cycle. It sets out the paper's method as a row of four boxes and opens each in turn: 38 crossings, 214 hours of observation and 11,482 kerb arrivals sorted into nine categories, of which the originating press covers 31.9 per cent. The authors follow the count through to the controller's 4,061 calls and to a renewal ranking in which 14 of the 38 sites move.",
+  "topic": "A research explainer of the paper coding 11,482 kerb arrivals from 214 hours of observation at 38 suburban push-button crossings into a nine-category taxonomy of pedestrian demand registration (Cohen's kappa 0.83), in which originating presses, the one category a controller can log, account for 31.9 per cent; the matched controller records hold 4,061 calls, a pooled collapse factor of 2.83 arrivals per call rising to 6.4 at school-zone sites in the afternoon band, and ranking the sites on observed arrivals rather than calls moves 14 of the 38 by at least one decile and one site from 31st to 4th",
+  "authors": [
+    "Kwame Lindqvist",
+    "Anouk Mensah",
+    "Marek Solheim"
+  ],
+  "school": "School of Emergent Priorities",
+  "output": "slop-paper-the-push-button-x58j8t",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-the-push-button-x58j8t"
+      },
+      "title": "One Call Per Cycle",
+      "tagline": "A Nine-Category Taxonomy of Pedestrian Demand Registration",
+      "byline": "Kwame Lindqvist, Anouk Mensah and Marek Solheim, School of Emergent Priorities"
+    },
+    {
+      "type": "scene",
+      "name": "cycle",
+      "line": 1
+    },
+    {
+      "type": "scene",
+      "name": "recipe",
+      "line": 2,
+      "speaker": {
+        "headshot": "kwame-lindqvist"
+      },
+      "speakerName": "Kwame Lindqvist",
+      "from": "counted"
+    },
+    {
+      "type": "scene",
+      "name": "sites",
+      "line": 3
+    },
+    {
+      "type": "scene",
+      "name": "observe",
+      "line": 3,
+      "from": "watched"
+    },
+    {
+      "type": "scene",
+      "name": "code",
+      "line": 4,
+      "speaker": {
+        "headshot": "anouk-mensah"
+      },
+      "speakerName": "Anouk Mensah"
+    },
+    {
+      "type": "scene",
+      "name": "collapse",
+      "line": 5
+    },
+    {
+      "type": "scene",
+      "name": "school",
+      "line": 6,
+      "speaker": {
+        "headshot": "marek-solheim"
+      },
+      "speakerName": "Marek Solheim"
+    },
+    {
+      "type": "scene",
+      "name": "rank",
+      "line": 7
+    },
+    {
+      "type": "scene",
+      "name": "run",
+      "line": 8,
+      "speaker": {
+        "headshot": "kwame-lindqvist"
+      },
+      "speakerName": "Kwame Lindqvist",
+      "from": "stable"
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "people": [
+        "kwame-lindqvist",
+        "anouk-mensah",
+        "marek-solheim"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
