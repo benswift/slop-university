@@ -1,0 +1,234 @@
+{
+  "kind": "promo",
+  "title": "The Record and the Ground",
+  "subtitle": "Dr Fenna Okoro and the Horizon Register",
+  "summary": "A short profile of Dr Fenna Okoro, Convenor of the Horizon Register in the School of Emergent Priorities, told largely in her own words. Dr Okoro kept a register of anticipated risks before she began to study who still reads one, and the film sets out everything she has published as a survey map, each output placed beside the work it shares its words with. She guides the viewer across it, from her research on queues and on measuring to the registers and forecasts where her two funded projects sit, before the whole sheet comes into view with her outputs, citations and research funding.",
+  "topic": "a promo profile of Dr Fenna Okoro, Convenor of the Horizon Register, in her own voice: her published outputs drawn as a survey map in which outputs that share title words or cite each other form six named regions, a guided flight from queues and measuring to registers and forecasts, her five most-cited outputs as gold survey markers, her two Anticipatory Capability Fund awards pinned where they landed, and her outputs, citations and funding landing as the whole sheet is revealed",
+  "authors": [
+    "Fenna Okoro"
+  ],
+  "school": "School of Emergent Priorities",
+  "person": "fenna-okoro",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "person": "fenna-okoro"
+      },
+      "title": "The Record and the Ground",
+      "tagline": "Dr Fenna Okoro and the Horizon Register",
+      "byline": "School of Emergent Priorities"
+    },
+    {
+      "type": "people",
+      "line": 1,
+      "people": [
+        "fenna-okoro"
+      ],
+      "at": "Dr"
+    },
+    {
+      "type": "scene",
+      "name": "survey",
+      "line": 2,
+      "contours": "drawn",
+      "marks": "Each",
+      "legend": {
+        "title": "The published outputs of Fenna Okoro",
+        "rows": [
+          [
+            "mark",
+            "one output"
+          ],
+          [
+            "track",
+            "one output citing another"
+          ],
+          [
+            "marker",
+            "her five most cited"
+          ]
+        ],
+        "note": "Outputs whose titles share words, or that cite one another, are set together."
+      },
+      "names": {
+        "register": [
+          392,
+          372
+        ],
+        "count": [
+          693,
+          180
+        ],
+        "record": [
+          300,
+          734
+        ],
+        "forecast": [
+          313,
+          97
+        ],
+        "measuring": [
+          689,
+          811
+        ],
+        "queue": [
+          775,
+          501
+        ]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "flight",
+      "line": 3,
+      "stops": [
+        {
+          "region": "queue",
+          "go": "Start",
+          "zoom": 2.4,
+          "markers": [
+            {
+              "output": "slop-paper-developing-a-taxonomy-236v83",
+              "on": "Start",
+              "plate": [
+                -67,
+                150,
+                470
+              ]
+            },
+            {
+              "output": "slop-paper-the-private-vocabulary-3rm0mo",
+              "on": "next",
+              "plate": [
+                -240,
+                -520,
+                560
+              ]
+            }
+          ]
+        },
+        {
+          "region": "measuring",
+          "go": "South",
+          "zoom": 2.4,
+          "markers": [
+            {
+              "output": "slop-paper-a-typology-of-2iwb4d",
+              "on": "South",
+              "plate": [
+                -470,
+                230,
+                620
+              ]
+            }
+          ],
+          "offset": [
+            0,
+            -60
+          ]
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "funded",
+      "line": 4,
+      "stops": [
+        {
+          "region": "register",
+          "go": "West",
+          "zoom": 2.4,
+          "markers": [
+            {
+              "output": "slop-paper-food-hygiene-star-ratings-akmw3y",
+              "on": "West",
+              "plate": [
+                50,
+                -190,
+                330
+              ]
+            },
+            {
+              "output": "slop-poster-although-every-outgoing-7i89xd",
+              "on": "West",
+              "plate": [
+                60,
+                -70,
+                270
+              ]
+            }
+          ],
+          "pin": {
+            "grant": 1,
+            "on": "forty",
+            "plate": [
+              -314,
+              65,
+              560
+            ]
+          },
+          "offset": [
+            20,
+            0
+          ]
+        },
+        {
+          "region": "forecast",
+          "go": "North",
+          "zoom": 2.4,
+          "pin": {
+            "grant": 0,
+            "on": "forecast",
+            "plate": [
+              -200,
+              110,
+              700
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "whole",
+      "line": 5,
+      "outputs": "Two",
+      "citations": "Nine",
+      "funding": "More",
+      "labels": {
+        "outputs": "outputs",
+        "citations": "citations",
+        "funding": "in research funding, across two awards"
+      }
+    },
+    {
+      "type": "quote",
+      "line": 6,
+      "image": {
+        "person": "fenna-okoro"
+      },
+      "text": "Every institution keeps a record. I go and check it against the ground.",
+      "highlight": "check it against the ground.",
+      "attribution": "Dr Fenna Okoro",
+      "spoken": true
+    },
+    {
+      "type": "close",
+      "line": 7,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "Explore"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ]
+      ]
+    }
+  ]
+}
