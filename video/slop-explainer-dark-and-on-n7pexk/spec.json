@@ -1,0 +1,98 @@
+{
+  "kind": "explainer",
+  "title": "Dark, and On No List, Explained",
+  "subtitle": "Iben Chikere, Runa Adegoke and Lindiwe Achterberg on the dark streetlights that three lists between them never named",
+  "summary": "A research explainer from the School of Emergent Priorities on Iben Chikere, Runa Adegoke and Lindiwe Achterberg's three-list estimate of the unlit streetlights across 62 residential streets. It follows one street's dark lamps past a resident's report, a contractor's night drive and a blind walking survey, then lets the three lists add up to 271 named lamps against an estimated 486. The authors describe the work in their own words, from the quietest-reporting streets to the rectification rate that counts only what was reported.",
+  "topic": "A research explainer of the poster estimating the unlit streetlights on 62 residential streets by capture-recapture across resident reports, a contractor's night-drive audit and a blinded walking survey, which name 271 dark lamps against an estimated 486 (95% CI 402-612), 44.2 per cent on no list, with ascertainment falling from 90.5 per cent in the highest-reporting quintile to 27.7 per cent in the lowest, beside a published rectification rate of 96.1 per cent whose denominator is the 208 reports",
+  "authors": [
+    "Iben Chikere",
+    "Runa Adegoke",
+    "Lindiwe Achterberg"
+  ],
+  "school": "School of Emergent Priorities",
+  "output": "slop-poster-streetlights-nobody-reported-69l72s",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-poster-streetlights-nobody-reported-69l72s"
+      },
+      "title": "Dark, and On No List",
+      "tagline": "A Three-List Capture–Recapture Estimate of Unlit Streetlights",
+      "byline": "Iben Chikere, Runa Adegoke and Lindiwe Achterberg, School of Emergent Priorities"
+    },
+    {
+      "type": "scene",
+      "name": "streets",
+      "line": 1,
+      "from": "went"
+    },
+    {
+      "type": "scene",
+      "name": "lists",
+      "line": 2,
+      "speaker": {
+        "headshot": "iben-chikere"
+      },
+      "speakerName": "Dr Iben Chikere"
+    },
+    {
+      "type": "stat",
+      "line": 4,
+      "value": 44.2,
+      "format": "decimal",
+      "suffix": "%",
+      "label": "of dark lamps estimated to be on no list",
+      "from": "estimated"
+    },
+    {
+      "type": "quote",
+      "line": 4,
+      "from": "in",
+      "spoken": true,
+      "image": {
+        "person": "runa-adegoke"
+      },
+      "text": "Two in five dark lamps are on nobody’s list.",
+      "highlight": "on nobody’s list.",
+      "attribution": "Dr Runa Adegoke"
+    },
+    {
+      "type": "scene",
+      "name": "quintiles",
+      "line": 5
+    },
+    {
+      "type": "scene",
+      "name": "rate",
+      "line": 6,
+      "speaker": {
+        "headshot": "lindiwe-achterberg"
+      },
+      "speakerName": "Dr Lindiwe Achterberg"
+    },
+    {
+      "type": "scene",
+      "name": "route",
+      "line": 7,
+      "speaker": {
+        "headshot": "iben-chikere"
+      },
+      "speakerName": "Dr Iben Chikere"
+    },
+    {
+      "type": "people",
+      "line": 7,
+      "from": "Next",
+      "people": [
+        "iben-chikere",
+        "runa-adegoke",
+        "lindiwe-achterberg"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
