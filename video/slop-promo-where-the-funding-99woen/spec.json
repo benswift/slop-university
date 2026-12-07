@@ -1,0 +1,38 @@
+{
+  "kind": "promo",
+  "title": "Where the Funding Flows",
+  "subtitle": "Research funding at Slop University",
+  "summary": "A short film from Slop University follows its research funding from source to school. It traces each award from the University's three dedicated schemes, the Indicator Stewardship Seed Fund, the Anticipatory Capability Fund and the Deposit of the Quarter Prize, to the four schools whose researchers hold them. The film closes on the awards arriving one by one since July, and the total they have reached together.",
+  "topic": "a promo of Slop University's research funding, in the narrator's voice: the total and the number of grants and prizes since July, the three internal schemes it flows through and their funders, each school's share as the site counts it, and the awards arriving on a timeline of their dates",
+  "authors": [],
+  "school": "",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "file": "assets/about.avif" },
+      "title": "Where the Funding Flows",
+      "tagline": "Research funding at Slop University"
+    },
+    {
+      "type": "stats",
+      "line": 1,
+      "items": [
+        { "value": 10658142, "format": "money", "count": false, "label": "in research funding", "at": "point" },
+        { "value": 47, "label": "grants and prizes", "at": "Forty-seven" }
+      ]
+    },
+    { "type": "scene", "name": "sources", "line": 2 },
+    { "type": "scene", "name": "schools", "line": 3 },
+    { "type": "scene", "name": "timeline", "line": 4 },
+    {
+      "type": "close",
+      "line": 5,
+      "cta": [
+        ["Website", "slop.university", "Find"],
+        ["Bluesky", "@slop.university", "Bluesky"],
+        ["Email", "outputs@slop.university", "email"]
+      ]
+    }
+  ]
+}
