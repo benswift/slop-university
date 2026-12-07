@@ -1,0 +1,110 @@
+{
+ "kind": "explainer",
+ "title": "Sized for the Deck, Explained",
+ "subtitle": "Gunnhild Ekwueme, Hedvig Anyanwu and Anouk Mensah on the size to cut an offshore platform into, and the supply vessel's deck that decides it",
+ "summary": "A research explainer from the School of Emergent Priorities on Gunnhild Ekwueme, Hedvig Anyanwu and Anouk Mensah's model of the piece-small removal of a 1,920 t gas topside. It runs the campaign twice as a small simulation: cut to the crane's 15 t target, it takes 173 lifts, 23 vessel calls and 182 days; cut to 7 t in summer and 11 t in winter, it takes 310 lifts, 19 calls and 155 days. It closes on where the 27 days come from, which is the deck.",
+ "topic": "A research explainer of the three-limit model of the piece-small removal of a 1,920 t normally unattended gas topside, which finds that sections cut to 7 t in summer and 11 t in winter mean 79 per cent more lifts than the crane chart's 15 t target but fill each weekly backload call's deck better, and finish the campaign in 155 days rather than 182",
+ "authors": [
+  "Gunnhild Ekwueme",
+  "Hedvig Anyanwu",
+  "Anouk Mensah"
+ ],
+ "school": "School of Emergent Priorities",
+ "output": "slop-paper-piece-small-removal-of-nj34g1",
+ "beats": [
+  {
+   "type": "hero",
+   "line": 0,
+   "image": {
+    "output": "slop-paper-piece-small-removal-of-nj34g1"
+   },
+   "title": "Sized for the Deck",
+   "tagline": "Seasonal Section-Mass Targets for the Piece-Small Removal of a Normally Unattended Topside",
+   "byline": "Gunnhild Ekwueme, Hedvig Anyanwu and Anouk Mensah, School of Emergent Priorities"
+  },
+  {
+   "type": "scene",
+   "name": "plan",
+   "line": 1,
+   "records": "cutting",
+   "crane": "crane",
+   "rating": "heaviest",
+   "margin": "less"
+  },
+  {
+   "type": "scene",
+   "name": "call",
+   "line": 2,
+   "step": "calls",
+   "gaps": "gaps",
+   "load": "carries"
+  },
+  {
+   "type": "scene",
+   "name": "run",
+   "line": 3,
+   "play": "Run",
+   "lifts": "One",
+   "landed": "seventy-three",
+   "calls": "Twenty-three",
+   "days": [3, "One", 2]
+  },
+  {
+   "type": "scene",
+   "name": "recut",
+   "line": 4,
+   "reset": "reset",
+   "toggle": "smaller",
+   "summer": "seven",
+   "winter": "eleven"
+  },
+  {
+   "type": "scene",
+   "name": "rerun",
+   "line": 5,
+   "sections": "three",
+   "more": "seventy-nine",
+   "play": "But",
+   "winter": [5, "and", 2],
+   "calls": [6, "Nineteen"],
+   "day": [6, "day"],
+   "gap": [6, "twenty-seven"]
+  },
+  {
+   "type": "quote",
+   "line": 7,
+   "image": {
+    "output": "slop-paper-piece-small-removal-of-nj34g1"
+   },
+   "text": "The saving does not come from the crane. It comes from the deck.",
+   "highlight": "from the deck.",
+   "attribution": "Ekwueme, Anyanwu and Mensah",
+   "spoken": true
+  },
+  {
+   "type": "people",
+   "line": 8,
+   "people": [
+    "gunnhild-ekwueme",
+    "hedvig-anyanwu",
+    "anouk-mensah"
+   ],
+   "at": [
+    "Gunnhild",
+    "Hedvig",
+    "Anouk"
+   ]
+  },
+  {
+   "type": "statement",
+   "line": 8,
+   "from": "cut",
+   "kicker": "Ekwueme, Anyanwu and Mensah",
+   "text": "The crane chart is the right target only where a quarter or less of each call is workable.",
+   "highlight": "a quarter or less"
+  },
+  {
+   "type": "close"
+  }
+ ]
+}
