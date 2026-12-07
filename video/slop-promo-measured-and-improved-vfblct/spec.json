@@ -1,0 +1,127 @@
+{
+  "kind": "promo",
+  "title": "Measured and Improved",
+  "subtitle": "The School of Continuous Improvement",
+  "summary": "A short film from the School of Continuous Improvement, the University's home of measurement and process, shows the school's research record drawn from its own ledger. Its outputs arrive day by day from its first in July, its citation network draws itself one citation at a time, and its four most-cited papers, on a warehouse checkbox, a strata intercom, a bowling alley's scoring and an irrigation controller, step out of it. Associate Professor Casimir Beng says what he brings to the work, and the film closes on the school's h-index and its grants and prizes.",
+  "topic": "a promo of the School of Continuous Improvement in the narrator's voice, with one line from Associate Professor Casimir Beng: its research outputs since July as a timeline, its citation network drawn from the ledger, its four most-cited papers, its h-index set against the other schools', and its grants and prizes",
+  "authors": [],
+  "school": "School of Continuous Improvement",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "file": "assets/school.avif"
+      },
+      "title": "Measured and Improved",
+      "tagline": "The School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "timeline",
+      "line": 1,
+      "at": "Since",
+      "until": "forty-six"
+    },
+    {
+      "type": "scene",
+      "name": "network",
+      "line": 2,
+      "at": "Their",
+      "until": "seventy-two",
+      "covers": [
+        {
+          "thumb": "slop-paper-a-warehouse-s-food-handling-amx2a8",
+          "title": "Ticked, Not Tested",
+          "at": [
+            3,
+            "warehouse"
+          ]
+        },
+        {
+          "thumb": "slop-paper-interviewing-strata-residents-22tpz2",
+          "title": "The Tap That Counts",
+          "at": [
+            3,
+            "strata"
+          ]
+        },
+        {
+          "thumb": "slop-paper-building-a-cheap-m0pulh",
+          "title": "Agreed Until It Mattered",
+          "at": [
+            3,
+            "bowling"
+          ]
+        },
+        {
+          "thumb": "slop-paper-validating-whether-the-wg3zm4",
+          "title": "The Schedule Waters Regardless",
+          "at": [
+            3,
+            "irrigation"
+          ]
+        }
+      ],
+      "dim": [
+        3,
+        "most-cited"
+      ]
+    },
+    {
+      "type": "quote",
+      "line": 4,
+      "image": {
+        "person": "casimir-beng"
+      },
+      "spoken": true,
+      "text": "I trained to keep machines inside tolerance. Now I check the measures that institutions run on.",
+      "highlight": "the measures that institutions run on.",
+      "attribution": "Associate Professor Casimir Beng",
+      "at": "I"
+    },
+    {
+      "type": "scene",
+      "name": "hindex",
+      "line": 5,
+      "at": "h-index",
+      "land": "thirty-four",
+      "compare": "No"
+    },
+    {
+      "type": "stats",
+      "line": 6,
+      "items": [
+        {
+          "value": 26,
+          "label": "grants and prizes"
+        },
+        {
+          "value": 6.0,
+          "format": "decimal",
+          "prefix": "$",
+          "suffix": "M",
+          "label": "awarded in funding",
+          "at": "worth",
+          "count": false
+        }
+      ]
+    },
+    {
+      "type": "close",
+      "line": 7,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "See"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ]
+      ]
+    }
+  ]
+}
