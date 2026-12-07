@@ -1,0 +1,89 @@
+{
+  "kind": "explainer",
+  "title": "Inside the Design Space, Five Years at a Glance",
+  "subtitle": "The School of Continuous Improvement's Impact Report 2021–2026 as a dashboard: five years of designed experiments with drug-delivery formulation groups, one tile at a time",
+  "summary": "A research explainer from the School of Continuous Improvement on its Impact Report 2021–2026, Inside the Design Space, by Ingeborg Nwachukwu, Dagny Okafor and Signy Okpara. It sets the report's headline figures out as a wall of live tiles and opens each impact area in turn: the variance audits that took recipe from 8 to 44 per cent of between-batch variance, the 214 Sprint graduates followed for two years, the 386 design reports reviewed, and the 143 sealed predictions made ahead of confirmation runs. All three authors describe the work in their own words.",
+  "topic": "A research explainer of the School of Continuous Improvement's Impact Report 2021–2026 on five years of teaching designed experiments to pharmaceutics and formulation groups, with the report's headline figures and charts drawn as an animated dashboard",
+  "authors": [
+    "Ingeborg Nwachukwu",
+    "Dagny Okafor",
+    "Signy Okpara"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-impact-inside-the-design-ywvxad",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-impact-inside-the-design-ywvxad" },
+      "title": "Inside the Design Space",
+      "tagline": "Impact Report 2021–2026",
+      "byline": "Ingeborg Nwachukwu, Dagny Okafor and Signy Okpara, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "wall",
+      "line": 1,
+      "at": "designed",
+      "collab": "fifty-two",
+      "cursor": "glance"
+    },
+    {
+      "type": "scene",
+      "name": "variance",
+      "line": 2,
+      "open": "First",
+      "audit": "audit",
+      "bench": "bench",
+      "addition": "addition",
+      "recipe": "recipe",
+      "speaker": { "headshot": "signy-okpara" },
+      "pump": [3, "metered"],
+      "station": [3, "single"],
+      "groups": [4, "eleven"],
+      "from8": [4, "eight"],
+      "to44": [4, "forty-four"]
+    },
+    {
+      "type": "scene",
+      "name": "sprint",
+      "line": 5,
+      "speaker": { "headshot": "ingeborg-nwachukwu" },
+      "marks": "fourteen",
+      "year1": "Sixty-one",
+      "year2": "thirty-eight"
+    },
+    {
+      "type": "scene",
+      "name": "reports",
+      "line": 6,
+      "speaker": { "headshot": "dagny-okafor" },
+      "count": "reviewed",
+      "listed": "listed",
+      "lo": "eleven",
+      "hi": "ninety-six"
+    },
+    {
+      "type": "scene",
+      "name": "sealed",
+      "line": 7,
+      "seal": "sealed",
+      "open": "seventeen",
+      "interval": "interval"
+    },
+    {
+      "type": "scene",
+      "name": "glance",
+      "line": 8,
+      "at": "Director's"
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "from": "Ingeborg",
+      "people": ["ingeborg-nwachukwu", "dagny-okafor", "signy-okpara"],
+      "at": ["by", "Dagny", "Signy"]
+    },
+    { "type": "close" }
+  ]
+}
