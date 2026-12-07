@@ -1,0 +1,1310 @@
+{
+ "duration": 78.6,
+ "lines": [
+  {
+   "caption": "A robot meets a walker in a narrow corridor. It has to pass on one side or the other.",
+   "speaker": null,
+   "start": 2.0,
+   "end": 6.44,
+   "segments": [
+    {
+     "caption": "A robot meets a walker in a narrow corridor.",
+     "start": 2.0,
+     "end": 4.14
+    },
+    {
+     "caption": "It has to pass on one side or the other.",
+     "start": 4.44,
+     "end": 6.44
+    }
+   ],
+   "words": [
+    {
+     "w": "A",
+     "start": 2.0,
+     "end": 2.093
+    },
+    {
+     "w": "robot",
+     "start": 2.174,
+     "end": 2.453
+    },
+    {
+     "w": "meets",
+     "start": 2.499,
+     "end": 2.731
+    },
+    {
+     "w": "a",
+     "start": 2.789,
+     "end": 2.813
+    },
+    {
+     "w": "walker",
+     "start": 2.871,
+     "end": 3.149
+    },
+    {
+     "w": "in",
+     "start": 3.196,
+     "end": 3.254
+    },
+    {
+     "w": "a",
+     "start": 3.3,
+     "end": 3.324
+    },
+    {
+     "w": "narrow",
+     "start": 3.37,
+     "end": 3.625
+    },
+    {
+     "w": "corridor.",
+     "start": 3.683,
+     "end": 4.14
+    },
+    {
+     "w": "It",
+     "start": 4.44,
+     "end": 4.579
+    },
+    {
+     "w": "has",
+     "start": 4.626,
+     "end": 4.73
+    },
+    {
+     "w": "to",
+     "start": 4.777,
+     "end": 4.823
+    },
+    {
+     "w": "pass",
+     "start": 4.893,
+     "end": 5.229
+    },
+    {
+     "w": "on",
+     "start": 5.276,
+     "end": 5.369
+    },
+    {
+     "w": "one",
+     "start": 5.45,
+     "end": 5.636
+    },
+    {
+     "w": "side",
+     "start": 5.682,
+     "end": 5.973
+    },
+    {
+     "w": "or",
+     "start": 6.007,
+     "end": 6.054
+    },
+    {
+     "w": "the",
+     "start": 6.089,
+     "end": 6.158
+    },
+    {
+     "w": "other.",
+     "start": 6.205,
+     "end": 6.44
+    }
+   ]
+  },
+  {
+   "caption": "Its planner redraws the path many times a second, and every redraw decides the side again.",
+   "speaker": null,
+   "start": 7.24,
+   "end": 12.65,
+   "segments": [
+    {
+     "caption": "Its planner redraws the path many times a second,",
+     "start": 7.24,
+     "end": 9.7
+    },
+    {
+     "caption": "and every redraw decides the side again.",
+     "start": 9.9,
+     "end": 12.65
+    }
+   ],
+   "words": [
+    {
+     "w": "Its",
+     "start": 7.24,
+     "end": 7.461
+    },
+    {
+     "w": "planner",
+     "start": 7.507,
+     "end": 7.797
+    },
+    {
+     "w": "redraws",
+     "start": 7.844,
+     "end": 8.262
+    },
+    {
+     "w": "the",
+     "start": 8.308,
+     "end": 8.378
+    },
+    {
+     "w": "path",
+     "start": 8.424,
+     "end": 8.714
+    },
+    {
+     "w": "many",
+     "start": 8.784,
+     "end": 8.958
+    },
+    {
+     "w": "times",
+     "start": 9.016,
+     "end": 9.249
+    },
+    {
+     "w": "a",
+     "start": 9.283,
+     "end": 9.318
+    },
+    {
+     "w": "second,",
+     "start": 9.365,
+     "end": 9.7
+    },
+    {
+     "w": "and",
+     "start": 9.9,
+     "end": 10.016
+    },
+    {
+     "w": "every",
+     "start": 10.109,
+     "end": 10.388
+    },
+    {
+     "w": "redraw",
+     "start": 10.446,
+     "end": 10.817
+    },
+    {
+     "w": "decides",
+     "start": 11.061,
+     "end": 11.56
+    },
+    {
+     "w": "the",
+     "start": 11.583,
+     "end": 11.711
+    },
+    {
+     "w": "side",
+     "start": 11.827,
+     "end": 12.187
+    },
+    {
+     "w": "again.",
+     "start": 12.222,
+     "end": 12.65
+    }
+   ]
+  },
+  {
+   "caption": "When the walker is near the centre line, both sides cost almost the same. Noise in the tracker alone flips the choice, and the robot weaves.",
+   "speaker": "anneke-tolan",
+   "start": 13.45,
+   "end": 20.94,
+   "segments": [
+    {
+     "caption": "When the walker is near the centre line, both sides cost almost the same.",
+     "start": 13.45,
+     "end": 17.34
+    },
+    {
+     "caption": "Noise in the tracker alone flips the choice, and the robot weaves.",
+     "start": 17.64,
+     "end": 20.94
+    }
+   ],
+   "words": [
+    {
+     "w": "When",
+     "start": 13.45,
+     "end": 13.636
+    },
+    {
+     "w": "the",
+     "start": 13.671,
+     "end": 13.74
+    },
+    {
+     "w": "walker",
+     "start": 13.798,
+     "end": 14.065
+    },
+    {
+     "w": "is",
+     "start": 14.112,
+     "end": 14.193
+    },
+    {
+     "w": "near",
+     "start": 14.251,
+     "end": 14.402
+    },
+    {
+     "w": "the",
+     "start": 14.46,
+     "end": 14.541
+    },
+    {
+     "w": "centre",
+     "start": 14.599,
+     "end": 14.936
+    },
+    {
+     "w": "line,",
+     "start": 14.994,
+     "end": 15.354
+    },
+    {
+     "w": "both",
+     "start": 15.528,
+     "end": 15.76
+    },
+    {
+     "w": "sides",
+     "start": 15.807,
+     "end": 16.085
+    },
+    {
+     "w": "cost",
+     "start": 16.144,
+     "end": 16.387
+    },
+    {
+     "w": "almost",
+     "start": 16.457,
+     "end": 16.794
+    },
+    {
+     "w": "the",
+     "start": 16.829,
+     "end": 16.91
+    },
+    {
+     "w": "same.",
+     "start": 16.979,
+     "end": 17.34
+    },
+    {
+     "w": "Noise",
+     "start": 17.64,
+     "end": 17.988
+    },
+    {
+     "w": "in",
+     "start": 18.023,
+     "end": 18.093
+    },
+    {
+     "w": "the",
+     "start": 18.116,
+     "end": 18.186
+    },
+    {
+     "w": "tracker",
+     "start": 18.232,
+     "end": 18.557
+    },
+    {
+     "w": "alone",
+     "start": 18.604,
+     "end": 18.871
+    },
+    {
+     "w": "flips",
+     "start": 18.905,
+     "end": 19.207
+    },
+    {
+     "w": "the",
+     "start": 19.242,
+     "end": 19.323
+    },
+    {
+     "w": "choice,",
+     "start": 19.381,
+     "end": 19.73
+    },
+    {
+     "w": "and",
+     "start": 19.753,
+     "end": 19.904
+    },
+    {
+     "w": "the",
+     "start": 19.939,
+     "end": 20.008
+    },
+    {
+     "w": "robot",
+     "start": 20.055,
+     "end": 20.426
+    },
+    {
+     "w": "weaves.",
+     "start": 20.484,
+     "end": 20.94
+    }
+   ]
+  },
+  {
+   "caption": "The team counted how often it switched back, in twenty-four thousand simulated passes and four hundred and twelve passes by four campus robots.",
+   "speaker": null,
+   "start": 21.74,
+   "end": 29.94,
+   "segments": [
+    {
+     "caption": "The team counted how often it switched back, in twenty-four thousand simulated passes",
+     "start": 21.74,
+     "end": 26.05
+    },
+    {
+     "caption": "and four hundred and twelve passes by four campus robots.",
+     "start": 26.25,
+     "end": 29.94
+    }
+   ],
+   "words": [
+    {
+     "w": "The",
+     "start": 21.74,
+     "end": 21.914
+    },
+    {
+     "w": "team",
+     "start": 21.972,
+     "end": 22.181
+    },
+    {
+     "w": "counted",
+     "start": 22.251,
+     "end": 22.576
+    },
+    {
+     "w": "how",
+     "start": 22.611,
+     "end": 22.715
+    },
+    {
+     "w": "often",
+     "start": 22.785,
+     "end": 22.982
+    },
+    {
+     "w": "it",
+     "start": 23.017,
+     "end": 23.075
+    },
+    {
+     "w": "switched",
+     "start": 23.122,
+     "end": 23.389
+    },
+    {
+     "w": "back,",
+     "start": 23.412,
+     "end": 23.772
+    },
+    {
+     "w": "in",
+     "start": 23.981,
+     "end": 24.108
+    },
+    {
+     "w": "twenty-four",
+     "start": 24.166,
+     "end": 24.712
+    },
+    {
+     "w": "thousand",
+     "start": 24.77,
+     "end": 25.107
+    },
+    {
+     "w": "simulated",
+     "start": 25.165,
+     "end": 25.618
+    },
+    {
+     "w": "passes",
+     "start": 25.664,
+     "end": 26.05
+    },
+    {
+     "w": "and",
+     "start": 26.25,
+     "end": 26.378
+    },
+    {
+     "w": "four",
+     "start": 26.459,
+     "end": 26.668
+    },
+    {
+     "w": "hundred",
+     "start": 26.703,
+     "end": 26.947
+    },
+    {
+     "w": "and",
+     "start": 26.97,
+     "end": 27.039
+    },
+    {
+     "w": "twelve",
+     "start": 27.086,
+     "end": 27.399
+    },
+    {
+     "w": "passes",
+     "start": 27.446,
+     "end": 27.899
+    },
+    {
+     "w": "by",
+     "start": 28.282,
+     "end": 28.456
+    },
+    {
+     "w": "four",
+     "start": 28.572,
+     "end": 28.793
+    },
+    {
+     "w": "campus",
+     "start": 28.862,
+     "end": 29.245
+    },
+    {
+     "w": "robots.",
+     "start": 29.315,
+     "end": 29.94
+    }
+   ]
+  },
+  {
+   "caption": "As the replanning rate rose from half a hertz to twenty, reversals per pass rose from zero point two one to three point one two.",
+   "speaker": null,
+   "start": 30.54,
+   "end": 38.61,
+   "segments": [
+    {
+     "caption": "As the replanning rate rose from half a hertz to twenty,",
+     "start": 30.54,
+     "end": 34.15
+    },
+    {
+     "caption": "reversals per pass rose from zero point two one to three point one two.",
+     "start": 34.35,
+     "end": 38.61
+    }
+   ],
+   "words": [
+    {
+     "w": "As",
+     "start": 30.54,
+     "end": 30.772
+    },
+    {
+     "w": "the",
+     "start": 30.819,
+     "end": 30.888
+    },
+    {
+     "w": "replanning",
+     "start": 30.958,
+     "end": 31.446
+    },
+    {
+     "w": "rate",
+     "start": 31.492,
+     "end": 31.678
+    },
+    {
+     "w": "rose",
+     "start": 31.724,
+     "end": 32.084
+    },
+    {
+     "w": "from",
+     "start": 32.131,
+     "end": 32.328
+    },
+    {
+     "w": "half",
+     "start": 32.444,
+     "end": 32.676
+    },
+    {
+     "w": "a",
+     "start": 32.746,
+     "end": 32.769
+    },
+    {
+     "w": "hertz",
+     "start": 32.839,
+     "end": 33.175
+    },
+    {
+     "w": "to",
+     "start": 33.559,
+     "end": 33.686
+    },
+    {
+     "w": "twenty,",
+     "start": 33.744,
+     "end": 34.15
+    },
+    {
+     "w": "reversals",
+     "start": 34.35,
+     "end": 34.93
+    },
+    {
+     "w": "per",
+     "start": 35.0,
+     "end": 35.139
+    },
+    {
+     "w": "pass",
+     "start": 35.209,
+     "end": 35.488
+    },
+    {
+     "w": "rose",
+     "start": 35.569,
+     "end": 35.813
+    },
+    {
+     "w": "from",
+     "start": 35.836,
+     "end": 35.975
+    },
+    {
+     "w": "zero",
+     "start": 36.045,
+     "end": 36.266
+    },
+    {
+     "w": "point",
+     "start": 36.324,
+     "end": 36.521
+    },
+    {
+     "w": "two",
+     "start": 36.556,
+     "end": 36.684
+    },
+    {
+     "w": "one",
+     "start": 36.765,
+     "end": 37.067
+    },
+    {
+     "w": "to",
+     "start": 37.218,
+     "end": 37.334
+    },
+    {
+     "w": "three",
+     "start": 37.403,
+     "end": 37.659
+    },
+    {
+     "w": "point",
+     "start": 37.717,
+     "end": 37.926
+    },
+    {
+     "w": "one",
+     "start": 37.996,
+     "end": 38.181
+    },
+    {
+     "w": "two.",
+     "start": 38.216,
+     "end": 38.61
+    }
+   ]
+  },
+  {
+   "caption": "So we added a commitment rule. The robot changes side only when the other side is twelve per cent cheaper, and only after it has held its side for a second.",
+   "speaker": "mirela-hanke",
+   "start": 39.41,
+   "end": 47.62,
+   "segments": [
+    {
+     "caption": "So we added a commitment rule.",
+     "start": 39.41,
+     "end": 40.92
+    },
+    {
+     "caption": "The robot changes side only when the other side is twelve per cent cheaper,",
+     "start": 41.12,
+     "end": 44.86
+    },
+    {
+     "caption": "and only after it has held its side for a second.",
+     "start": 45.06,
+     "end": 47.62
+    }
+   ],
+   "words": [
+    {
+     "w": "So",
+     "start": 39.41,
+     "end": 39.573
+    },
+    {
+     "w": "we",
+     "start": 39.642,
+     "end": 39.793
+    },
+    {
+     "w": "added",
+     "start": 39.863,
+     "end": 40.13
+    },
+    {
+     "w": "a",
+     "start": 40.165,
+     "end": 40.188
+    },
+    {
+     "w": "commitment",
+     "start": 40.234,
+     "end": 40.629
+    },
+    {
+     "w": "rule.",
+     "start": 40.664,
+     "end": 40.92
+    },
+    {
+     "w": "The",
+     "start": 41.12,
+     "end": 41.259
+    },
+    {
+     "w": "robot",
+     "start": 41.329,
+     "end": 41.735
+    },
+    {
+     "w": "changes",
+     "start": 41.793,
+     "end": 42.142
+    },
+    {
+     "w": "side",
+     "start": 42.165,
+     "end": 42.397
+    },
+    {
+     "w": "only",
+     "start": 42.455,
+     "end": 42.745
+    },
+    {
+     "w": "when",
+     "start": 42.792,
+     "end": 42.931
+    },
+    {
+     "w": "the",
+     "start": 42.966,
+     "end": 43.036
+    },
+    {
+     "w": "other",
+     "start": 43.105,
+     "end": 43.314
+    },
+    {
+     "w": "side",
+     "start": 43.372,
+     "end": 43.616
+    },
+    {
+     "w": "is",
+     "start": 43.651,
+     "end": 43.732
+    },
+    {
+     "w": "twelve",
+     "start": 43.779,
+     "end": 44.046
+    },
+    {
+     "w": "per",
+     "start": 44.081,
+     "end": 44.185
+    },
+    {
+     "w": "cent",
+     "start": 44.208,
+     "end": 44.371
+    },
+    {
+     "w": "cheaper,",
+     "start": 44.417,
+     "end": 44.86
+    },
+    {
+     "w": "and",
+     "start": 45.06,
+     "end": 45.257
+    },
+    {
+     "w": "only",
+     "start": 45.327,
+     "end": 45.629
+    },
+    {
+     "w": "after",
+     "start": 45.71,
+     "end": 45.966
+    },
+    {
+     "w": "it",
+     "start": 46.0,
+     "end": 46.047
+    },
+    {
+     "w": "has",
+     "start": 46.07,
+     "end": 46.151
+    },
+    {
+     "w": "held",
+     "start": 46.198,
+     "end": 46.395
+    },
+    {
+     "w": "its",
+     "start": 46.442,
+     "end": 46.569
+    },
+    {
+     "w": "side",
+     "start": 46.604,
+     "end": 46.941
+    },
+    {
+     "w": "for",
+     "start": 46.976,
+     "end": 47.08
+    },
+    {
+     "w": "a",
+     "start": 47.127,
+     "end": 47.161
+    },
+    {
+     "w": "second.",
+     "start": 47.208,
+     "end": 47.62
+    }
+   ]
+  },
+  {
+   "caption": "Under the rule, reversals held near zero point one three per pass, at every rate.",
+   "speaker": null,
+   "start": 48.42,
+   "end": 53.09,
+   "segments": [
+    {
+     "caption": "Under the rule, reversals held near zero point one three per pass, at every rate.",
+     "start": 48.42,
+     "end": 53.09
+    }
+   ],
+   "words": [
+    {
+     "w": "Under",
+     "start": 48.42,
+     "end": 48.675
+    },
+    {
+     "w": "the",
+     "start": 48.71,
+     "end": 48.78
+    },
+    {
+     "w": "rule,",
+     "start": 48.838,
+     "end": 49.163
+    },
+    {
+     "w": "reversals",
+     "start": 49.279,
+     "end": 49.767
+    },
+    {
+     "w": "held",
+     "start": 49.813,
+     "end": 49.987
+    },
+    {
+     "w": "near",
+     "start": 50.034,
+     "end": 50.173
+    },
+    {
+     "w": "zero",
+     "start": 50.243,
+     "end": 50.521
+    },
+    {
+     "w": "point",
+     "start": 50.603,
+     "end": 50.788
+    },
+    {
+     "w": "one",
+     "start": 50.858,
+     "end": 51.032
+    },
+    {
+     "w": "three",
+     "start": 51.067,
+     "end": 51.288
+    },
+    {
+     "w": "per",
+     "start": 51.346,
+     "end": 51.473
+    },
+    {
+     "w": "pass,",
+     "start": 51.543,
+     "end": 51.949
+    },
+    {
+     "w": "at",
+     "start": 52.158,
+     "end": 52.321
+    },
+    {
+     "w": "every",
+     "start": 52.414,
+     "end": 52.762
+    },
+    {
+     "w": "rate.",
+     "start": 52.843,
+     "end": 53.09
+    }
+   ]
+  },
+  {
+   "caption": "On our robots at twenty hertz, median hesitation fell from six point one seconds to one point one. The cost was three to four centimetres of clearance when a walker crossed late.",
+   "speaker": "joost-nwosu",
+   "start": 53.89,
+   "end": 63.52,
+   "segments": [
+    {
+     "caption": "On our robots at twenty hertz, median hesitation fell from six point one seconds to one point one.",
+     "start": 53.89,
+     "end": 59.6
+    },
+    {
+     "caption": "The cost was three to four centimetres of clearance when a walker crossed late.",
+     "start": 59.9,
+     "end": 63.52
+    }
+   ],
+   "words": [
+    {
+     "w": "On",
+     "start": 53.89,
+     "end": 54.064
+    },
+    {
+     "w": "our",
+     "start": 54.099,
+     "end": 54.18
+    },
+    {
+     "w": "robots",
+     "start": 54.227,
+     "end": 54.633
+    },
+    {
+     "w": "at",
+     "start": 54.668,
+     "end": 54.726
+    },
+    {
+     "w": "twenty",
+     "start": 54.749,
+     "end": 55.039
+    },
+    {
+     "w": "hertz,",
+     "start": 55.097,
+     "end": 55.631
+    },
+    {
+     "w": "median",
+     "start": 55.957,
+     "end": 56.351
+    },
+    {
+     "w": "hesitation",
+     "start": 56.409,
+     "end": 57.001
+    },
+    {
+     "w": "fell",
+     "start": 57.083,
+     "end": 57.327
+    },
+    {
+     "w": "from",
+     "start": 57.408,
+     "end": 57.559
+    },
+    {
+     "w": "six",
+     "start": 57.628,
+     "end": 57.837
+    },
+    {
+     "w": "point",
+     "start": 57.895,
+     "end": 58.081
+    },
+    {
+     "w": "one",
+     "start": 58.139,
+     "end": 58.302
+    },
+    {
+     "w": "seconds",
+     "start": 58.337,
+     "end": 58.697
+    },
+    {
+     "w": "to",
+     "start": 58.731,
+     "end": 58.801
+    },
+    {
+     "w": "one",
+     "start": 58.882,
+     "end": 59.022
+    },
+    {
+     "w": "point",
+     "start": 59.056,
+     "end": 59.265
+    },
+    {
+     "w": "one.",
+     "start": 59.335,
+     "end": 59.6
+    },
+    {
+     "w": "The",
+     "start": 59.9,
+     "end": 60.039
+    },
+    {
+     "w": "cost",
+     "start": 60.097,
+     "end": 60.341
+    },
+    {
+     "w": "was",
+     "start": 60.388,
+     "end": 60.504
+    },
+    {
+     "w": "three",
+     "start": 60.562,
+     "end": 60.794
+    },
+    {
+     "w": "to",
+     "start": 60.829,
+     "end": 60.875
+    },
+    {
+     "w": "four",
+     "start": 60.945,
+     "end": 61.131
+    },
+    {
+     "w": "centimetres",
+     "start": 61.189,
+     "end": 61.723
+    },
+    {
+     "w": "of",
+     "start": 61.758,
+     "end": 61.804
+    },
+    {
+     "w": "clearance",
+     "start": 61.827,
+     "end": 62.199
+    },
+    {
+     "w": "when",
+     "start": 62.222,
+     "end": 62.326
+    },
+    {
+     "w": "a",
+     "start": 62.361,
+     "end": 62.385
+    },
+    {
+     "w": "walker",
+     "start": 62.454,
+     "end": 62.756
+    },
+    {
+     "w": "crossed",
+     "start": 62.826,
+     "end": 63.162
+    },
+    {
+     "w": "late.",
+     "start": 63.209,
+     "end": 63.52
+    }
+   ]
+  },
+  {
+   "caption": "Replanning often and changing sides often are separable. With the rule in place, the rate can be set for reaction time alone.",
+   "speaker": null,
+   "start": 64.32,
+   "end": 71.48,
+   "segments": [
+    {
+     "caption": "Replanning often and changing sides often are separable.",
+     "start": 64.32,
+     "end": 67.53
+    },
+    {
+     "caption": "With the rule in place, the rate can be set for reaction time alone.",
+     "start": 67.83,
+     "end": 71.48
+    }
+   ],
+   "words": [
+    {
+     "w": "Replanning",
+     "start": 64.32,
+     "end": 64.842
+    },
+    {
+     "w": "often",
+     "start": 64.9,
+     "end": 65.202
+    },
+    {
+     "w": "and",
+     "start": 65.26,
+     "end": 65.4
+    },
+    {
+     "w": "changing",
+     "start": 65.481,
+     "end": 65.887
+    },
+    {
+     "w": "sides",
+     "start": 65.945,
+     "end": 66.236
+    },
+    {
+     "w": "often",
+     "start": 66.305,
+     "end": 66.549
+    },
+    {
+     "w": "are",
+     "start": 66.607,
+     "end": 66.805
+    },
+    {
+     "w": "separable.",
+     "start": 66.886,
+     "end": 67.53
+    },
+    {
+     "w": "With",
+     "start": 67.83,
+     "end": 68.051
+    },
+    {
+     "w": "the",
+     "start": 68.074,
+     "end": 68.143
+    },
+    {
+     "w": "rule",
+     "start": 68.19,
+     "end": 68.41
+    },
+    {
+     "w": "in",
+     "start": 68.445,
+     "end": 68.503
+    },
+    {
+     "w": "place,",
+     "start": 68.561,
+     "end": 68.945
+    },
+    {
+     "w": "the",
+     "start": 68.991,
+     "end": 69.095
+    },
+    {
+     "w": "rate",
+     "start": 69.165,
+     "end": 69.339
+    },
+    {
+     "w": "can",
+     "start": 69.363,
+     "end": 69.467
+    },
+    {
+     "w": "be",
+     "start": 69.513,
+     "end": 69.583
+    },
+    {
+     "w": "set",
+     "start": 69.63,
+     "end": 69.85
+    },
+    {
+     "w": "for",
+     "start": 69.897,
+     "end": 70.001
+    },
+    {
+     "w": "reaction",
+     "start": 70.059,
+     "end": 70.442
+    },
+    {
+     "w": "time",
+     "start": 70.5,
+     "end": 70.802
+    },
+    {
+     "w": "alone.",
+     "start": 70.86,
+     "end": 71.48
+    }
+   ]
+  },
+  {
+   "caption": "Replan Fast, Commit Slowly is by Anneke Tolan, Mirela Hanke and Joost Nwosu.",
+   "speaker": null,
+   "start": 72.48,
+   "end": 77.1,
+   "segments": [
+    {
+     "caption": "Replan Fast, Commit Slowly is by Anneke Tolan, Mirela Hanke and Joost Nwosu.",
+     "start": 72.48,
+     "end": 77.1
+    }
+   ],
+   "words": [
+    {
+     "w": "Replan",
+     "start": 72.48,
+     "end": 72.886
+    },
+    {
+     "w": "Fast,",
+     "start": 72.968,
+     "end": 73.281
+    },
+    {
+     "w": "Commit",
+     "start": 73.304,
+     "end": 73.548
+    },
+    {
+     "w": "Slowly",
+     "start": 73.595,
+     "end": 73.966
+    },
+    {
+     "w": "is",
+     "start": 74.036,
+     "end": 74.14
+    },
+    {
+     "w": "by",
+     "start": 74.21,
+     "end": 74.338
+    },
+    {
+     "w": "Anneke",
+     "start": 74.407,
+     "end": 74.709
+    },
+    {
+     "w": "Tolan,",
+     "start": 74.756,
+     "end": 75.22
+    },
+    {
+     "w": "Mirela",
+     "start": 75.429,
+     "end": 75.742
+    },
+    {
+     "w": "Hanke",
+     "start": 75.789,
+     "end": 76.126
+    },
+    {
+     "w": "and",
+     "start": 76.195,
+     "end": 76.346
+    },
+    {
+     "w": "Joost",
+     "start": 76.404,
+     "end": 76.648
+    },
+    {
+     "w": "Nwosu.",
+     "start": 76.694,
+     "end": 77.1
+    }
+   ]
+  }
+ ]
+}

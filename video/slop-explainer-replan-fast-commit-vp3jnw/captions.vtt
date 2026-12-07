@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:04.140
+A robot meets a walker in a narrow corridor.
+
+00:00:04.440 --> 00:00:06.440
+It has to pass on one side or the other.
+
+00:00:07.240 --> 00:00:09.700
+Its planner redraws the path many times a second,
+
+00:00:09.900 --> 00:00:12.650
+and every redraw decides the side again.
+
+00:00:13.450 --> 00:00:17.340
+When the walker is near the centre line, both sides cost almost the same.
+
+00:00:17.640 --> 00:00:20.940
+Noise in the tracker alone flips the choice, and the robot weaves.
+
+00:00:21.740 --> 00:00:26.050
+The team counted how often it switched back, in twenty-four thousand simulated passes
+
+00:00:26.250 --> 00:00:29.940
+and four hundred and twelve passes by four campus robots.
+
+00:00:30.540 --> 00:00:34.150
+As the replanning rate rose from half a hertz to twenty,
+
+00:00:34.350 --> 00:00:38.610
+reversals per pass rose from zero point two one to three point one two.
+
+00:00:39.410 --> 00:00:40.920
+So we added a commitment rule.
+
+00:00:41.120 --> 00:00:44.860
+The robot changes side only when the other side is twelve per cent cheaper,
+
+00:00:45.060 --> 00:00:47.620
+and only after it has held its side for a second.
+
+00:00:48.420 --> 00:00:53.090
+Under the rule, reversals held near zero point one three per pass, at every rate.
+
+00:00:53.890 --> 00:00:59.600
+On our robots at twenty hertz, median hesitation fell from six point one seconds to one point one.
+
+00:00:59.900 --> 00:01:03.520
+The cost was three to four centimetres of clearance when a walker crossed late.
+
+00:01:04.320 --> 00:01:07.530
+Replanning often and changing sides often are separable.
+
+00:01:07.830 --> 00:01:11.480
+With the rule in place, the rate can be set for reaction time alone.
+
+00:01:12.480 --> 00:01:17.100
+Replan Fast, Commit Slowly is by Anneke Tolan, Mirela Hanke and Joost Nwosu.

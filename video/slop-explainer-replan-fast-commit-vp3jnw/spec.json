@@ -1,0 +1,103 @@
+{
+  "kind": "explainer",
+  "title": "Replan Fast, Commit Slowly, Explained",
+  "subtitle": "Anneke Tolan, Mirela Hanke and Joost Nwosu on why a robot that replans often keeps changing which side of a walker to pass, and the two-part rule that stops it",
+  "summary": "A research explainer from the School of Emergent Priorities and the School of Continuous Improvement on Anneke Tolan, Mirela Hanke and Joost Nwosu's paper on homotopy-class chatter in corridor navigation. It draws the service corridor, the noisy cost difference that flips a robot's passing side, and the paper's own simulated and hardware results, rebuilt as animated charts from Figure 1 and Table 1. All three authors describe the work in their own words.",
+  "topic": "A research explainer of the paper measuring how often a layered mobile-robot planner reverses its choice of passing side as its replanning rate rises from 0.5 to 20 Hz, and a hysteresis-style commitment rule that holds reversals near 0.13 per pass at every rate, with the paper's figure and table drawn as animation",
+  "authors": [
+    "Anneke Tolan",
+    "Mirela Hanke",
+    "Joost Nwosu"
+  ],
+  "school": "School of Emergent Priorities",
+  "output": "slop-paper-how-often-a-jw8dzm",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-how-often-a-jw8dzm"
+      },
+      "title": "Replan Fast, Commit Slowly",
+      "tagline": "Homotopy-Class Chatter in Corridor Navigation and a Hysteresis Rule That Suppresses It",
+      "byline": "Anneke Tolan, Mirela Hanke and Joost Nwosu, School of Emergent Priorities and School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "corridor",
+      "line": 1,
+      "at": "path",
+      "flip": "decides"
+    },
+    {
+      "type": "scene",
+      "name": "flip",
+      "line": 2,
+      "speaker": {
+        "headshot": "anneke-tolan"
+      },
+      "at": "centre",
+      "noise": "Noise",
+      "weave": "weaves"
+    },
+    {
+      "type": "scene",
+      "name": "chart",
+      "line": 3
+    },
+    {
+      "type": "scene",
+      "name": "rule",
+      "line": 5,
+      "speaker": {
+        "headshot": "mirela-hanke"
+      },
+      "at": "commitment",
+      "threshold": "twelve",
+      "dwell": "second"
+    },
+    {
+      "type": "scene",
+      "name": "ruled",
+      "line": 6,
+      "at": "rule",
+      "label": "zero",
+      "every": "every"
+    },
+    {
+      "type": "scene",
+      "name": "hardware",
+      "line": 7,
+      "speaker": {
+        "headshot": "joost-nwosu"
+      },
+      "at": "hesitation",
+      "cost": "cost"
+    },
+    {
+      "type": "statement",
+      "line": 8,
+      "kicker": "The conclusion",
+      "text": "Replanning often and changing sides often are separable.",
+      "highlight": "are separable."
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "from": "Anneke",
+      "people": [
+        "anneke-tolan",
+        "mirela-hanke",
+        "joost-nwosu"
+      ],
+      "at": [
+        "Anneke",
+        "Mirela",
+        "and"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
