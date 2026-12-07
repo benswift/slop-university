@@ -1,0 +1,151 @@
+{
+  "kind": "promo",
+  "title": "Laid Down in Order",
+  "subtitle": "The School of Underlying Conditions",
+  "summary": "A short film from the School of Underlying Conditions, the University's earth sciences school, reads the School's own research record as a drill core. Each output since October is a layer, laid down in publication order and as thick as its citations, and the film logs the core from the base upwards, naming its most-cited bands as it goes. Associate Professor Ragnhild Uzoma and Dr Brynjar Obiora each speak at a layer of their own, and the film closes on the summary of the whole core: the School's outputs, citations, h-index, and grants and prizes.",
+  "topic": "a promo of the School of Underlying Conditions in the narrator's voice, with a line each from Associate Professor Ragnhild Uzoma and Dr Brynjar Obiora: its research outputs since October drawn as a drill core, one layer per output in publication order and as thick as its citations, its most-cited bands logged by title from the base upwards, and the whole core's summary of outputs, citations, h-index, and grants and prizes",
+  "authors": [],
+  "school": "School of Underlying Conditions",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "file": "assets/school.avif"
+      },
+      "title": "Laid Down in Order",
+      "tagline": "The School of Underlying Conditions"
+    },
+    {
+      "type": "scene",
+      "name": "drill",
+      "line": 0,
+      "from": "This",
+      "at": "This",
+      "rise": [
+        1,
+        "Since"
+      ],
+      "until": [
+        1,
+        "forty-eight"
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "log",
+      "line": 2,
+      "count": "two",
+      "until": "sixty-two",
+      "callouts": [
+        {
+          "thumb": "slop-paper-packing-drill-core-jof0p6"
+        },
+        {
+          "thumb": "slop-paper-an-unplanned-ageing-dwely5"
+        },
+        {
+          "thumb": "slop-paper-leaky-stock-dams-bd2b4p"
+        },
+        {
+          "thumb": "slop-poster-farmers-soil-words-z99naw"
+        },
+        {
+          "thumb": "slop-paper-fair-division-of-12gaps"
+        },
+        {
+          "thumb": "slop-paper-duty-rotation-in-qaheze"
+        },
+        {
+          "thumb": "slop-paper-a-straight-fence-mu5qx3"
+        },
+        {
+          "thumb": "slop-paper-standing-where-the-n1enot"
+        },
+        {
+          "thumb": "slop-paper-one-more-auger-ie9idi"
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "voice",
+      "line": 3,
+      "speaker": {
+        "headshot": "ragnhild-uzoma"
+      },
+      "band": {
+        "thumb": "slop-paper-packing-drill-core-jof0p6"
+      },
+      "at": "I",
+      "band_at": "This",
+      "cover_at": "paper"
+    },
+    {
+      "type": "scene",
+      "name": "climb",
+      "line": 4,
+      "stops": [
+        {
+          "at": "leaking",
+          "band": {
+            "thumb": "slop-paper-leaky-stock-dams-bd2b4p"
+          }
+        },
+        {
+          "at": "words",
+          "band": {
+            "thumb": "slop-poster-farmers-soil-words-z99naw"
+          }
+        },
+        {
+          "at": "fence",
+          "band": {
+            "thumb": "slop-paper-a-straight-fence-mu5qx3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "voice",
+      "line": 5,
+      "speaker": {
+        "headshot": "brynjar-obiora"
+      },
+      "band": {
+        "thumb": "slop-paper-a-straight-fence-mu5qx3"
+      },
+      "at": "We",
+      "cover_at": "fence",
+      "count_at": "thirty-six"
+    },
+    {
+      "type": "scene",
+      "name": "sheet",
+      "line": 6,
+      "at": "whole",
+      "rows": {
+        "hIndex": "h-index",
+        "grants": "eight",
+        "funding": "worth"
+      }
+    },
+    {
+      "type": "close",
+      "line": 7,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "Read"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ]
+      ]
+    }
+  ]
+}
