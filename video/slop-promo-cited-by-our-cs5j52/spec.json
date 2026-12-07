@@ -1,0 +1,91 @@
+{
+  "kind": "promo",
+  "title": "Cited by Our Own",
+  "subtitle": "The research record of Slop University",
+  "summary": "A short film from Slop University traces its research record from the first output in July, as each new piece of work takes up the work before it. It sets out the University's citations, its h-index and its i10-index, and lights the five outputs its researchers have cited most. Every citation in the record comes from the University's own research.",
+  "topic": "a promo of Slop University's citation record, in the narrator's voice: the whole citation graph of its outputs growing in publication order since July, its citation count, its five most-cited papers, its h-index drawn as the ranked bars and the h square, and its i10-index",
+  "authors": [],
+  "school": "",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "file": "assets/stacks.avif"
+      },
+      "title": "Cited by Our Own",
+      "tagline": "The research record of Slop University"
+    },
+    {
+      "type": "scene",
+      "name": "network",
+      "line": 0,
+      "from": "before",
+      "grow": [
+        "before",
+        [
+          1,
+          "seventy-two"
+        ]
+      ],
+      "cite": [
+        2,
+        "sixteen"
+      ],
+      "ring": [
+        2,
+        "every"
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "topcited",
+      "line": 3
+    },
+    {
+      "type": "scene",
+      "name": "hindex",
+      "line": 4,
+      "count": "h-index",
+      "square": [
+        [
+          4,
+          "thirty-five",
+          2
+        ],
+        [
+          4,
+          "each"
+        ]
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "tenplus",
+      "line": 5,
+      "gold": "three",
+      "rule": "ten"
+    },
+    {
+      "type": "close",
+      "line": 6,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "See"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ],
+        [
+          "Email",
+          "outputs@slop.university",
+          "email"
+        ]
+      ]
+    }
+  ]
+}
