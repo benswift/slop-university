@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>You Know the One, Explained (portrait)</title>
+    <link rel="stylesheet" href="kit/kit.css" />
+    <style>
+      html, body { width: 1080px; height: 1920px; }
+      /* the closing quote: the clause, the claim, then the date alone in gold */
+      .quote-word:nth-child(3)::after, .quote-word:nth-child(10)::after { content: "\A"; white-space: pre; }
+    </style>
+  </head>
+  <body>
+    <!-- A templated video: its script is video/scripts/slop-explainer-you-know-the-veg3im.md, its picture spec.json on kit/beats.js. -->
+    <div id="stage" class="stage" data-tail="7" data-aspect="portrait" data-composition-id="slop-explainer-you-know-the-veg3im"
+         data-start="0" data-duration="85.23" data-width="1080" data-height="1920" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="85.23" data-track-index="0"></div>
+      <audio id="sound" class="clip" src="assets/mix.wav" data-start="0" data-duration="85.23" data-track-index="1"></audio>
+    </div>
+    <script type="module">
+      import * as M from "./kit/motion/motion.js";
+      import { fonts } from "./kit/motion/brand.js";
+      import { prepare } from "./kit/beats.js";
+      const build = await prepare();
+      M.ready(build, { fonts, captions: false }).then(({ tl }) => {
+        document.querySelectorAll(".quote-mark").forEach((q) => q.setAttribute("data-layout-allow-overflow", ""));
+        // captions break at a hyphen ("sixty-" / "four"): a word joiner after each keeps the number whole
+        document.querySelectorAll(".caption").forEach((c) => (c.textContent = c.textContent.replace(/(\w)-(\w)/g, "$1-\u2060$2")));
+        window.__timelines["slop-explainer-you-know-the-veg3im"] = tl;
+      });
+    </script>
+  </body>
+</html>
