@@ -1,0 +1,93 @@
+{
+  "kind": "explainer",
+  "title": "In Range, Twice a Day, Explained",
+  "subtitle": "Solveig Adeyemi, Iben Chikere and Thandiwe Solberg on the fridge-temperature sheet, the logger behind the same fridge, and the warm spells only one of them carries",
+  "summary": "A research explainer from the School of Continuous Improvement on Solveig Adeyemi, Iben Chikere and Thandiwe Solberg's comparison of handwritten fridge-temperature sheets with calibrated loggers at 88 food premises. It follows one fridge's day, sampled twice by the sheet and every five minutes by the logger, then sets 2,417 logged warm spells against the 39 that reach the sheet. The authors describe in their own words how the written numbers gather on three and four degrees, and why every premises still met the records criterion.",
+  "topic": "A research explainer of the poster comparing 12,914 handwritten fridge-temperature entries with 2.13 million logger readings from the same appliances at 88 food premises over twelve weeks, in which 39 of 2,417 logged excursions at or above 5 °C for thirty minutes or more coincide with an out-of-range entry, 71.6 per cent of written entries are exactly 3 or 4 °C, a fifth of sheets carry a week completed in one sitting, mean written and logged temperatures are weakly associated (r = 0.24), and all 88 premises met the risk classification's records criterion",
+  "authors": [
+    "Solveig Adeyemi",
+    "Iben Chikere",
+    "Thandiwe Solberg"
+  ],
+  "school": "School of Continuous Improvement",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-poster-the-handwritten-temperature-0iyy8f"
+      },
+      "title": "In Range, Twice a Day",
+      "tagline": "Handwritten cold-chain logs against continuous loggers at 88 food premises",
+      "byline": "Solveig Adeyemi, Iben Chikere and Thandiwe Solberg"
+    },
+    {
+      "type": "scene",
+      "name": "fridge",
+      "line": 1,
+      "speaker": {
+        "headshot": "solveig-adeyemi"
+      },
+      "speakerName": "Dr Solveig Adeyemi",
+      "speakerLine": 2
+    },
+    {
+      "type": "scene",
+      "name": "spells",
+      "line": 4
+    },
+    {
+      "type": "scene",
+      "name": "heap",
+      "line": 5,
+      "speaker": {
+        "headshot": "iben-chikere"
+      },
+      "speakerName": "Dr Iben Chikere"
+    },
+    {
+      "type": "scene",
+      "name": "criterion",
+      "line": 6,
+      "speaker": {
+        "headshot": "thandiwe-solberg"
+      },
+      "speakerName": "Dr Thandiwe Solberg"
+    },
+    {
+      "type": "quote",
+      "line": 7,
+      "spoken": true,
+      "image": {
+        "person": "solveig-adeyemi"
+      },
+      "text": "Completeness is what the classification scores; coldness is what the logger measures.",
+      "highlight": "coldness is what the logger measures.",
+      "attribution": "Dr Solveig Adeyemi"
+    },
+    {
+      "type": "scene",
+      "name": "trial",
+      "line": 8
+    },
+    {
+      "type": "people",
+      "line": 8,
+      "from": "study",
+      "people": [
+        "solveig-adeyemi",
+        "iben-chikere",
+        "thandiwe-solberg"
+      ],
+      "at": [
+        "study",
+        "Iben",
+        "Thandiwe"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ],
+  "output": "slop-poster-the-handwritten-temperature-0iyy8f"
+}
