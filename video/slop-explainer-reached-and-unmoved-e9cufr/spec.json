@@ -1,0 +1,71 @@
+{
+  "kind": "explainer",
+  "title": "Reached, and Unmoved, Explained",
+  "subtitle": "Solveig Adeyemi, Joost Nwosu and Ingeborg Nwachukwu on the kilojoule figure that diners read and food-court tills do not register",
+  "summary": "A research explainer from the School of Continuous Improvement on Solveig Adeyemi, Joost Nwosu and Ingeborg Nwachukwu's pre-registered equivalence test of menu-board kilojoule labelling across 1.84 million food-court transactions. It draws the poster's fortnightly chart on a board in front of the viewer, sketches the fall a labelling programme might expect, and lets the poster's own figures correct it to a difference of minus 7 kilojoules, inside a margin lodged before the data were seen. The authors describe the work in their own words, from the diners who recall the figures to the indicator that counts them.",
+  "topic": "A research explainer of the poster testing menu-board kilojoule labelling at 18 newly labelled food-court outlets against 16 matched comparison counters in nine food courts, across 1.84 million itemised transactions and 14 fortnights, whose difference-in-differences estimate of -7 kJ per transaction (90% CI -41 to +27) sits inside a ±100 kJ margin of indifference lodged before data access, while 61.4 per cent of 412 intercepted diners recall the figures and 7.5 per cent report changing their order, beside a healthy-choices indicator that counts transactions at labelled premises and cannot fall as compliance rises",
+  "authors": [
+    "Solveig Adeyemi",
+    "Joost Nwosu",
+    "Ingeborg Nwachukwu"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-poster-the-kilojoule-number-puo2j3",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-poster-the-kilojoule-number-puo2j3" },
+      "title": "Reached, and Unmoved",
+      "tagline": "An Equivalence Test of Menu-Board Kilojoule Labelling",
+      "byline": "Solveig Adeyemi, Joost Nwosu and Ingeborg Nwachukwu, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "courts",
+      "line": 1,
+      "speaker": { "headshot": "solveig-adeyemi" },
+      "speakerName": "Dr Solveig Adeyemi"
+    },
+    {
+      "type": "scene",
+      "name": "board",
+      "line": 3
+    },
+    {
+      "type": "scene",
+      "name": "margin",
+      "line": 5,
+      "speaker": { "headshot": "joost-nwosu" },
+      "speakerName": "Dr Joost Nwosu"
+    },
+    {
+      "type": "scene",
+      "name": "survey",
+      "line": 6,
+      "speaker": { "headshot": "ingeborg-nwachukwu" },
+      "speakerName": "Dr Ingeborg Nwachukwu"
+    },
+    {
+      "type": "quote",
+      "line": 6,
+      "from": "numbers",
+      "spoken": true,
+      "image": { "person": "ingeborg-nwachukwu" },
+      "text": "The numbers are read. What leaves the counter does not change.",
+      "highlight": "does not change.",
+      "attribution": "Dr Ingeborg Nwachukwu"
+    },
+    {
+      "type": "scene",
+      "name": "indicator",
+      "line": 7
+    },
+    {
+      "type": "people",
+      "line": 8,
+      "people": ["solveig-adeyemi", "joost-nwosu", "ingeborg-nwachukwu"]
+    },
+    { "type": "close" }
+  ]
+}
