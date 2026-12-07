@@ -1,0 +1,199 @@
+{
+ "kind": "explainer",
+ "title": "What the Chamber Still Carries, Explained",
+ "subtitle": "Clemency Tredinnick, Bram Ntuli and Brynjar Obiora on what one run on a shared sputter coater leaves for the next",
+ "summary": "A research explainer from the School of Settled Matters on Clemency Tredinnick, Bram Ntuli and Brynjar Obiora's poster on sequencing a shared oxide sputter coater. A touchscreen panel steps through the poster's own changeover costs between the coater's six targets, then replays its 61 logged weeks in the optimal order. Ntuli and Obiora describe the work in their own words.",
+ "topic": "A research explainer of the poster that states the weekly queue of a shared magnetron sputter coater as an asymmetric travelling-salesman problem, prices each change between its six oxide targets from the facility's logs, and finds a 42% cut in changeover time from re-sequencing alone",
+ "authors": [
+  "Clemency Tredinnick",
+  "Bram Ntuli",
+  "Brynjar Obiora"
+ ],
+ "school": "School of Settled Matters",
+ "beats": [
+  {
+   "type": "hero",
+   "line": 0,
+   "image": {
+    "output": "slop-poster-scheduling-a-shared-zjculo"
+   },
+   "title": "What the Chamber Still Carries",
+   "tagline": "Sequencing a Shared Oxide Sputter Coater as an Asymmetric Travelling-Salesman Problem",
+   "byline": "Clemency Tredinnick, Bram Ntuli and Brynjar Obiora, School of Settled Matters"
+  },
+  {
+   "type": "scene",
+   "name": "changeover",
+   "line": 1,
+   "at": "run",
+   "terms": [
+    [
+     "vent",
+     "vent"
+    ],
+    [
+     "mount",
+     "swap"
+    ],
+    [
+     "pump-down",
+     "swap"
+    ],
+    [
+     "pre-sputter",
+     "pre-sputter"
+    ],
+    [
+     "expected re-run",
+     "face"
+    ]
+   ]
+  },
+  {
+   "type": "people",
+   "line": 2,
+   "people": [
+    "bram-ntuli"
+   ]
+  },
+  {
+   "type": "scene",
+   "name": "prices",
+   "line": 3,
+   "at": "tungsten",
+   "targets": [
+    "W",
+    "Mo",
+    "Nb",
+    "Ti",
+    "Ni",
+    "V"
+   ],
+   "rows": {
+    "W": [
+     12,
+     58,
+     64,
+     71,
+     83,
+     77
+    ],
+    "V": [
+     131,
+     118,
+     112,
+     127,
+     96,
+     15
+    ]
+   },
+   "steps": [
+    {
+     "tab": "W",
+     "at": "tungsten",
+     "lit": "V",
+     "lightAt": "seventy-seven"
+    },
+    {
+     "tab": "V",
+     "at": [
+      3,
+      "vanadium",
+      2
+     ],
+     "lit": "W",
+     "lightAt": "hundred",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "type": "people",
+   "line": 4,
+   "people": [
+    "brynjar-obiora"
+   ]
+  },
+  {
+   "type": "scene",
+   "name": "replay",
+   "line": 5,
+   "at": "nine",
+   "week": {
+    "booked": 9.6,
+    "resequenced": 5.2
+   },
+   "period": {
+    "booked": 569,
+    "resequenced": 329
+   },
+   "cut": 42,
+   "cues": {
+    "booked": "nine",
+    "toggle": "fell",
+    "resequenced": [
+     5,
+     "five",
+     1
+    ],
+    "slider": "Across",
+    "drag": "sixty-one",
+    "periodBooked": [
+     5,
+     "five",
+     2
+    ],
+    "periodResequenced": "three",
+    "cut": "forty-two"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "weeks",
+   "line": 6,
+   "at": "Fifty-four",
+   "weeks": 61,
+   "improved": 54
+  },
+  {
+   "type": "scene",
+   "name": "afterV",
+   "line": 6,
+   "from": "follows",
+   "at": "vanadium",
+   "out": [
+    96,
+    131
+   ],
+   "campaign": 15,
+   "cues": {
+    "v": "vanadium",
+    "last": "last",
+    "campaign": "straight"
+   }
+  },
+  {
+   "type": "stat",
+   "line": 7,
+   "value": 4,
+   "suffix": "%",
+   "label": "of the saving, to keep first come, first served within each target",
+   "count": false
+  },
+  {
+   "type": "quote",
+   "line": 8,
+   "spoken": true,
+   "image": {
+    "person": "bram-ntuli"
+   },
+   "text": "We propose posting the matrix beside the booking screen, so a user taking the slot after a vanadium run can read what that slot already carries.",
+   "highlight": "what that slot already carries.",
+   "attribution": "Dr Bram Ntuli, School of Continuous Improvement"
+  },
+  {
+   "type": "close"
+  }
+ ],
+ "output": "slop-poster-scheduling-a-shared-zjculo"
+}
