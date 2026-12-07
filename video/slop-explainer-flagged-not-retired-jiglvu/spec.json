@@ -1,0 +1,79 @@
+{
+  "kind": "explainer",
+  "title": "Flagged, Not Retired, Explained",
+  "subtitle": "Renke Sabel, Casimir Beng and Osei Vandermeer on the sunset scorer that flagged 138 indicators for retirement, and the four that went",
+  "summary": "A research explainer from the School of Continuous Improvement on Renke Sabel, Casimir Beng and Osei Vandermeer's twelve-month deployment of a sunset scorer across the Indicator Commons. It follows one flagged indicator through the scorer's top-decile gate and the review committee, then sends the whole registry of 214 down the same path, where 138 flags end in four retirements. The authors set out what changed once the scorer's own uptime joined the Living Dashboard, and what a stricter threshold did and did not move.",
+  "topic": "A research explainer of the paper reporting a twelve-month deployment of a sunset scorer across the Indicator Commons' registry of 214 indicators, which flagged 138 for retirement, of which 4 were retired, 40 re-baselined, 51 retained with a documented justification and 43 left pending committee review, a pattern traced to the scorer's own uptime entering the Living Dashboard in month two, with a one-cycle stricter-threshold ablation that raised mean flags per cycle from 21 to 39 while retirements stayed at 2",
+  "authors": [
+    "Renke Sabel",
+    "Casimir Beng",
+    "Osei Vandermeer"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-paper-cataloguing-which-indicators-03ley4",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-cataloguing-which-indicators-03ley4"
+      },
+      "title": "Flagged, Not Retired",
+      "tagline": "A Twelve-Month Deployment of the Indicator Commons’ Sunset Scorer",
+      "byline": "Renke Sabel, Casimir Beng and Osei Vandermeer, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "registry",
+      "line": 1,
+      "speaker": {
+        "headshot": "renke-sabel"
+      },
+      "speakerName": "Dr Renke Sabel"
+    },
+    {
+      "type": "scene",
+      "name": "path",
+      "line": 3,
+      "speaker": {
+        "headshot": "casimir-beng"
+      },
+      "speakerName": "Associate Professor Casimir Beng"
+    },
+    {
+      "type": "scene",
+      "name": "uptime",
+      "line": 6
+    },
+    {
+      "type": "scene",
+      "name": "threshold",
+      "line": 7,
+      "speaker": {
+        "headshot": "osei-vandermeer"
+      },
+      "speakerName": "Dr Osei Vandermeer"
+    },
+    {
+      "type": "scene",
+      "name": "onemore",
+      "line": 8,
+      "speaker": {
+        "headshot": "renke-sabel"
+      },
+      "speakerName": "Dr Renke Sabel"
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "people": [
+        "renke-sabel",
+        "casimir-beng",
+        "osei-vandermeer"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
