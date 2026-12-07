@@ -1,0 +1,120 @@
+{
+  "kind": "promo",
+  "title": "Issued, Heard and Answered",
+  "subtitle": "The Department of Policy Settings at work",
+  "summary": "A short film from Slop University follows the Department of Policy Settings, the University's own public service, through one consultation from start to finish: the paper that opens the window, the submissions that arrive through it, the questions the Committee on Settings Oversight takes on notice, and the answers that come back in writing the next day. It then runs every paper, submission and set of answers the Department has published since 14 November through its machinery at once.",
+  "topic": "a promo of the Department of Policy Settings, in the narrator's voice: one consultation followed through the Department's process in gold, from its paper and closing date to its six submissions and the six questions taken on notice and answered the next day, then every consultation paper, submission and set of answers on the ledger running through at once while the counts land",
+  "authors": [],
+  "school": "Department of Policy Settings",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-consult-the-minimum-interval-o3plsh"
+      },
+      "title": "Issued, Heard and Answered",
+      "tagline": "The Department of Policy Settings at work"
+    },
+    {
+      "type": "scene",
+      "name": "issue",
+      "line": 1,
+      "at": "review",
+      "window": "window",
+      "paper": {
+        "title": "Review of the Minimum Interval Between a Researcher’s Outputs",
+        "issued": "Issued 14 November 2026, 11.17 am",
+        "closes": [
+          "Consultation closes",
+          "5 pm, Friday 11 December 2026"
+        ]
+      },
+      "issues": "issues"
+    },
+    {
+      "type": "scene",
+      "name": "submissions",
+      "line": 2,
+      "at": "They",
+      "first": "first",
+      "slips": [
+        {
+          "title": "Retain the Nil Interval",
+          "time": "11.44 am"
+        },
+        {
+          "title": "Keyed to the Decision, Not the Researcher"
+        },
+        {
+          "title": "Measure the Interval Before Setting It"
+        },
+        {
+          "title": "One Heat, One Interval"
+        },
+        {
+          "title": "A Period for Reply"
+        },
+        {
+          "title": "A Name Dated by Its Release"
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "notice",
+      "line": 3,
+      "at": "hearing",
+      "questions": "questions",
+      "notice": "notice",
+      "hearing": "Spring hearings",
+      "tickets": [
+        "CSO-26-112",
+        "CSO-26-113",
+        "CSO-26-115",
+        "CSO-26-118",
+        "CSO-26-131",
+        "CSO-26-132"
+      ],
+      "ask": "Committee"
+    },
+    {
+      "type": "scene",
+      "name": "answered",
+      "line": 4,
+      "at": "Six",
+      "day": "next",
+      "record": "record",
+      "date": "14 November 2026",
+      "folder": [
+        "No Drift Recorded",
+        "doi:10.5555/slop.79m8mq"
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "all",
+      "line": 5,
+      "at": "Since",
+      "papers": "twenty",
+      "submissions": "twenty-three",
+      "answers": "twenty-seven"
+    },
+    {
+      "type": "close",
+      "line": 6,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "Read"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ]
+      ]
+    }
+  ]
+}
