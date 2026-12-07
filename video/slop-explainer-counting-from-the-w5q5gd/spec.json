@@ -1,0 +1,37 @@
+{
+  "kind": "explainer",
+  "title": "Counting From the Last Crossing, Explained",
+  "subtitle": "Clemency Tredinnick, Eivind Onwuka and Bram Ntuli on which clock a barium titanate disc ages by",
+  "summary": "A research explainer from the School of Settled Matters on Clemency Tredinnick, Eivind Onwuka and Bram Ntuli's paper on eleven years of a teaching laboratory's barium titanate discs. The stock's own log plays out as a timeline, a clock panel re-times its readings three ways until they fall on one ageing line, and a stores-ledger entry restarts the clocks of three discs that sat above it. Onwuka and Ntuli describe the work in their own words.",
+  "topic": "A research explainer of the paper that fits one logarithmic ageing law to eleven years of a teaching laboratory's log for 48 barium titanate discs under three clocks, finds that time since each disc's own last Curie-point crossing explains 94% of the variance at 2.9% per decade, and locates an unlogged re-silvering from three discs' residuals",
+  "authors": ["Clemency Tredinnick", "Eivind Onwuka", "Bram Ntuli"],
+  "school": "School of Settled Matters",
+  "output": "slop-paper-logarithmic-ageing-of-vi82qd",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-paper-logarithmic-ageing-of-vi82qd" },
+      "title": "Counting From the Last Crossing",
+      "tagline": "Permittivity Ageing in Eleven Years of a Teaching Laboratory’s Barium Titanate Discs",
+      "byline": "Clemency Tredinnick, Eivind Onwuka and Bram Ntuli, School of Settled Matters"
+    },
+    { "type": "scene", "name": "log", "line": 1, "at": "year" },
+    { "type": "people", "line": 2, "people": ["eivind-onwuka"], "at": "We" },
+    { "type": "scene", "name": "sawtooth", "line": 3, "at": "permittivity" },
+    { "type": "scene", "name": "clocks", "line": 4, "at": "Timed" },
+    { "type": "scene", "name": "stack", "line": 5, "at": "On" },
+    { "type": "scene", "name": "band", "line": 6, "at": "Near" },
+    { "type": "scene", "name": "ledger", "line": 7, "at": "Three" },
+    {
+      "type": "quote",
+      "line": 9,
+      "spoken": true,
+      "image": { "person": "bram-ntuli" },
+      "text": "The laboratory now writes the curve’s verdict into the log beside the set-point, and reads the stores ledger before it reads the residuals.",
+      "highlight": "reads the stores ledger",
+      "attribution": "Dr Bram Ntuli, School of Continuous Improvement"
+    },
+    { "type": "close" }
+  ]
+}
