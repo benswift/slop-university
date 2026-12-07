@@ -1,0 +1,270 @@
+{
+  "kind": "explainer",
+  "title": "Tapped, Not Filled, Explained",
+  "subtitle": "Casimir Beng, Sten Okwuosa and Thandiwe Solberg on what a hydration station's sensor counts when the Living Dashboard counts a bottle saved",
+  "summary": "A research explainer from the School of Continuous Improvement on Casimir Beng, Sten Okwuosa and Thandiwe Solberg's field audit of the campus hydration stations. It draws the paper's own observations of what breaks a station's sensor beam, then runs the Living Dashboard's tally and the team's three-second recount side by side for six weeks until they settle 38% apart, inside the same funding tier. Beng, Solberg and Okwuosa describe the work in their own words.",
+  "topic": "A research explainer of the paper that audits the hydration stations' activation sensors against direct observation, finds full fills a minority of what the sensor counts as bottles saved, and shows a three-second duration recount lowering the term's tally by 38% without moving its funding tier",
+  "authors": [
+    "Casimir Beng",
+    "Sten Okwuosa",
+    "Thandiwe Solberg"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-paper-testing-whether-the-gy1qjf",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-testing-whether-the-gy1qjf"
+      },
+      "title": "Tapped, Not Filled",
+      "tagline": "A Field Audit of Hydration-Station Activations Against the Living Dashboard’s Bottles-Saved Tally",
+      "byline": "Casimir Beng, Sten Okwuosa and Thandiwe Solberg, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "beam",
+      "line": 1,
+      "at": "beam",
+      "events": [
+        {
+          "kind": "full",
+          "label": "Full fill",
+          "at": "full"
+        },
+        {
+          "kind": "partial",
+          "label": "Partial fill",
+          "at": "top-up"
+        },
+        {
+          "kind": "rinse",
+          "label": "Rinse",
+          "at": "rinsed"
+        },
+        {
+          "kind": "false",
+          "label": "False trigger",
+          "at": "testing"
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "audit",
+      "line": 2,
+      "at": "fourteen",
+      "speaker": {
+        "headshot": "casimir-beng"
+      },
+      "stations": 22,
+      "high": 8,
+      "low": 6,
+      "weeks": 6,
+      "weeksAt": "six",
+      "coded": 512,
+      "codedAt": "five",
+      "split": [
+        316,
+        196
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "codes",
+      "line": 3,
+      "at": "busy",
+      "grids": [
+        {
+          "label": "High-traffic stations",
+          "groups": [
+            {
+              "name": "Full fill",
+              "n": 46,
+              "fill": true
+            },
+            {
+              "name": "Partial fill",
+              "n": 21
+            },
+            {
+              "name": "Rinse",
+              "n": 17
+            },
+            {
+              "name": "False trigger",
+              "n": 16
+            }
+          ],
+          "at": "forty-six"
+        },
+        {
+          "label": "Low-traffic stations",
+          "groups": [
+            {
+              "name": "Full fill",
+              "n": 29,
+              "fill": true
+            },
+            {
+              "name": "Partial fill",
+              "n": 26,
+              "unlabelled": true
+            },
+            {
+              "name": "Rinse + false trigger",
+              "n": 45,
+              "lit": "forty-five"
+            }
+          ],
+          "at": "twenty-nine"
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "threshold",
+      "line": 4,
+      "at": "Each",
+      "speaker": {
+        "headshot": "thandiwe-solberg"
+      },
+      "bars": [
+        {
+          "label": "Full fill",
+          "value": 9.4,
+          "from": "full",
+          "at": "nine",
+          "gold": true
+        },
+        {
+          "label": "Rinse, false trigger",
+          "value": 1.8,
+          "from": "Rinses",
+          "at": "one"
+        }
+      ],
+      "cut": 3,
+      "cutAt": "three"
+    },
+    {
+      "type": "scene",
+      "name": "split",
+      "line": 5,
+      "at": "Week",
+      "series": {
+        "dashboard": [
+          0,
+          8200,
+          16700,
+          25100,
+          33900,
+          42600,
+          51800
+        ],
+        "recount": [
+          0,
+          5100,
+          10400,
+          15600,
+          21100,
+          26500,
+          32300
+        ]
+      },
+      "tiers": [
+        4000,
+        65000
+      ],
+      "cues": {
+        "run": [
+          5,
+          "Week",
+          1
+        ],
+        "six": [
+          5,
+          "six",
+          1
+        ],
+        "dashboard": [
+          5,
+          "fifty-one",
+          1
+        ],
+        "recount": [
+          5,
+          "thirty-two",
+          1
+        ],
+        "gap": [
+          5,
+          "thirty-eight",
+          1
+        ],
+        "merge": [
+          6,
+          "Yet",
+          1
+        ],
+        "tier": [
+          6,
+          "Tier",
+          1
+        ],
+        "low": [
+          6,
+          "four",
+          1
+        ],
+        "high": [
+          6,
+          "sixty-five",
+          1
+        ],
+        "hold": [
+          6,
+          "funding",
+          1
+        ]
+      }
+    },
+    {
+      "type": "quote",
+      "line": 7,
+      "spoken": true,
+      "image": {
+        "person": "sten-okwuosa"
+      },
+      "text": "None of this means the stations aren't saving bottles. It means the number is closer to a count of beam-breaks than a count of fills.",
+      "highlight": "a count of beam-breaks",
+      "attribution": "Dr Sten Okwuosa, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "authors",
+      "line": 8,
+      "at": "The",
+      "people": [
+        "casimir-beng",
+        "sten-okwuosa",
+        "thandiwe-solberg"
+      ],
+      "faces": [
+        {
+          "headshot": "casimir-beng"
+        },
+        {
+          "headshot": "sten-okwuosa"
+        },
+        {
+          "headshot": "thandiwe-solberg"
+        }
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
