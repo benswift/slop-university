@@ -1,0 +1,152 @@
+{
+  "kind": "promo",
+  "title": "Priorities on Approach",
+  "subtitle": "The School of Emergent Priorities",
+  "summary": "A short film from the School of Emergent Priorities, the University's home of research strategy and foresight, sorts the School's research outputs by subject and runs them from July to December through a priority register, where subjects enter, climb and overtake one another until one of them leads. It then draws the School's outputs day by day, its nineteen researchers and the outputs they share, and the grants and prizes behind the work. Professor Verity Marris and Dr Fenna Okoro each speak a line about what the register shows.",
+  "topic": "a promo of the School of Emergent Priorities in the narrator's voice, with a line each from Professor Verity Marris and Dr Fenna Okoro: its research outputs since July sorted by subject into a priority register that runs month by month until one subject leads, its outputs by day with its busiest month, its nineteen researchers as a ring joined by the outputs they share, and its grants and prizes stacked into their total",
+  "authors": [],
+  "school": "School of Emergent Priorities",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "file": "assets/school.avif"
+      },
+      "title": "Priorities on Approach",
+      "tagline": "The School of Emergent Priorities"
+    },
+    {
+      "type": "scene",
+      "name": "register",
+      "line": 1,
+      "at": "Since",
+      "until": [
+        2,
+        "emerges"
+      ]
+    },
+    {
+      "type": "quote",
+      "line": 3,
+      "image": {
+        "person": "verity-marris"
+      },
+      "spoken": true,
+      "text": "I study how priorities emerge. Here, I get to watch it happen.",
+      "highlight": "how priorities emerge.",
+      "attribution": "Professor Verity Marris",
+      "at": "I"
+    },
+    {
+      "type": "scene",
+      "name": "skyline",
+      "line": 4,
+      "at": "busiest",
+      "count": "three"
+    },
+    {
+      "type": "scene",
+      "name": "ring",
+      "line": 5,
+      "at": "publish",
+      "cited": "cited",
+      "land": "thirty-three",
+      "faces": [
+        {
+          "headshot": "verity-marris"
+        },
+        {
+          "headshot": "anneke-tolan"
+        },
+        {
+          "headshot": "petra-umbile"
+        },
+        {
+          "headshot": "ingrid-vasseur"
+        },
+        {
+          "headshot": "fenna-okoro"
+        },
+        {
+          "headshot": "marek-solheim"
+        },
+        {
+          "headshot": "anouk-mensah"
+        },
+        {
+          "headshot": "kwame-lindqvist"
+        },
+        {
+          "headshot": "lindiwe-achterberg"
+        },
+        {
+          "headshot": "iben-chikere"
+        },
+        {
+          "headshot": "runa-adegoke"
+        },
+        {
+          "headshot": "ronja-oyelaran"
+        },
+        {
+          "headshot": "hedvig-anyanwu"
+        },
+        {
+          "headshot": "tove-ilesanmi"
+        },
+        {
+          "headshot": "sunniva-balogun"
+        },
+        {
+          "headshot": "ylva-ogunbanjo"
+        },
+        {
+          "headshot": "halvard-nnamani"
+        },
+        {
+          "headshot": "ylva-onyekwere"
+        },
+        {
+          "headshot": "gunnhild-ekwueme"
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "awards",
+      "line": 6,
+      "at": "Twenty-two",
+      "gold": "six"
+    },
+    {
+      "type": "scene",
+      "name": "first",
+      "line": 7,
+      "at": "one",
+      "speaker": {
+        "headshot": "fenna-okoro"
+      },
+      "speak": [
+        8,
+        "Nobody"
+      ]
+    },
+    {
+      "type": "close",
+      "line": 9,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "Read"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ]
+      ]
+    }
+  ]
+}
