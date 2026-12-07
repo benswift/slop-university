@@ -1,0 +1,156 @@
+{
+  "kind": "explainer",
+  "title": "Dollars per Living Tree, Explained",
+  "subtitle": "Sten Okwuosa, Bram Ntuli and Ingeborg Nwachukwu on what a street-tree watering round buys, counted out one small tree at a time",
+  "summary": "A research explainer from the School of Continuous Improvement on Sten Okwuosa, Bram Ntuli and Ingeborg Nwachukwu's poster costing a council's kerbside watering-bag rounds. It draws the poster's survival result as a pictorial chart, one small tree for every five in a hundred planted, and counts out in gold the trees the bags kept alive, at $318 each. It then shows what the council's canopy target does with the same two rows, and redraws the poster's chart of the two prices that follow: $36 to $41 per tree planted, and $88 rising to $149 per tree still alive.",
+  "topic": "A research explainer of the poster costing a metropolitan council's street-tree watering-bag rounds per tree surviving two summers, in which 386 street trees across 24 verge segments reach establishment at 71.4% under bagged rounds against 46.9% unbagged, at $318 per additional tree alive, while a canopy target denominated in trees planted books $41 to $36 per tree planted against $88 to $149 per tree alive",
+  "authors": [
+    "Sten Okwuosa",
+    "Bram Ntuli",
+    "Ingeborg Nwachukwu"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-poster-costing-a-council-k1pyas",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-poster-costing-a-council-k1pyas"
+      },
+      "title": "Dollars per Living Tree",
+      "tagline": "Kerbside watering-bag rounds against a canopy target that books only plantings",
+      "byline": "Sten Okwuosa, Bram Ntuli and Ingeborg Nwachukwu, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "key",
+      "line": 1,
+      "design": [
+        "386 street trees",
+        "24 verge segments · two depots",
+        "24 months spanning two summers"
+      ],
+      "cues": {
+        "count": "three",
+        "chart": "On",
+        "symbol": "each",
+        "five": "five",
+        "hundred": [
+          1,
+          "hundred",
+          2
+        ]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "rows",
+      "line": 2,
+      "speakers": {
+        "2": "sten-okwuosa",
+        "4": "bram-ntuli",
+        "5": "ingeborg-nwachukwu"
+      },
+      "cues": {
+        "pairs": "matched",
+        "bagged": "One",
+        "unbagged": "other",
+        "summers": [
+          3,
+          "After"
+        ],
+        "alive": [
+          3,
+          "seventy-one"
+        ],
+        "without": [
+          3,
+          "Without"
+        ],
+        "gap": [
+          4,
+          "gap"
+        ],
+        "count": [
+          4,
+          "trees"
+        ],
+        "price": [
+          4,
+          "Each"
+        ],
+        "dollars": [
+          4,
+          "three"
+        ],
+        "target": [
+          5,
+          "canopy"
+        ],
+        "sweep": [
+          5,
+          "counts"
+        ]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "plate",
+      "line": 6,
+      "speaker": {
+        "headshot": "ingeborg-nwachukwu"
+      },
+      "cues": {
+        "died": "died",
+        "lived": "lived",
+        "stamp": "each"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "price",
+      "line": 7,
+      "cues": {
+        "books": "books",
+        "p41": "forty-one",
+        "p36": "thirty-six",
+        "alive": [
+          7,
+          "Per",
+          2
+        ],
+        "p88": "eighty-eight",
+        "p149": "forty-nine"
+      }
+    },
+    {
+      "type": "quote",
+      "line": 8,
+      "spoken": true,
+      "image": {
+        "output": "slop-poster-costing-a-council-k1pyas"
+      },
+      "text": "Every bag we costed bought a tree the target could not count.",
+      "highlight": "could not count.",
+      "attribution": "Okwuosa, Ntuli and Nwachukwu"
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "people": [
+        "sten-okwuosa",
+        "bram-ntuli",
+        "ingeborg-nwachukwu"
+      ],
+      "at": [
+        "The",
+        "Bram",
+        "Ingeborg"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
