@@ -1,0 +1,233 @@
+{
+  "kind": "explainer",
+  "title": "Checked In, Not Parked, Explained",
+  "subtitle": "Torun Ezeigwe and Marit Osayande on what a park-and-ride booking app counts as a parked car, checked against the sensors under every bay",
+  "summary": "A research explainer from the School of Continuous Improvement on Torun Ezeigwe and Marit Osayande's validation of a park-and-ride booking app against in-ground bay sensors. It runs a working day at all six sites side by side, follows one site's no-shows and late check-outs through the afternoon, then sorts the six by the paper's afternoon-peak figures, where the app reads every car park fuller than its sensors find. Ezeigwe and Osayande describe the work in their own words.",
+  "topic": "A research explainer of the paper that validates a park-and-ride reservation app's occupancy signal against in-ground magnetometer sensors at six sites, finding the two agree in the morning but part by the afternoon, when no-shows and a 47-minute check-out lag leave every site's app-reported utilisation 15 to 22 points above the sensors, with or without a waiting list",
+  "authors": [
+    "Torun Ezeigwe",
+    "Marit Osayande"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-paper-an-instrument-validation-study-mee3k0",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-an-instrument-validation-study-mee3k0"
+      },
+      "title": "Checked In, Not Parked",
+      "tagline": "Validating a Booking App’s Bay-Occupancy Signal Against In-Ground Sensors",
+      "byline": "Torun Ezeigwe and Marit Osayande, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "bay",
+      "line": 1,
+      "at": "From",
+      "cues": {
+        "tap": "tap",
+        "occupied": "occupied",
+        "second": "second",
+        "sensor": "sensor",
+        "car": "car"
+      },
+      "bay": "214"
+    },
+    {
+      "type": "scene",
+      "name": "matched",
+      "line": 2,
+      "at": "We",
+      "speaker": {
+        "headshot": "torun-ezeigwe"
+      },
+      "who": "torun-ezeigwe",
+      "sessions": 38412,
+      "cues": {
+        "matched": "matched",
+        "weeks": "ten",
+        "count": "thirty-eight",
+        "bins": "minutes"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "sites",
+      "line": 3,
+      "at": "Here",
+      "sites": [
+        {
+          "id": "A",
+          "sensor": 61,
+          "app": 79
+        },
+        {
+          "id": "B",
+          "sensor": 57,
+          "app": 74
+        },
+        {
+          "id": "C",
+          "sensor": 66,
+          "app": 88
+        },
+        {
+          "id": "D",
+          "sensor": 52,
+          "app": 71
+        },
+        {
+          "id": "E",
+          "sensor": 64,
+          "app": 82
+        },
+        {
+          "id": "F",
+          "sensor": 47,
+          "app": 63
+        }
+      ],
+      "pick": "C",
+      "morning": 0.91,
+      "afternoon": 0.58,
+      "noShow": 8.8,
+      "lag": 47,
+      "cues": {
+        "run": [
+          3,
+          "working"
+        ],
+        "agree": [
+          3,
+          "agree"
+        ],
+        "afternoon": [
+          3,
+          "afternoon"
+        ],
+        "apart": [
+          3,
+          "apart"
+        ],
+        "closer": [
+          4,
+          "closer"
+        ],
+        "noshow": [
+          4,
+          "no-show"
+        ],
+        "checked": [
+          4,
+          "checked"
+        ],
+        "allday": [
+          4,
+          "day"
+        ],
+        "leaves": [
+          4,
+          "leaves"
+        ],
+        "checkout": [
+          4,
+          "check-out"
+        ],
+        "lag": [
+          4,
+          "forty-seven"
+        ],
+        "back": [
+          5,
+          "At"
+        ],
+        "every": [
+          5,
+          "every"
+        ],
+        "range": [
+          5,
+          "fifteen"
+        ],
+        "peak": [
+          5,
+          "peak"
+        ]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "waitlist",
+      "line": 6,
+      "at": "Two",
+      "speaker": {
+        "headshot": "marit-osayande"
+      },
+      "who": "marit-osayande",
+      "boxes": [
+        {
+          "label": "No waitlist",
+          "lo": 14.1,
+          "q1": 30.8,
+          "med": 45.5,
+          "q3": 63.8,
+          "hi": 89.1
+        },
+        {
+          "label": "Waitlist site",
+          "lo": 12.1,
+          "q1": 32.8,
+          "med": 46.5,
+          "q3": 61.1,
+          "hi": 84.1
+        }
+      ],
+      "cues": {
+        "sites": "sites",
+        "waiting": "waiting",
+        "release": "release",
+        "difference": "difference",
+        "median": "median"
+      }
+    },
+    {
+      "type": "quote",
+      "line": 7,
+      "spoken": true,
+      "image": {
+        "person": "torun-ezeigwe"
+      },
+      "text": "So the figures behind planning a bigger car park may be counting bookings more closely than cars.",
+      "highlight": "counting bookings",
+      "attribution": "Dr Torun Ezeigwe, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "next",
+      "line": 8,
+      "at": "The",
+      "people": [
+        "torun-ezeigwe",
+        "marit-osayande"
+      ],
+      "faces": [
+        {
+          "headshot": "torun-ezeigwe"
+        },
+        {
+          "headshot": "marit-osayande"
+        }
+      ],
+      "cues": {
+        "fence": "test",
+        "move": "accept",
+        "on": "only"
+      }
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
