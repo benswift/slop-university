@@ -1,0 +1,129 @@
+{
+ "kind": "explainer",
+ "title": "Which Leaf the Hole Was In, Explained",
+ "subtitle": "Odalys Penhallow and Clemency Tredinnick on the coal seam split that stopped moving, and the boreholes logged while it moved",
+ "summary": "A research explainer from the School of Settled Matters on Odalys Penhallow and Clemency Tredinnick's re-correlation of a small coalfield's 146 cored holes on three tonsteins. It follows the mapped split line through six revisions until it settles after 79 holes, sorts every hole by whether its logged seam name agrees with the clay bands, and lands on the four later holes in the 0.4 km strip the settled line gets wrong. It closes on the authors' proposal: one more column per hole.",
+ "topic": "A research explainer of the paper re-correlating a coalfield's legacy boreholes on three tonstein marker beds, which places the principal seam's split 0.40 km south of the line held since its fourth revision and finds logged seam names disagreeing with the tonsteins in 15 of 47 holes logged before settlement and 6 of 71 after, four of them in the strip between the two lines",
+ "authors": [
+  "Odalys Penhallow",
+  "Clemency Tredinnick"
+ ],
+ "school": "School of Settled Matters",
+ "beats": [
+  {
+   "type": "hero",
+   "line": 0,
+   "image": {
+    "output": "slop-paper-re-correlating-the-legacy-8o54sy"
+   },
+   "title": "Which Leaf the Hole Was In",
+   "tagline": "Tonstein Re-correlation of a Seam Split and the Legacy Boreholes Logged Before It Settled",
+   "byline": "Odalys Penhallow and Clemency Tredinnick, School of Settled Matters"
+  },
+  {
+   "type": "scene",
+   "name": "section",
+   "line": 1,
+   "at": "campaigns",
+   "map": "map",
+   "tags": "predicted"
+  },
+  {
+   "type": "scene",
+   "name": "settle",
+   "line": 2,
+   "moves": [
+    [
+     "north",
+     1
+    ],
+    [
+     "south",
+     1
+    ],
+    [
+     "north",
+     2
+    ]
+   ],
+   "settled": "seventy-nine",
+   "rest": "next"
+  },
+  {
+   "type": "scene",
+   "name": "bands",
+   "line": 3,
+   "at": "Three",
+   "hole": "Which"
+  },
+  {
+   "type": "scene",
+   "name": "field",
+   "line": 4,
+   "all": "forty-six",
+   "read": "read",
+   "before": "Forty-seven",
+   "after": "seventy-one"
+  },
+  {
+   "type": "scene",
+   "name": "sort",
+   "line": 5,
+   "before": "fifteen",
+   "beforeRate": "three",
+   "after": "six",
+   "afterRate": "twelve"
+  },
+  {
+   "type": "scene",
+   "name": "strip",
+   "line": 6,
+   "at": "zero",
+   "four": "four"
+  },
+  {
+   "type": "scene",
+   "name": "support",
+   "line": 7,
+   "logged": "logged",
+   "support": "support",
+   "reassigned": "tonsteins"
+  },
+  {
+   "type": "scene",
+   "name": "column",
+   "line": 8,
+   "revision": "revision",
+   "tonstein": "tonstein",
+   "column": "column"
+  },
+  {
+   "type": "people",
+   "line": 9,
+   "people": [
+    "odalys-penhallow",
+    "clemency-tredinnick"
+   ],
+   "at": [
+    "Odalys",
+    "Clemency"
+   ]
+  },
+  {
+   "type": "quote",
+   "line": 9,
+   "from": "The",
+   "spoken": true,
+   "image": {
+    "output": "slop-paper-re-correlating-the-legacy-8o54sy"
+   },
+   "text": "The logged name is a fact about the hole’s history; the tonstein assignment is a fact about the rock.",
+   "highlight": "a fact about the rock.",
+   "attribution": "Penhallow and Tredinnick, Which Leaf the Hole Was In"
+  },
+  {
+   "type": "close"
+  }
+ ],
+ "output": "slop-paper-re-correlating-the-legacy-8o54sy"
+}
