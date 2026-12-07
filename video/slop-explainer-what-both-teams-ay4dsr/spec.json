@@ -1,0 +1,128 @@
+{
+ "kind": "explainer",
+ "title": "What Both Teams Missed, Explained",
+ "subtitle": "Fenna Okoro, Edda Nwafor and Osei Vandermeer on the stock two count teams both leave on the shelf",
+ "summary": "A research explainer from the School of Emergent Priorities on Fenna Okoro, Edda Nwafor and Osei Vandermeer's poster on estimating the stock that two cycle-count teams both miss. The video is one field notebook, filled in as the study proceeds: a plate of the depot's racking, a tally of the strip-down audit, and a plot of each estimate against the audit, tier by tier. The three authors describe the work in their own words.",
+ "topic": "A research explainer of the poster that treats two independent cycle counts of a spare-parts store as a mark–recapture survey, and finds the standard two-sample estimate falling 14% short on the top shelf tier, where both teams miss the same units",
+ "authors": [
+  "Fenna Okoro",
+  "Edda Nwafor",
+  "Osei Vandermeer"
+ ],
+ "school": "School of Emergent Priorities",
+ "output": "slop-poster-capture-recapture-estimation-7s096v",
+ "beats": [
+  {
+   "type": "hero",
+   "line": 0,
+   "image": {
+    "output": "slop-poster-capture-recapture-estimation-7s096v"
+   },
+   "title": "What Both Teams Missed",
+   "tagline": "Mark–Recapture Estimation of Uncounted Stock from Paired Cycle Counts in a Spare-Parts Store",
+   "byline": "Fenna Okoro, Edda Nwafor and Osei Vandermeer, School of Emergent Priorities"
+  },
+  {
+   "type": "scene",
+   "name": "plate",
+   "line": 1,
+   "who": {
+    "headshot": "fenna-okoro"
+   },
+   "cues": {
+    "bins": "forty",
+    "heights": "floor"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "marks",
+   "line": 2,
+   "cues": {
+    "pen": "marked",
+    "torch": "second",
+    "neither": "read"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "audit",
+   "line": 3,
+   "cues": {
+    "tally": "hundred",
+    "units": "stripped"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "plot",
+   "line": 4,
+   "who": {
+    "headshot": "edda-nwafor"
+   },
+   "cues": {
+    "low": "Below",
+    "within": "within",
+    "top": "top",
+    "short": "fourteen"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "detection",
+   "line": 5,
+   "cues": {
+    "waist": "nine",
+    "top": "six",
+    "same": "both"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "model",
+   "line": 6,
+   "who": {
+    "headshot": "osei-vandermeer"
+   },
+   "cues": {
+    "height": "shelf",
+    "fill": "bin",
+    "volume": "volume",
+    "closed": "closed"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "totals",
+   "line": 7,
+   "cues": {
+    "found": "twenty-one",
+    "model": "twenty-two"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "missed",
+   "line": 8,
+   "cues": {
+    "marks": "neither",
+    "figure": "seventy-one",
+    "line": "eight"
+   }
+  },
+  {
+   "type": "quote",
+   "line": 9,
+   "spoken": true,
+   "image": {
+    "person": "fenna-okoro"
+   },
+   "text": "Two counters do not miss parts at random. They miss the same ones, and they miss them up high.",
+   "highlight": "they miss them up high.",
+   "attribution": "Dr Fenna Okoro, School of Emergent Priorities"
+  },
+  {
+   "type": "close"
+  }
+ ]
+}
