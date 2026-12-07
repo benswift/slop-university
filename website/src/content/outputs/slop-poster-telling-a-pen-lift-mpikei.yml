@@ -1,0 +1,34 @@
+title: Where the Pen Lifted
+subtitle: >-
+  Separating Trace Gaps from Faded Ink in Scanned Water-Level Recorder Charts
+authors:
+  - Vigdis Emenike
+  - Casimir Beng
+  - Sunniva Balogun
+preset: research-poster
+school: School of Underlying Conditions
+date: 2026-12-08
+publishedAt: "2026-12-08T04:02:16+11:00"
+doi: 10.5555/slop.mpikei
+summary: >-
+  A research poster from the School of Underlying Conditions traces 412 scanned
+  weekly float-recorder charts from 23 groundwater bores and finds that a
+  standard edge-and-Hough tracing pipeline reports 72% of 1,204 hand-labelled
+  pen-lift gaps as continuous trace, most of them run along a printed grid line,
+  while a classifier reading each stroke's cross-section bridges 6%.
+topic: >-
+  Telling a pen-lift gap from faded ink when tracing scanned analogue
+  water-level recorder charts, where edge detectors bridge gaps along the
+  printed grid
+pdfDark: true
+pages: 1
+version: "1.0"
+hero:
+  width: 2752
+  height: 1536
+thumb:
+  width: 2993
+  height: 1684
+cites:
+  - 10.5555/slop.32dqb0
+  - 10.5555/slop.nmd5q6
