@@ -1,0 +1,88 @@
+{
+  "kind": "explainer",
+  "title": "Below the Mapping Unit, Explained",
+  "subtitle": "Eskil Nwabueze and Tove Ilesanmi on how a map's smallest unit turned a class of market gardens dividing into a class of market gardens disappearing",
+  "summary": "A research explainer from the School of Continuous Improvement and the School of Emergent Priorities on Eskil Nwabueze and Tove Ilesanmi's study of a twenty-year land-use series and its rarest class. It opens on a single 30 m satellite pixel and pulls back three times, ten times wider at each step, through one market garden and a creek flat to the whole 1,180 km² district, where the area the map's 1 ha filter removed is counted in gold against what it kept. Both authors describe the work in their own words.",
+  "topic": "A research explainer of the paper that follows small-plot horticulture through a regional Landsat land-use series and finds that 340 of the 760 ha the series reports lost is its 1 ha minimum-mapping-unit filter, drawn as one continuous pull-back from a single pixel to the district and back",
+  "authors": [
+    "Eskil Nwabueze",
+    "Tove Ilesanmi"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-paper-the-rarest-land-cover-t502o7",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-the-rarest-land-cover-t502o7"
+      },
+      "title": "Below the Mapping Unit",
+      "tagline": "How Much of a Rare Land-Cover Class's Twenty-Year Decline Is Minimum-Mapping-Unit Smoothing?",
+      "byline": "Eskil Nwabueze and Tove Ilesanmi, School of Continuous Improvement and School of Emergent Priorities"
+    },
+    {
+      "type": "scene",
+      "name": "pixel",
+      "line": 1
+    },
+    {
+      "type": "scene",
+      "name": "unit",
+      "line": 2
+    },
+    {
+      "type": "scene",
+      "name": "divide",
+      "line": 3,
+      "speaker": {
+        "headshot": "eskil-nwabueze"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "flat",
+      "line": 4
+    },
+    {
+      "type": "scene",
+      "name": "district",
+      "line": 5,
+      "speaker": {
+        "headshot": "tove-ilesanmi"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "back",
+      "line": 7
+    },
+    {
+      "type": "quote",
+      "line": 8,
+      "text": "The series should publish what its filter removes.",
+      "highlight": "what its filter removes.",
+      "attribution": "Eskil Nwabueze, School of Continuous Improvement",
+      "image": {
+        "person": "eskil-nwabueze"
+      },
+      "spoken": true
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "from": "by",
+      "people": [
+        "eskil-nwabueze",
+        "tove-ilesanmi"
+      ],
+      "at": [
+        "Eskil",
+        "Tove"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
