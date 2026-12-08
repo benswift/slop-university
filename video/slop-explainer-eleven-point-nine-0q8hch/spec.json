@@ -1,0 +1,145 @@
+{
+ "kind": "explainer",
+ "title": "Eleven Point Nine Points, Traced to the Roadside",
+ "subtitle": "Osei Vandermeer and Marit Osayande follow a zipper-merge campaign's published effect upstream, from the results sheet to the camera beside the merge point",
+ "summary": "A research explainer from the School of Continuous Improvement on Osei Vandermeer and Marit Osayande's field trial of a zipper-merge campaign across eighteen lane-closure sites. The video starts at the trial's published result, an 11.9-point rise in the Merge Legitimacy Score, and travels upstream along one drawn line: the chart the figure was read off, the site-week printout behind the chart, the score card behind each cell, and the camera rig behind the card. It stops at the rig's housing, where a maintenance shroud over six sites was followed by an 11.6-point fall with the signs still up. Both authors describe the work in their own words.",
+ "topic": "A research explainer of the paper that scores 238,406 merges at eighteen lane-closure sites with a dashcam-vision rig, and finds the campaign's measured gain falling away at six sites once the rig's camera housing is covered",
+ "authors": [
+  "Osei Vandermeer",
+  "Marit Osayande"
+ ],
+ "school": "School of Continuous Improvement",
+ "output": "slop-paper-whether-a-zipper-merge-x7p1ah",
+ "beats": [
+  {
+   "type": "hero",
+   "line": 0,
+   "image": {
+    "output": "slop-paper-whether-a-zipper-merge-x7p1ah"
+   },
+   "title": "Towards a Fully Instrumented Merge",
+   "tagline": "One campaign result, traced upstream to the roadside",
+   "byline": "Osei Vandermeer and Marit Osayande, School of Continuous Improvement"
+  },
+  {
+   "type": "scene",
+   "name": "figure",
+   "line": 1,
+   "cues": {
+    "one": "one",
+    "score": "Merge",
+    "number": "eleven"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "chart",
+   "line": 2,
+   "cues": {
+    "travel": "That",
+    "t1": "Nine",
+    "from": "fifty-two",
+    "to": "sixty-five",
+    "t2": [
+     2,
+     "Nine",
+     2
+    ],
+    "flat": "flat"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "sheet",
+   "line": 3,
+   "who": {
+    "headshot": "osei-vandermeer"
+   },
+   "cues": {
+    "rows": "eighteen",
+    "cols": "sixteen",
+    "fill": "and",
+    "cell": "score",
+    "mean": "mean"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "card",
+   "line": 4,
+   "who": {
+    "headshot": "marit-osayande"
+   },
+   "cues": {
+    "travel": "Each",
+    "four": "four",
+    "stays": "stays",
+    "early": "early",
+    "indicate": "indicate",
+    "gap": "gap"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "road",
+   "line": 5,
+   "cues": {
+    "travel": "And",
+    "camera": "camera",
+    "housing": "housing",
+    "count": "scored"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "shroud",
+   "line": 6,
+   "cues": {
+    "cover": "covered",
+    "signs": "signs",
+    "plot": "fortnight",
+    "from": "sixty-six",
+    "to": "fifty-five",
+    "six": "six"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "held",
+   "line": 7,
+   "cues": {
+    "twelve": "twelve",
+    "stayed": "stayed",
+    "held": "held"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "watched",
+   "line": 8,
+   "who": {
+    "headshot": "osei-vandermeer"
+   },
+   "cues": {
+    "campaign": "campaign",
+    "housing": "housing",
+    "quote": "mechanism",
+    "watched": "watched"
+   }
+  },
+  {
+   "type": "scene",
+   "name": "back",
+   "line": 9,
+   "cues": {
+    "travel": "published",
+    "number": "eleven",
+    "strip": "recommends",
+    "rigs": "eighteen"
+   }
+  },
+  {
+   "type": "close"
+  }
+ ]
+}
