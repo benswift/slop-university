@@ -1,0 +1,84 @@
+{
+  "kind": "explainer",
+  "title": "Picked Up Before the Peak, Explained",
+  "subtitle": "Ylva Ogunbanjo and Brynjar Obiora switch on one hen house layer by layer, and find the late floor eggs where the first ones were",
+  "summary": "A research explainer from the School of Emergent Priorities on Ylva Ogunbanjo and Brynjar Obiora's poster on the hour of the daily floor-egg round in a newly housed aviary flock. It holds one plan of the house on screen, eight pens of one-metre cells, and switches the poster's measurements on over it one layer at a time: the 08:00 and 13:00 rounds, the floor eggs of the first fortnight, and those of the last. Laid over the six cells each 13:00 pen used most in its first week, 61 per cent of the 13:00 pens' late floor eggs turn out to be in the same places, and the authors say in their own words what the grid recorded.",
+  "topic": "A research explainer of the poster randomising the eight pens of a newly housed aviary laying flock to an 08:00 or a 13:00 daily floor-egg round across weeks 19 to 32 of age, in which floor laying fell from about 7 per cent of eggs to 0.7 per cent under the 08:00 round and 3.0 per cent under the 13:00 round, 61 per cent of the 13:00 pens' late floor eggs fell in the six one-metre cells used most in week 19, and the house's daily sheet recorded floor eggs collected on all 784 pen-days in both arms",
+  "authors": ["Ylva Ogunbanjo", "Brynjar Obiora"],
+  "school": "School of Emergent Priorities",
+  "output": "slop-poster-floor-eggs-in-cg22p0",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-poster-floor-eggs-in-cg22p0" },
+      "title": "Picked Up Before the Peak",
+      "tagline": "Floor-egg collection time and floor laying in a newly housed aviary flock",
+      "byline": "Ylva Ogunbanjo and Brynjar Obiora"
+    },
+    {
+      "type": "scene",
+      "name": "house",
+      "line": 1,
+      "speaker": { "headshot": "ylva-ogunbanjo" },
+      "speakerName": "Ms Ylva Ogunbanjo",
+      "cues": {
+        "pens": "housed",
+        "panel": "followed",
+        "tick": "collected",
+        "am": "morning",
+        "pm": "afternoon",
+        "grid": [2, "logged"],
+        "cell": [2, "square"]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "early",
+      "line": 3,
+      "cues": { "tick": "first", "figures": "alike", "seven": "seven" }
+    },
+    {
+      "type": "scene",
+      "name": "late",
+      "line": 4,
+      "cues": { "tick": "last", "am": "morning", "low": "zero", "pm": "afternoon", "high": "three" }
+    },
+    {
+      "type": "scene",
+      "name": "overlap",
+      "line": 5,
+      "speaker": { "headshot": "brynjar-obiora" },
+      "speakerName": "Dr Brynjar Obiora",
+      "speaker2": { "headshot": "ylva-ogunbanjo" },
+      "speaker2Name": "Ms Ylva Ogunbanjo",
+      "cues": {
+        "cells": "six",
+        "swap": "laid",
+        "gold": "last",
+        "share": [6, "Sixty-one"],
+        "bar": [6, "fell"],
+        "away": [6, "Take"],
+        "back": [6, "Put"],
+        "rings": [7, "Under"],
+        "flags": [7, "afternoon"],
+        "see": [7, "lay"],
+        "sites": [7, "sites"],
+        "drag": [7, "still"]
+      }
+    },
+    {
+      "type": "scene",
+      "name": "sheet",
+      "line": 8,
+      "cues": { "tick": "daily", "count": "all", "both": [8, "both", 2] }
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "people": ["ylva-ogunbanjo", "brynjar-obiora"],
+      "at": ["The", "Brynjar"]
+    },
+    { "type": "close" }
+  ]
+}
