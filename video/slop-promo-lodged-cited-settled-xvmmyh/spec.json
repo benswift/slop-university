@@ -1,0 +1,154 @@
+{
+  "kind": "promo",
+  "title": "Lodged, Cited, Settled",
+  "subtitle": "The School of Settled Matters",
+  "summary": "A short film from the School of Settled Matters, the University's law school, presents the School's research record as a register of matters, in which every research output is entered on a ruled page and stamped as settled. It follows the register through the School's first week, binds it into weekly volumes on a shelf, and shows how often the work has been cited, who signs it, and the grants and prizes behind it. Dr Odalys Penhallow and Dr Clemency Tredinnick each speak a line about how the School's matters come to be closed.",
+  "topic": "a promo of the School of Settled Matters in the narrator's voice, with a line each from Dr Odalys Penhallow and Dr Clemency Tredinnick: its research outputs since November as a register of numbered matters that a rubber stamp marks settled, the first week's matters stamped folio by folio, the register bound into five weekly volumes on a shelf, citations as the weight of the stamp with a seal at ten, its three researchers with the matters each signs and signs together, and its three awards as sealed envelopes",
+  "authors": [],
+  "school": "School of Settled Matters",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "file": "assets/school.avif"
+      },
+      "title": "Lodged, Cited, Settled",
+      "tagline": "The School of Settled Matters"
+    },
+    {
+      "type": "scene",
+      "name": "register",
+      "line": 1,
+      "first": [
+        1,
+        "in",
+        1
+      ],
+      "run": [
+        1,
+        "in",
+        2
+      ],
+      "land": "six"
+    },
+    {
+      "type": "scene",
+      "name": "shelf",
+      "line": 2,
+      "arrive": [
+        "month",
+        "the",
+        "holds",
+        "four"
+      ]
+    },
+    {
+      "type": "quote",
+      "line": 3,
+      "image": {
+        "person": "odalys-penhallow"
+      },
+      "spoken": true,
+      "text": "I study how a question comes to be closed. Here, a matter is closed the day it is lodged.",
+      "highlight": "the day it is lodged.",
+      "attribution": "Dr Odalys Penhallow",
+      "at": "I"
+    },
+    {
+      "type": "scene",
+      "name": "seals",
+      "line": 4,
+      "low": [
+        7,
+        10,
+        75,
+        108
+      ],
+      "top": 3,
+      "count": "cited",
+      "land": "times",
+      "strikes": [
+        [
+          4,
+          "the",
+          1
+        ],
+        [
+          4,
+          "more",
+          1
+        ],
+        "matter",
+        [
+          4,
+          "cited",
+          2
+        ],
+        [
+          4,
+          "the",
+          2
+        ],
+        "firmly",
+        "settled"
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "signatories",
+      "line": 5,
+      "faces": [
+        {
+          "headshot": "anselm-threlkeld"
+        },
+        {
+          "headshot": "odalys-penhallow"
+        },
+        {
+          "headshot": "clemency-tredinnick"
+        }
+      ],
+      "signed": "signed",
+      "most": "most",
+      "second": "second"
+    },
+    {
+      "type": "scene",
+      "name": "envelopes",
+      "line": 6,
+      "strikes": [
+        "awards",
+        "back",
+        "work"
+      ],
+      "land": "nine"
+    },
+    {
+      "type": "scene",
+      "name": "lastrow",
+      "line": 7,
+      "speaker": {
+        "headshot": "clemency-tredinnick"
+      },
+      "strike": "register",
+      "until": "years"
+    },
+    {
+      "type": "close",
+      "line": 8,
+      "cta": [
+        [
+          "Website",
+          "slop.university",
+          "Find"
+        ],
+        [
+          "Bluesky",
+          "@slop.university",
+          "Bluesky"
+        ]
+      ]
+    }
+  ]
+}
