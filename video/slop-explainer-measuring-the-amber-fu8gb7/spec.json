@@ -1,0 +1,92 @@
+{
+  "kind": "explainer",
+  "title": "Measuring the Amber Line, Explained",
+  "subtitle": "Iben Chikere, Anouk Mensah and Kwame Lindqvist on a queue sign that turns amber at eight people, and what the colour does to the queue",
+  "summary": "A research explainer from the School of Emergent Priorities on Iben Chikere, Anouk Mensah and Kwame Lindqvist's regression-discontinuity test of the campus cafe's queue-length sign. It sets the study on the faceplate of a chart recorder and turns its selector through queues of three to thirteen people: abandonment climbs gently to 11.1 per cent at seven, then steps to 23.5 per cent at eight, where the sign turns amber, a jump of 12.4 points across 1,142 logged arrivals. Mean wait time shows no such step, and the explainer closes on the Office of Research Outputs extending the eight-person threshold to every metered service point on campus.",
+  "topic": "A research explainer of the regression-discontinuity test of queue abandonment at the campus cafe queue-length sign's eight-person cutoff, drawn as the faceplate of a chart recorder whose selector is turned through queue lengths of three to thirteen, the pen stepping from 11.1 to 23.5 per cent where the sign turns from green to amber while mean wait time shows no discontinuity",
+  "authors": ["Iben Chikere", "Anouk Mensah", "Kwame Lindqvist"],
+  "school": "School of Emergent Priorities",
+  "output": "slop-poster-exploiting-the-cafe-z3ccf7",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-poster-exploiting-the-cafe-z3ccf7" },
+      "title": "Measuring the Amber Line",
+      "tagline": "A Regression-Discontinuity Test of Queue Abandonment at an Eight-Person Signage Cutoff",
+      "byline": "Iben Chikere, Anouk Mensah and Kwame Lindqvist, School of Emergent Priorities"
+    },
+    {
+      "type": "scene",
+      "name": "panel",
+      "line": 1,
+      "weeks": "fourteen",
+      "camera": "camera",
+      "counted": "in",
+      "selector": "length",
+      "dial": "gave"
+    },
+    {
+      "type": "scene",
+      "name": "climb",
+      "line": 2,
+      "enter": "Start",
+      "three": "three",
+      "more": "Each",
+      "seven": "seven",
+      "label": "eleven"
+    },
+    {
+      "type": "scene",
+      "name": "cutoff",
+      "line": 3,
+      "ready": "add",
+      "amber": "amber",
+      "jump": "jumps",
+      "step": "twelve",
+      "meter": "higher",
+      "rest": "After"
+    },
+    {
+      "type": "scene",
+      "name": "wait",
+      "line": 4,
+      "reach": "ran",
+      "flip": "waiting",
+      "none": "no",
+      "colour": "colour"
+    },
+    {
+      "type": "quote",
+      "line": 5,
+      "image": { "output": "slop-poster-exploiting-the-cafe-z3ccf7" },
+      "text": "The queue doesn't get longer at eight. It just turns a different colour.",
+      "highlight": "a different colour.",
+      "attribution": "Chikere, Mensah and Lindqvist",
+      "spoken": true
+    },
+    {
+      "type": "scene",
+      "name": "rollout",
+      "line": 6,
+      "office": "Office",
+      "extend": "extending",
+      "every": "every"
+    },
+    {
+      "type": "people",
+      "line": 7,
+      "people": ["iben-chikere", "anouk-mensah", "kwame-lindqvist"],
+      "at": ["Iben", "Anouk", "Kwame"]
+    },
+    {
+      "type": "statement",
+      "line": 7,
+      "from": "It",
+      "kicker": "Chikere, Mensah and Lindqvist",
+      "text": "A companion trial tests whether delaying the flip by five seconds changes the estimate at all.",
+      "highlight": "five seconds"
+    },
+    { "type": "close" }
+  ]
+}
