@@ -49,12 +49,12 @@ typst).
    **The explicit timeout is load-bearing --- do not drop it.**
    `styled-image-gen` already survives the model's capacity errors on its own:
    it retries transient failures (`--retries`, 15s base backoff) and falls back
-   to `banana-2`. But that recovery legitimately takes minutes --- 15s + 30s of
-   backoff plus two or three generations --- and Bash's DEFAULT timeout is 120s,
-   which kills the tool part-way through its own retry and hands the subagent a
-   bare failure. The agent then re-runs the whole slot from scratch. Ten minutes is
-   not a target, it is headroom; a healthy call still returns in well under a
-   minute.
+   to `banana-2.1`. But that recovery legitimately takes minutes --- 15s + 30s
+   of backoff plus two or three generations --- and Bash's DEFAULT timeout is
+   120s, which kills the tool part-way through its own retry and hands the
+   subagent a bare failure. The agent then re-runs the whole slot from scratch.
+   Ten minutes is not a target, it is headroom; a healthy call still returns in
+   well under a minute.
 
    Pass the aspect ratio explicitly --- `16:9`, `9:16`, `1:1`, and `3:4` are
    available. The calling preset declares which ratio each image slot uses; the
