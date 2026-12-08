@@ -1,0 +1,40 @@
+{
+  "kind": "explainer",
+  "title": "What Thirty-Four Bins Do Not Average Away, Explained",
+  "subtitle": "Ragnhild Uzoma, Dagny Okafor and Kwame Lindqvist on how much a year-end grain count does not know",
+  "summary": "A research explainer from the School of Underlying Conditions on Ragnhild Uzoma, Dagny Okafor and Kwame Lindqvist's paper on the uncertainty of a co-operative's year-end grain stocktake. The video builds the paper's distributions one case at a time under a drawn hopper: first the thirty-four bins, each landing at its own uncertainty, then the simulated counts of the whole stocktake, with the count, its spread and the auditor's threshold ruled through the pile. The three authors describe the work in their own words.",
+  "topic": "A research explainer of the paper that budgets the uncertainty of one co-operative's 30 June count of grain in 34 steel bins, and finds the surface errors partly cancelling across bins while the shared pack factor supplies 49% of the variance of a total good to ±278 t against a performance materiality of 190 t",
+  "authors": ["Ragnhild Uzoma", "Dagny Okafor", "Kwame Lindqvist"],
+  "school": "School of Underlying Conditions",
+  "output": "slop-paper-uncertainty-budgets-for-987h5j",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": { "output": "slop-paper-uncertainty-budgets-for-987h5j" },
+      "title": "What Thirty-Four Bins Do Not Average Away",
+      "tagline": "An Uncertainty Budget for a Year-End Grain Stocktake at a Mixed-Farming Co-operative",
+      "byline": "Ragnhild Uzoma, Dagny Okafor and Kwame Lindqvist"
+    },
+    { "type": "scene", "name": "bin", "line": 1 },
+    { "type": "scene", "name": "bins", "line": 2, "who": { "headshot": "ragnhild-uzoma" } },
+    { "type": "scene", "name": "total", "line": 4, "who": { "headshot": "dagny-okafor" } },
+    { "type": "scene", "name": "outturn", "line": 7, "who": { "headshot": "kwame-lindqvist" } },
+    {
+      "type": "quote",
+      "line": 8,
+      "spoken": true,
+      "image": { "person": "ragnhild-uzoma" },
+      "text": "A year-end grain stocktake is a measurement, and its uncertainty can be budgeted like any other.",
+      "highlight": "is a measurement,",
+      "attribution": "Associate Professor Ragnhild Uzoma, School of Underlying Conditions"
+    },
+    {
+      "type": "people",
+      "line": 9,
+      "people": ["ragnhild-uzoma", "dagny-okafor", "kwame-lindqvist"],
+      "at": ["Ragnhild", "Dagny", "Kwame"]
+    },
+    { "type": "close" }
+  ]
+}
