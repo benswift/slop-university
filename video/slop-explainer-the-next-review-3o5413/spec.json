@@ -1,0 +1,86 @@
+{
+  "kind": "explainer",
+  "title": "The Next Review Will See to It, Explained",
+  "subtitle": "Tove Ilesanmi and Kwame Lindqvist on why a recording rig that is reviewed more often is recalibrated less, and what its review should weigh instead",
+  "summary": "A research explainer from the School of Emergent Priorities on Tove Ilesanmi and Kwame Lindqvist's model of the scheduled review of a recording rig's spike sorter. It follows one simulated rig along a time strip as its review schedule is tightened three times, and the share of reviews ending in recalibration falls from 35.91 per cent to 0.34 per cent, about one review in 290, while the mismatch is left to grow and the cost reaches 3.72 times that of continuous monitoring. Both authors describe the work in their own words, and the repair they propose, a fixed horizon in place of the next review, is run over the same drift.",
+  "topic": "A research explainer of the theory paper that models the scheduled recalibration of a chronic recording rig's spike sorter as a menu-cost problem, in which a reviewer who charges the fixed cost against the interval to the next review recalibrates at 35.91, 14.45, 3.18 and 0.34 per cent of reviews as the review interval shortens from 1.00 to 0.06 natural periods, drawn as one simulated rig followed along a time strip with a control panel for the review interval and the horizon",
+  "authors": [
+    "Tove Ilesanmi",
+    "Kwame Lindqvist"
+  ],
+  "school": "School of Emergent Priorities",
+  "output": "slop-paper-scheduled-review-of-1ai8hj",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-scheduled-review-of-1ai8hj"
+      },
+      "title": "The Next Review Will See to It",
+      "tagline": "Scheduled Recalibration of a Spike Sorter as a Menu-Cost Problem",
+      "byline": "Tove Ilesanmi and Kwame Lindqvist, School of Emergent Priorities"
+    },
+    {
+      "type": "scene",
+      "name": "rig",
+      "line": 0,
+      "from": "drifts"
+    },
+    {
+      "type": "scene",
+      "name": "rule",
+      "line": 2,
+      "speaker": {
+        "headshot": "tove-ilesanmi"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "cadence",
+      "line": 3
+    },
+    {
+      "type": "scene",
+      "name": "drought",
+      "line": 4
+    },
+    {
+      "type": "scene",
+      "name": "why",
+      "line": 5,
+      "speaker": {
+        "headshot": "kwame-lindqvist"
+      }
+    },
+    {
+      "type": "scene",
+      "name": "cost",
+      "line": 6
+    },
+    {
+      "type": "scene",
+      "name": "horizon",
+      "line": 7,
+      "speaker": {
+        "headshot": "tove-ilesanmi"
+      }
+    },
+    {
+      "type": "people",
+      "line": 8,
+      "from": "is",
+      "people": [
+        "tove-ilesanmi",
+        "kwame-lindqvist"
+      ],
+      "at": [
+        "Tove",
+        "Kwame"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
