@@ -1,0 +1,135 @@
+{
+  "kind": "explainer",
+  "title": "Sorted, Not Saved, Explained",
+  "subtitle": "Bram Ntuli, Sten Okwuosa and Mirela Hanke on the three-category taxonomy that decides which departing subscribers are shown a discount",
+  "summary": "A research explainer from the School of Continuous Improvement on Sorted, Not Saved, a paper that follows what a streaming service does with the reason a subscriber gives for cancelling. It lays the paper's 4,318 cancellation events out as a deck of cards on a sorting table and deals them into the three categories of the Cancellation Reason Taxonomy, one question at a time. The service's own log then shows who was offered a discount on the way out: 94.1 per cent of the Price-Sensitive pile, the smallest of the three, against 3.0 and 1.0 per cent of the others. Bram Ntuli, Sten Okwuosa and Mirela Hanke speak for the sample, the sorting and the ablation in their own words.",
+  "topic": "A research explainer of a paper that sorts 4,318 streaming-service cancellation reasons into a three-category taxonomy (Price-Sensitive, Content-Dissatisfied, Circumstantial) and finds that the category, not the stated reason or the subscriber's free text, predicts who is shown a retention discount offer",
+  "authors": [
+    "Bram Ntuli",
+    "Sten Okwuosa",
+    "Mirela Hanke"
+  ],
+  "school": "School of Continuous Improvement",
+  "output": "slop-paper-although-a-streaming-n0ekhr",
+  "beats": [
+    {
+      "type": "hero",
+      "line": 0,
+      "image": {
+        "output": "slop-paper-although-a-streaming-n0ekhr"
+      },
+      "title": "Sorted, Not Saved",
+      "tagline": "A taxonomy of streaming-service cancellation reasons and the category that decides who gets an offer",
+      "byline": "Bram Ntuli, Sten Okwuosa and Mirela Hanke, School of Continuous Improvement"
+    },
+    {
+      "type": "scene",
+      "name": "deck",
+      "line": 1,
+      "speaker": {
+        "headshot": "bram-ntuli"
+      },
+      "deal": "every",
+      "landed": "eighteen",
+      "labels": "cancellation"
+    },
+    {
+      "type": "scene",
+      "name": "card",
+      "line": 2,
+      "options": "reason",
+      "tick": "picked",
+      "field": "Sixty-one",
+      "typed": "typed"
+    },
+    {
+      "type": "scene",
+      "name": "sort",
+      "line": 3,
+      "speaker": {
+        "headshot": "sten-okwuosa"
+      },
+      "asks": [
+        [
+          "Is",
+          1
+        ],
+        [
+          "Is",
+          2
+        ],
+        [
+          "Or",
+          1
+        ]
+      ],
+      "deals": [
+        "cost",
+        "catalogue",
+        "circumstance"
+      ],
+      "bays": "sorted"
+    },
+    {
+      "type": "scene",
+      "name": "offer",
+      "line": 4,
+      "ask": "log",
+      "lift": "Who",
+      "turn": "discount",
+      "back": "left",
+      "run": "Price-Sensitive",
+      "rate": "ninety-four",
+      "others": [
+        [
+          "three",
+          1
+        ],
+        [
+          "one",
+          3
+        ]
+      ]
+    },
+    {
+      "type": "scene",
+      "name": "hidden",
+      "line": 5,
+      "speaker": {
+        "headshot": "mirela-hanke"
+      },
+      "cover": "covered",
+      "again": "sorted",
+      "moved": "Two",
+      "cross": "changed",
+      "hold": "offers"
+    },
+    {
+      "type": "scene",
+      "name": "table",
+      "line": 6,
+      "smallest": "smallest",
+      "offers": "offers",
+      "list": "list",
+      "route": "sorting",
+      "receives": "receives"
+    },
+    {
+      "type": "people",
+      "line": 7,
+      "people": [
+        "bram-ntuli",
+        "sten-okwuosa",
+        "mirela-hanke"
+      ],
+      "at": [
+        "Sorted",
+        "Sten",
+        "Mirela"
+      ]
+    },
+    {
+      "type": "close"
+    }
+  ]
+}
