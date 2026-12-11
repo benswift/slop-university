@@ -144,16 +144,6 @@
   name: "slop",
 )
 
-// The dx that places a left-aligned `slop-lockup` so its crest axis sits on
-// the brand spine (the rule at 1.9cm, 0.75pt wide, so centre 1.9132cm).
-// Superseded by `slop-overlay-masthead` (which also breaks the spine around
-// the lockup); kept exported so already-generated outputs in `output/` still
-// compile.
-#let _spine-x = 1.9cm + 0.375pt
-#let slop-lockup-dx(height: 1.64cm) = (
-  _spine-x - (_spine-x - slop-brand.lockups.slop.mast-dx) * (height / 1.64cm)
-)
-
 // --- Gribouille chart styling ---
 
 // The brand chart theme (Public Sans, slop ink, light-grey grid), its dark
