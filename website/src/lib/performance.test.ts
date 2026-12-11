@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { chartSvg, cumulativeByDay, performanceSpec, vlConfig } from "./performance";
+import {
+  chartSvg,
+  cumulativeByDay,
+  performanceSpec,
+  schemeChartSvg,
+  vlConfig,
+} from "./performance";
 
 const item = (date: string, series: string) => ({ date: new Date(date), series });
 
@@ -102,5 +108,21 @@ describe("chartSvg", () => {
     const svg = await chartSvg({ ...spec, config: vlConfig("light") });
     expect(svg).not.toContain('aria-roledescription="line mark"');
     expect(svg).not.toContain('aria-roledescription="point mark"');
+  });
+});
+
+describe("schemeChartSvg", () => {
+  const outputs = [item("2026-07-04", "papers"), item("2026-07-06", "posters")];
+  const spec = performanceSpec(outputs, [], ["papers", "posters"]);
+
+  it("renders one SVG whose light colours switch to the dark palette with the colour scheme", async () => {
+    const svg = await schemeChartSvg(spec);
+    expect(svg.match(/<svg/g)).toHaveLength(1);
+    // Grid lines: light #e4ddd0, dark #3d3831; ink: light #1a1a1a, dark #e4ddd0.
+    expect(svg).toContain('stroke="#e4ddd0"');
+    expect(svg).toContain('[stroke="#e4ddd0"] { stroke: light-dark(#e4ddd0, #3d3831); }');
+    expect(svg).toContain('[stroke="#1a1a1a"] { stroke: light-dark(#1a1a1a, #e4ddd0); }');
+    // Gold is the same in both palettes, so it needs no rule.
+    expect(svg).not.toContain('[stroke="#b97d1c"]');
   });
 });

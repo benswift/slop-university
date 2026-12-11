@@ -155,8 +155,8 @@ export function performanceSpec(
 }
 
 // The slop palette for Vega-Lite --- theme colours, never library defaults.
-// Charts are static SVG baked at build time, so each spec renders twice (a
-// light and a dark variant) and CSS shows the one matching the site theme.
+// Charts are static SVG baked at build time in the light palette; the dark
+// palette reaches the page through schemeChartSvg below.
 const gold = "#b97d1c";
 
 // Categorical series, in the same two-ink register as the brand package's
@@ -207,4 +207,47 @@ export async function chartSvg(spec: TopLevelSpec): Promise<string> {
   if (svg.includes("viewBox")) return svg;
   const size = svg.match(/<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"/);
   return size ? svg.replace("<svg", `<svg viewBox="0 0 ${size[1]} ${size[2]}"`) : svg;
+}
+
+const colourAttr = /\b(fill|stroke)="(#[0-9a-fA-F]{3,8})"/g;
+
+// One SVG that follows the page's colour scheme. The light render keeps its
+// colours as presentation attributes (what a reader without CSS sees), and an
+// embedded stylesheet overrides each one with light-dark(light, dark), which
+// tracks the `color-scheme` the theme sets on :root. The two renders differ
+// only in colour, so their colour attributes pair up in document order; that
+// pairing is the light-to-dark map, and a render where it doesn't hold throws
+// rather than shipping a chart with the wrong ink in one scheme.
+export async function schemeChartSvg(spec: TopLevelSpec): Promise<string> {
+  const lightSvg = await chartSvg({ ...spec, config: vlConfig("light") });
+  const darkSvg = await chartSvg({ ...spec, config: vlConfig("dark") });
+  const lightColours = [...lightSvg.matchAll(colourAttr)];
+  const darkColours = [...darkSvg.matchAll(colourAttr)];
+  if (lightColours.length !== darkColours.length) {
+    throw new Error("schemeChartSvg: the light and dark renders differ in structure");
+  }
+
+  // Keyed by the attribute as written, e.g. stroke="#e4ddd0".
+  const pairs = new Map<string, { attr: string; light: string; dark: string }>();
+  lightColours.forEach(([written, attr, lightColour], i) => {
+    const [, darkAttr, darkColour] = darkColours[i];
+    const seen = pairs.get(written);
+    if (darkAttr !== attr || (seen && seen.dark !== darkColour)) {
+      throw new Error(`schemeChartSvg: ${written} has no single dark counterpart`);
+    }
+    pairs.set(written, { attr, light: lightColour, dark: darkColour });
+  });
+
+  const rules = [...pairs]
+    .filter(([, { light, dark }]) => light !== dark)
+    .map(
+      ([written, { attr, light, dark }]) =>
+        `.scheme-chart [${written}] { ${attr}: light-dark(${light}, ${dark}); }`,
+    );
+  if (!lightSvg.includes('class="marks"')) {
+    throw new Error("schemeChartSvg: no Vega root element to scope the styles to");
+  }
+  return lightSvg
+    .replace('class="marks"', 'class="marks scheme-chart"')
+    .replace(/(<svg[^>]*>)/, `$1<style>${rules.join(" ")}</style>`);
 }

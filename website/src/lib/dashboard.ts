@@ -1,11 +1,11 @@
 import { getCollection } from "astro:content";
 import { formatAud, formatAudCompact } from "./grants";
 import { presetSeries, seriesOrder } from "./outputs";
-import { chartSvg, performanceSpec, vlConfig } from "./performance";
+import { performanceSpec, schemeChartSvg } from "./performance";
 
 export interface Dashboard {
   stats: { label: string; value: string | number }[];
-  chart?: { label: string; light: string; dark: string };
+  chart?: { label: string; svg: string };
 }
 
 async function build(): Promise<Dashboard> {
@@ -34,8 +34,8 @@ async function build(): Promise<Dashboard> {
   ];
 
   // The trend chart carries the whole build-time Vega-Lite pipeline (static SVG,
-  // light/dark bake, slop palette). It renders twice; CSS shows the matching
-  // theme. Outputs and funding stack as two panels sharing one day axis --- see
+  // slop palette, one SVG for both colour schemes: see schemeChartSvg). Outputs
+  // and funding stack as two panels sharing one day axis --- see
   // performanceSpec.
   const spec = performanceSpec(
     allOutputs.map((o) => ({ date: o.data.date, series: presetSeries[o.data.preset] })),
@@ -49,8 +49,7 @@ async function build(): Promise<Dashboard> {
             allGrants.length > 0
               ? "Cumulative research outputs by day split by output type, above cumulative research funding awarded on the same day axis"
               : "Cumulative research outputs by day, split by output type",
-          light: await chartSvg({ ...spec, config: vlConfig("light") }),
-          dark: await chartSvg({ ...spec, config: vlConfig("dark") }),
+          svg: await schemeChartSvg(spec),
         }
       : undefined;
 

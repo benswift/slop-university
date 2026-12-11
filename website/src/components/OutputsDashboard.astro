@@ -17,8 +17,7 @@ const { stats, chart } = await dashboard();
 {chart && (
   <>
     <h2>Outputs and funding over time</h2>
-    <div class="chart chart-light" role="img" aria-label={chart.label} set:html={chart.light} />
-    <div class="chart chart-dark" role="img" aria-label={chart.label} set:html={chart.dark} />
+    <div class="chart" role="img" aria-label={chart.label} set:html={chart.svg} />
   </>
 )}
 
@@ -55,29 +54,5 @@ const { stats, chart } = await dashboard();
   .chart :global(svg) {
     width: 100%;
     height: auto;
-  }
-
-  /* The theme toggle stamps data-theme on <html>; prefers-color-scheme covers
-     the no-JS case where no attribute is ever set. */
-  .chart-dark {
-    display: none;
-  }
-
-  :root[data-theme="dark"] .chart-light {
-    display: none;
-  }
-
-  :root[data-theme="dark"] .chart-dark {
-    display: block;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .chart-light {
-      display: none;
-    }
-
-    :root:not([data-theme]) .chart-dark {
-      display: block;
-    }
   }
 </style>
