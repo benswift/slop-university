@@ -9,8 +9,7 @@ Which brand package depends on the path:
   at `brand/slop-university-brand/0.1.0/`): the Slop University brand. Exports
   are `slop`-prefixed: `slop` (the show rule), `slop-back-cover`, `slop-colors`,
   `slop-highlight-card`, `slop-inline-figure`, `slop-lockup`,
-  `slop-overlay-masthead` (spine-in-two-segments + lockup for image bands;
-  supersedes `slop-lockup-dx`, kept only so old outputs recompile),
+  `slop-overlay-masthead` (spine-in-two-segments + lockup for image bands),
   `slop-qr-code`, plus the chart values (see `chart-workflow.md`).
 - **Faithful from-source path** --- `@local/anu-typst-template:0.3.0`: the
   genuine ANU brand. Exports are `anu`-prefixed with the same shapes.
@@ -25,8 +24,8 @@ path substitutes `anu` for `slop` throughout and adds its lockup choice.
 
 ## Template import
 
-Every preset doc starts with this import block (extend with helpers as needed
---- the impact-report preset also imports `slop-inline-figure`):
+Every preset doc starts with this import block (extend with helpers as
+needed --- the impact-report preset also imports `slop-inline-figure`):
 
 ```typst
 #import "@local/slop-university-brand:0.1.0": slop, slop-back-cover, slop-colors, slop-highlight-card
@@ -39,8 +38,8 @@ Faithful path:
 ```
 
 The faithful **poster** format imports a different set (no back cover; it adds
-the overlay masthead and a poster-scale chart theme). Don't assemble it by hand
---- copy it from the worked A0 example the template ships, at
+the overlay masthead and a poster-scale chart theme). Don't assemble it by
+hand --- copy it from the worked A0 example the template ships, at
 `~/.local/share/typst/packages/local/anu-typst-template/0.3.0/examples/poster.typ`.
 
 ## Document metadata
@@ -135,10 +134,10 @@ Pick one match per card that fits its actual content, not a generic theme.
 ## Tables
 
 An `fr` column is handed a share of the width rather than sized to what is in
-it: beside `auto` columns the share is whatever they leave over, and among
-other `fr`s it is a fixed fraction. Either way it never grows to fit, so a word
-wider than the share prints **on top of** the next column --- no compile error,
-no warning. `auto` columns negotiate instead: typst shrinks them together and
+it: beside `auto` columns the share is whatever they leave over, and among other
+`fr`s it is a fixed fraction. Either way it never grows to fit, so a word wider
+than the share prints **on top of** the next column --- no compile error, no
+warning. `auto` columns negotiate instead: typst shrinks them together and
 wraps. So:
 
 - **Size every table column `auto`** --- `columns: 5`, or
@@ -284,8 +283,8 @@ preset's one-page fit check).
    (between sections), generate the spare image, recompile. Re-check parity.
    Recurse if still odd (rare).
 4. If the spare figure gets absorbed by existing slack and parity doesn't shift,
-   small content tweaks (trim or extend a paragraph) are an acceptable fallback
-   --- don't recurse forever on figure placement.
+   small content tweaks (trim or extend a paragraph) are an acceptable
+   fallback --- don't recurse forever on figure placement.
 
 ### Parity-fix workflow --- faithful from-source booklet runs
 
