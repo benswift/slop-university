@@ -985,7 +985,7 @@ export function filter(ctx) {
       labels[o].style.opacity = ta * dm;
       nums[o].style.opacity = na * dm;
       nums[o].textContent = `${shown[o]}%`;
-      nums[o].style.setProperty("--x", `${v[o] * PCT + 16}px`);
+      nums[o].style.setProperty("--astromotion-x", `${v[o] * PCT + 16}px`);
     });
   });
 
