@@ -154,3 +154,7 @@ built by hand, not grown by the tick.
 
 Before any publish commit, `ops/verify-site.sh` (from the repo root) must be
 green. A failed build means no publish --- never commit a red state.
+
+`pnpm build` runs the axe accessibility scan over every built page. The deploy
+workflow sets `SKIP_A11Y=1` to skip it; `.github/workflows/a11y.yml` runs the
+full scan weekly and fails on violations.

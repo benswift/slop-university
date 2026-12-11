@@ -1,0 +1,72 @@
+name: Accessibility scan
+
+# Builds the site with the full axe scan on and fails on violations. The deploy
+# workflow skips the scan (SKIP_A11Y) to keep hourly deploys fast. Deploys nothing.
+on:
+  schedule:
+    - cron: "17 19 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a11y
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: website
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup mise (node + pnpm)
+        uses: jdx/mise-action@v5.3.0
+        with:
+          working_directory: website
+
+      - name: Locate pnpm store
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('website/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # node_modules/.astro holds the image service's transform cache (~270
+      # encodes, most of a cold build's cost), astro-theme-university's
+      # accessibility-check results and the content layer store. Keyed on sha
+      # so each run saves its updated cache; restore-keys picks up the most
+      # recent. Note the path is workspace-relative, so it needs the website/
+      # prefix that defaults.run.working-directory supplies for run steps but
+      # not for uses.
+      #
+      # The v<N> segment is a manual cache lineage. Astro keys transforms by
+      # content hash and never prunes, so changing image format or srcset
+      # widths orphans every existing entry and the cache carries both
+      # generations forever. Bump it whenever an image-config change
+      # invalidates the old entries; it costs the one cold build that change
+      # forces anyway.
+      - name: Cache Astro build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: website/node_modules/.astro
+          key: ${{ runner.os }}-astro-build-v3-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-astro-build-v3-
+
+      - name: Build with accessibility scan
+        run: pnpm run build

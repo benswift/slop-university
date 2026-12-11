@@ -27,6 +27,10 @@ export default defineConfig({
       // Every page names the artwork's one real DOI as what to cite, so a
       // fabricated output copied out of context still points at the work.
       citation: "../CITATION.cff",
+      // The axe scan covers ~13,000 pages, so the deploy workflow sets
+      // SKIP_A11Y and .github/workflows/a11y.yml runs it weekly. Local builds
+      // and ops/verify-site.sh scan unless SKIP_A11Y is set.
+      checkA11y: !process.env.SKIP_A11Y,
     }),
     plausible("slop.university"),
     sitemap({
