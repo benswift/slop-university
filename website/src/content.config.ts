@@ -3,6 +3,7 @@ import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { pageSchema } from "astro-theme-university/schemas";
 import { parse as parseYaml } from "yaml";
+import presetLabels from "./lib/preset-labels.json";
 
 // The fiction's source of truth lives OUTSIDE this Astro project, in the repo's
 // canon/ directory. These loaders read it in place (paths resolve relative to
@@ -130,6 +131,15 @@ const imageDims = z.object({
   height: z.number().int().positive(),
 });
 
+// The preset ids are the keys of preset-labels.json, the one list the site and
+// ops/sync-atproto.py share. The assertion restores the literal union that
+// `Object.keys` widens to string, which `z.enum` needs for the `Preset` type.
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion
+const presets = Object.keys(presetLabels) as [
+  keyof typeof presetLabels,
+  ...(keyof typeof presetLabels)[],
+];
+
 // One entry per published artefact. Written by the /publish pipeline; the
 // per-output landing page and the DOI resolver route are generated from it.
 const outputs = defineCollection({
@@ -138,23 +148,7 @@ const outputs = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     authors: z.array(z.string()).default([]),
-    preset: z.enum([
-      "research-poster",
-      "marketing-poster",
-      "paper",
-      "brochure",
-      "strategy",
-      "impact-report",
-      "thesis",
-      // the Department of Policy Settings and the documents that answer it
-      "consultation-paper",
-      "submission",
-      "questions-on-notice",
-      // a video output (video/): no PDF; its encodes are its videos entry,
-      // under the same id
-      "video-explainer",
-      "video-promo",
-    ]),
+    preset: z.enum(presets),
     school: z.string().optional(),
     date: z.coerce.date(),
     // Exact publish time, supplied by the publish wrapper; `date` remains the
