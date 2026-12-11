@@ -11,13 +11,13 @@ chart embeds in the typst source.
 Charts are drawn natively with [gribouille](https://m.canouil.dev/gribouille), a
 grammar-of-graphics package for typst. Each chart is a small `.typ` file holding
 one `#plot`; the document **imports it and renders it inline** --- typst is the
-only toolchain. Brand typography and palette come straight from the
-brand package (`@local/slop-university-brand:0.1.0` --- no theme file to copy);
-chart text is Public Sans because the theme sets it.
+only toolchain. Brand typography and palette come straight from the brand
+package (`@local/slop-university-brand:0.1.0` --- no theme file to copy); chart
+text is Public Sans because the theme sets it.
 
 Worked examples (one per chart type) live in the de-branded core package:
-`~/.local/share/typst/packages/local/university-typst-template/0.1.0/examples/charts/`
---- see the menu below for the file-per-type mapping, and
+`~/.local/share/typst/packages/local/university-typst-template/0.1.0/examples/charts/` ---
+see the menu below for the file-per-type mapping, and
 `examples/charts-gallery.typ` there for every one rendered on a page. Each
 example wraps its `#plot` in `layout(size => plot(..., width: size.width, ...))`
 so the figure fills its column --- copy that shape; don't copy the data, and
@@ -32,10 +32,10 @@ slop values below.
    in plausible bands; chart type per the preset's variation roll. Skeleton:
 
    ```typst
-   #import "@preview/gribouille:0.7.0": *
+   #import "@preview/gribouille:0.10.0": *
    #import "@local/slop-university-brand:0.1.0": (
      slop-theme-auto, slop-fill, slop-colour, slop-gold, slop-ink-auto,
-     slop-ordinal-auto, slop-gold-tints,
+     slop-ordinal-auto, slop-gold-tints, slop-stack-fill,
    )
 
    #let data = ( /* inline records */ )
@@ -54,7 +54,7 @@ slop values below.
    ))
    ```
 
-   **Gribouille 0.7.0 API notes** (older names from memory fail to compile):
+   **Gribouille 0.10.0 API notes** (older names from memory fail to compile):
    - `labels(...)` --- the old `labs(...)` was renamed.
    - `scales:` takes the keyed `scales(x: ..., colour: ..., fill: ...)` binder,
      not a positional tuple. Scale constructors are aesthetic-agnostic
@@ -66,6 +66,12 @@ slop values below.
      compile** with the room it needs; it no longer draws past the canvas edge.
      Give the chart more height, shorten the labels, or move the legend to
      `position: "top"` --- don't shrink the type to silence it.
+   - Stacked bars follow the fill scale's `limits`, first level at the far end
+     of the bar. Use `slop-stack-fill(levels, palette: ...)` for a stacked bar's
+     fill scale and reverse its legend
+     (`guides(fill: guide-legend(position: "top", reverse: true))`): the first
+     level then starts the bar on the palette's first colour and the legend
+     lists the levels in the order given.
    - `axis-ticks: element-blank()` turns tick marks off; the old `tick-length`
      and `tick-labels` theme keys are gone.
    - Typst gotcha (not gribouille): a `#let` binding ends at the line break, so
@@ -99,7 +105,8 @@ The staples:
   (`geom-col(position: "dodge")`).
 - **stacked-bar** (`stacked-bar.typ`) --- composition. Normalise to 100%
   (`position: "fill"`, `format-percent()`) for parts of a whole (a Likert
-  split); prefer **waffle** below when the whole is one population.
+  split), with `slop-stack-fill` and a reversed legend so the bar reads in level
+  order; prefer **waffle** below when the whole is one population.
 - **scatter** (`scatter.typ`) --- a relationship between two quantities, with an
   optional linear fit (`geom-smooth(method: "lm")`).
 - **boxplot** (`boxplot.typ`) --- a distribution across categories; prefer
@@ -161,6 +168,8 @@ hard-coding hex:
   the result by aesthetic in `scales(...)`. Default palette is
   `slop-categorical-auto`; pass `palette: slop-ordinal-auto` (or
   `slop-gold-tints`) for a ramp.
+- `slop-stack-fill(levels, palette: ...)` --- `slop-fill` for a stacked bar
+  (`position: "stack"` or `"fill"`); see the API notes in step 1.
 
 **Line / scatter / bump (few, distinct series):** map the series to `colour` and
 add `scales(colour: slop-colour(("Series A", "Series B")))` --- gold then ink,
@@ -173,11 +182,11 @@ categorical palette --- the categorical palette reads as visual chaos on bars
 whose categories aren't strongly distinct. Pass `palette: slop-ordinal-auto`
 (the conservative choice, when the chart is the document's data spine and
 shouldn't compete) or `palette: slop-gold-tints` (warmer, on-brand, for positive
-framings) to `slop-fill`. A **grouped** bar comparing genuinely distinct
-entities is the exception --- `slop-categorical-auto` is fine there. The
-**waffle** takes the same guidance: `slop-gold-tints` for a warm single-story
-composition, `slop-categorical-auto` when the segments are genuinely distinct
-things.
+framings) to `slop-fill` (`slop-stack-fill` when the bar is stacked). A
+**grouped** bar comparing genuinely distinct entities is the exception ---
+`slop-categorical-auto` is fine there. The **waffle** takes the same guidance:
+`slop-gold-tints` for a warm single-story composition, `slop-categorical-auto`
+when the segments are genuinely distinct things.
 
 **Parts of a whole:** a **waffle** (`stat-waffle`, `palette: slop-gold-tints`)
 or a normalised stacked bar --- `geom-col(position: "fill")` with
@@ -266,7 +275,7 @@ images are referenced elsewhere; the document is compiled with
   `#let`-line-break gotcha in step 1.
 - **`theme: unknown element "tick-length"`**: the chart imports a different
   gribouille version from the one the brand package built its theme against.
-  Both must be 0.7.0.
+  Both must be 0.10.0.
 - **Year axis shows `2,024`**: a quantitative year picks up thousands
   separators. Format it plainly with
   `scales(x: scale-continuous(labels: format-number(big-mark: "", digits: 0)))`.
