@@ -5,12 +5,14 @@ import { siteConfig } from "../site-config";
 import { getOutputsById } from "../lib/canon";
 import { newsPublishedAt, sortNews } from "../lib/chronology";
 
-// The news feed: every press release, newest first. Items link to the
+const FEED_LENGTH = 50;
+
+// The news feed: the newest press releases, newest first. Items link to the
 // on-site news post; the feed reads straight, like everything else.
 export async function GET(context: APIContext) {
   if (!context.site) throw new Error("astro.config.ts must set `site` for the RSS feed");
   const outputs = await getOutputsById();
-  const news = sortNews(await getCollection("news"), outputs);
+  const news = sortNews(await getCollection("news"), outputs).slice(0, FEED_LENGTH);
   return rss({
     title: siteConfig.name,
     description: `News from the ${siteConfig.contact?.description ?? siteConfig.name}.`,
