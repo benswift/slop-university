@@ -39,8 +39,9 @@ export default defineConfig({
       // more with every publish tick. Advertising a noindex URL in the sitemap
       // asks a crawler to fetch a page whose only content is a request to go
       // away; the landing pages those stubs point at are in the sitemap on
-      // their own account.
-      filter: (page) => !new URL(page).pathname.startsWith("/doi/"),
+      // their own account. The signage kiosk pages (src/pages/signage/) are
+      // noindex too, so they stay out on the same rule.
+      filter: (page) => !/^\/(doi|signage)\//.test(new URL(page).pathname),
     }),
   ],
 });
