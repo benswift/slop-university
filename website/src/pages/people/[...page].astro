@@ -19,6 +19,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
+// Later pages only repeat page 1's card text; `unlisted` keeps them out of the search
+// index (and marks them noindex).
 const { page } = Astro.props;
 ---
 
@@ -28,6 +30,7 @@ const { page } = Astro.props;
   heroImage={pageHero("people")}
   heroImageAlt={pageHero("people") ? "The researchers of Slop University" : undefined}
   {...siteConfig}
+  unlisted={page.currentPage > 1}
 >
   <p class="lead">
     The University's leadership and its researchers, across its schools and research groups.

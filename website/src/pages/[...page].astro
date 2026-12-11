@@ -23,6 +23,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
+// Later pages only repeat page 1's card text; `unlisted` keeps them out of the search
+// index (and marks them noindex).
 const { page } = Astro.props;
 const title =
   page.currentPage === 1 ? siteConfig.name : `${siteConfig.name} — news, page ${page.currentPage}`;
@@ -48,6 +50,7 @@ function newsCardImage(entry: (typeof page.data)[number]) {
   title={title}
   description="Research-led, metrics-forward, and continuously improving. News from the Office of Research Outputs."
   {...siteConfig}
+  unlisted={page.currentPage > 1}
   socialImage={heroImage}
 >
   <link
