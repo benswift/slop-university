@@ -13,7 +13,6 @@
     "lint:css": "stylelint --allow-empty-input \"src/**/*.css\"",
     "lint:css:fix": "stylelint --allow-empty-input --fix \"src/**/*.css\"",
     "format:content": "oxfmt src/content/news src/content/outputs src/content/pages src/content/grants",
-    "format:check:content": "oxfmt --check src/content/news src/content/outputs src/content/pages src/content/grants",
     "format": "oxfmt .",
     "format:check": "oxfmt --check ."
   },
@@ -31,6 +30,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@e18e/eslint-plugin": "^0.8.1",
+    "@types/node": "^26.6.11",
     "eslint-plugin-no-only-tests": "^3.4.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",

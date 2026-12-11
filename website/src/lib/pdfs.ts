@@ -1,12 +1,11 @@
 // Output PDFs are served from a Tigris (fly.io S3-compatible) bucket fronted by
 // pdf.slop.university, not from this site's public/ directory.
 //
-// They used to ship inside the GitHub Pages artifact, where they were both the
-// largest category and the only unbounded one: 203 MB of a 533 MB artifact
-// against Pages' hard 1 GB limit, growing ~0.6 MB per publish tick. Being
-// committed, they grew .git permanently at the same rate. Moving them off
-// removes both at once. `ops/bucket-sync.py` documents the bucket's two
-// load-bearing properties (its own robots.txt, and CORS for the signage kiosk).
+// Keeping them out of the GitHub Pages artifact bounds its size (Pages has a
+// hard 1 GB limit, and PDFs are the largest category and the only unbounded
+// one) and keeps them out of .git. `ops/bucket-sync.py` documents the bucket's
+// two required properties (its own robots.txt, and CORS for the signage
+// kiosk).
 //
 // The key is always the entry id, so nothing about the location is stored per
 // entry --- there is exactly one place that knows where a PDF lives, and the
