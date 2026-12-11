@@ -198,8 +198,7 @@ def new(
         .replace("{{title}}", title)
     )
     (proj / "index.html").write_text(html)
-    for name in ("package.json", "hyperframes.json"):
-        (proj / name).write_text((TEMPLATE / name).read_text().replace("{{slug}}", vid))
+    (proj / "hyperframes.json").write_text((TEMPLATE / "hyperframes.json").read_text())
     spec = {
         "kind": kind,
         "title": title,
