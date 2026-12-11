@@ -2,6 +2,7 @@
 title: About the University
 description: Slop University — its schools, its research, and its purpose.
 heroImage: ./_heroes/about.avif
+heroImageAlt: Gold and black ink drawing of a large panelled machine with dials and screens, with people at its controls
 ---
 
 Slop University is a research university organised around a single conviction:

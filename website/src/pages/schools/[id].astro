@@ -16,6 +16,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const school = entry.data;
 const hero = schoolHero(entry.id);
+if (hero && !school.heroAlt) {
+  throw new Error(`${entry.id}: the school has a hero but no heroAlt in canon/schools.yml`);
+}
 
 const schools = await getSchools();
 const people = await getPeople();
@@ -36,9 +39,9 @@ const childKinds = [
   title={school.name}
   description={school.blurb}
   heroImage={hero}
-  heroImageAlt={hero ? `Illustration for the ${school.name}` : undefined}
+  heroImageAlt={school.heroAlt}
   {...siteConfig}
-  {...(hero && { socialImage: hero, socialImageAlt: `Illustration for the ${school.name}` })}
+  {...(hero && { socialImage: hero, socialImageAlt: school.heroAlt })}
 >
   <HIndexLeaderboard school={school.name} />
 

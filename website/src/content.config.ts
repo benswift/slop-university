@@ -82,6 +82,8 @@ const schools = defineCollection({
     acronym: z.string().optional(),
     // schools only: the date the ladder founded it (ops/assess-ladder.py, 2S)
     founded: z.union([z.string(), z.date()]).optional(),
+    // schools only: alt text for the hero in canon/heroes/schools/<id>.avif
+    heroAlt: z.string().optional(),
   }),
 });
 
@@ -117,10 +119,17 @@ const grants = defineCollection({
 
 // Free-form pages (colophon, about, agent-grown pages).
 // The theme's page schema, plus `video`: the id of a videos entry the page
-// opens with.
+// opens with, and `heroImageAlt`, the hero's alt text (required with a hero).
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/pages" }),
-  schema: (ctx) => pageSchema(ctx).extend({ video: z.string().optional() }).loose(),
+  schema: (ctx) =>
+    pageSchema(ctx)
+      .extend({ video: z.string().optional(), heroImageAlt: z.string().min(1).optional() })
+      .loose()
+      .refine((page) => !page.heroImage || page.heroImageAlt, {
+        message: "heroImageAlt is required when heroImage is set",
+        path: ["heroImageAlt"],
+      }),
 });
 
 // Intrinsic dimensions of a pre-encoded image served from img.slop.university.

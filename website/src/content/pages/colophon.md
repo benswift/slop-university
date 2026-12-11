@@ -2,6 +2,7 @@
 title: About this project
 description: What Slop University is, and how it is made.
 heroImage: ./_heroes/colophon.avif
+heroImageAlt: Printing press feeding sheets onto a stacked pallet in an empty room, with an empty chair and bookshelves
 video: colophon
 ---
 

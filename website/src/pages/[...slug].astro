@@ -23,10 +23,11 @@ if (entry.data.video && !video) throw new Error(`${entry.id}: no video "${entry.
   title={entry.data.title}
   description={entry.data.description}
   heroImage={entry.data.heroImage}
+  heroImageAlt={entry.data.heroImageAlt}
   {...siteConfig}
   {...(entry.data.heroImage && {
     socialImage: entry.data.heroImage,
-    socialImageAlt: `Illustration for ${entry.data.title}`,
+    socialImageAlt: entry.data.heroImageAlt,
   })}
 >
   {video && <PageVideo video={video.data} />}

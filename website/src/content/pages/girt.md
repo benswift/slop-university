@@ -4,6 +4,7 @@ description:
   The annual whole-of-institution index of research throughput, compiled and
   published by the Office of Research Outputs.
 heroImage: ./_heroes/girt.avif
+heroImageAlt: Figure standing on top of a stepped podium in a curved stadium, with confetti falling
 ---
 
 The Global Index of Research Throughput (GIRT) is the annual,

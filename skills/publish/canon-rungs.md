@@ -80,7 +80,9 @@ The action names the existing schools.
    work, no baked-in text, no recognisable real place).
 4. Append the record to the `schools:` section of `canon/schools.yml`: `id`,
    `name`, a two-sentence `blurb` saying plainly what the school studies and
-   how, and `founded:` (today's date, ISO).
+   how, `heroAlt:` (what the hero shows, for a reader who can't see it: one
+   plain sentence fragment of 125 characters or fewer, no closing full stop),
+   and `founded:` (today's date, ISO).
 
 The school arrives empty. Later ticks give it a lab (2F) and its first
 researchers (2E); do neither here.

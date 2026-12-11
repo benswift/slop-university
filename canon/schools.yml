@@ -19,11 +19,17 @@ schools:
     blurb: >-
       The research-strategy school. Home of the Trajectory Analytics Group. Its
       outputs favour foresight, alignment, and anticipatory framings.
+    heroAlt: >-
+      Crowd of silhouetted people between tall columns, facing a network diagram
+      and a rising curve
   - id: continuous-improvement
     name: School of Continuous Improvement
     blurb: >-
       The measurement-and-process school. Home of the Adaptive Metrics Lab. Its
       outputs favour evaluation, optimisation, and capability framings.
+    heroAlt: >-
+      Staff in lab coats at wheels, gauges and control panels along a staircase
+      of gears and looping arrows
   - id: underlying-conditions
     name: School of Underlying Conditions
     blurb: >-
@@ -31,6 +37,9 @@ schools:
       beneath the surface, by field mapping, drill core, and laboratory
       analysis of what is brought up.
     founded: "2026-10-09"
+    heroAlt: >-
+      Workers in hard hats examining core samples on trestle tables beside a
+      drill rig, above layers of folded rock
   - id: settled-matters
     name: School of Settled Matters
     blurb: >-
@@ -38,6 +47,9 @@ schools:
       through close reading of statutes and decided cases, archival work in
       court records, and comparison across jurisdictions.
     founded: "2026-11-08"
+    heroAlt: >-
+      Two men in suits reading books at a table with tied bundles of papers,
+      facing an empty bench and scales
   - id: lessons-learned
     name: School of Lessons Learned
     blurb: >-
@@ -45,6 +57,9 @@ schools:
       material record, through work in archives, the critical reading of
       sources, and the reconstruction of events and their causes.
     founded: "2026-12-08"
+    heroAlt: >-
+      Two people at a library table under a lamp, one with a magnifying glass,
+      shelves of archive boxes behind
 
 units:
   - id: office-of-the-vice-chancellor
