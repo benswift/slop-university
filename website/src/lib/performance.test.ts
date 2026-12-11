@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chartSvg, cumulativeByDay, performanceSpec } from "./performance";
+import { chartSvg, cumulativeByDay, performanceSpec, vlConfig } from "./performance";
 
 const item = (date: string, series: string) => ({ date: new Date(date), series });
 
@@ -94,5 +94,13 @@ describe("chartSvg", () => {
     });
     expect(svg).toContain("<svg");
     expect(svg).toContain("viewBox");
+  });
+
+  it("leaves the line and point marks without per-mark ARIA", async () => {
+    const outputs = [item("2026-07-04", "papers"), item("2026-07-06", "papers")];
+    const spec = performanceSpec(outputs, [], ["papers"]);
+    const svg = await chartSvg({ ...spec, config: vlConfig("light") });
+    expect(svg).not.toContain('aria-roledescription="line mark"');
+    expect(svg).not.toContain('aria-roledescription="point mark"');
   });
 });

@@ -169,6 +169,8 @@ const categorical = {
   dark: [gold, "#e4ddd0", "#a39887", gold],
 };
 
+// Lines and points carry `aria: false`: the page wraps each chart in one
+// labelled `role="img"`, so per-mark labels only add SVG bytes.
 export function vlConfig(mode: "light" | "dark") {
   const grey = mode === "dark" ? "#a39887" : "#6b6154";
   const grid = mode === "dark" ? "#3d3831" : "#e4ddd0";
@@ -191,8 +193,8 @@ export function vlConfig(mode: "light" | "dark") {
     range: { category: categorical[mode] },
     view: { stroke: null },
     bar: { color: gold },
-    line: { color: gold, strokeWidth: 2.5 },
-    point: { color: gold, filled: true },
+    line: { color: gold, strokeWidth: 2.5, aria: false },
+    point: { color: gold, filled: true, aria: false },
   };
 }
 
