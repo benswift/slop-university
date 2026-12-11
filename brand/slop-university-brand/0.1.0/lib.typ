@@ -257,9 +257,8 @@
 // level-1 heading. Everything else --- fonts, colours, tables, links, charts
 // --- is the ordinary house base.
 //
-// Two core behaviours are deliberately replaced here: the automatic masthead
-// (it keys off "page counter reads 1", which a thesis hits three times) and
-// the full-bleed image figure (a thesis figure stays in the text block).
+// One core behaviour is deliberately replaced here: the full-bleed image
+// figure (a thesis figure stays in the text block).
 
 // Which matter the document is in. Read back at a heading's or figure's own
 // location, so the contents can label an entry "Chapter 3" or "Appendix A"
