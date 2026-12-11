@@ -22,8 +22,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-// Later pages only repeat page 1's card text; `unlisted` keeps them out of the search
-// index (and marks them noindex).
+// Later pages only repeat page 1's card text, so they stay out of the site search;
+// search engines still index them.
 const { page } = Astro.props;
 
 // The dashboard summarises the whole collection, so it renders on page 1 only;
@@ -37,7 +37,7 @@ const firstPage = page.currentPage === 1;
   heroImage={pageHero("outputs")}
   heroImageAlt={pageHero("outputs") ? "The Slop University research repository" : undefined}
   {...siteConfig}
-  unlisted={page.currentPage > 1}
+  searchable={page.currentPage === 1}
 >
   <p class="lead">
     All research outputs of the University are published open access under{" "}
