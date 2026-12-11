@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build --force",
     "preview": "astro preview",
     "typecheck": "astro check",
     "test": "vitest run",
@@ -23,7 +23,7 @@
     "@plausible-analytics/tracker": "^0.4.7",
     "astro": "^7.4.13",
     "astro-theme-slop": "github:benswift/astro-theme-slop#v0.3.0",
-    "astro-theme-university": "git+https://github.com/ANUcybernetics/astro-theme-university.git#v0.25.2",
+    "astro-theme-university": "git+https://github.com/ANUcybernetics/astro-theme-university.git#v0.26.0",
     "pdfjs-dist": "^6.5.438",
     "sharp": "^0.35.6"
   },

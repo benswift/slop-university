@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "astro-theme-university/layouts/BaseLayout.astro";
 import Hero from "astro-theme-university/components/Hero.astro";
+import { cardTitleTransitionName } from "astro-theme-university/url";
 import OutputCallout from "../../components/OutputCallout.astro";
 import PageVideo from "../../components/PageVideo.astro";
 import { videoAbout } from "../../lib/videos";
@@ -69,7 +70,7 @@ const cited = await references(entry);
 // deck. The full title stays in the document <title> for the citable record.
 const full = fullTitle(data);
 const video = await videoAbout("output", entry.id);
-const transitionName = `card-title-${Astro.url.pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-")}`;
+const transitionName = cardTitleTransitionName(Astro.url.pathname);
 ---
 
 <BaseLayout
@@ -90,7 +91,7 @@ const transitionName = `card-title-${Astro.url.pathname.replace(/^\/|\/$/g, "").
       transitionName={transitionName}
     />
   ) : (
-    <h1 transition:name={transitionName}>{data.title}</h1>
+    <h1 style={`view-transition-name: ${transitionName}`}>{data.title}</h1>
   )}
 
   {data.subtitle && <p class="deck">{data.subtitle}</p>}
