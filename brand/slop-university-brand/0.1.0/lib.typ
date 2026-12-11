@@ -5,8 +5,8 @@
 // derives from any real institution's marks.
 #import "@local/university-typst-template:0.1.0" as _uni
 #import "@local/university-typst-template:0.1.0": (
-  chart-colour, chart-fill, chart-theme, greyscale-ordinal,
-  greyscale-ordinal-dark, inline-figure, make-palette,
+  chart-colour, chart-fill, chart-stack-fill, chart-stack-guides, chart-theme,
+  greyscale-ordinal, greyscale-ordinal-dark, inline-figure, make-palette,
 )
 
 // The document theme, read once from the CLI: `--input theme=dark` renders
@@ -207,6 +207,15 @@
   levels,
   palette,
 )
+
+// Stacked-bar variant of `slop-fill`: the first level sits at the start of the
+// bar and keeps its own colour. Pass `slop-stack-guides` as the plot's
+// `guides` so the legend lists the levels in the order given.
+#let slop-stack-fill(levels, palette: slop-categorical-auto) = chart-stack-fill(
+  levels,
+  palette,
+)
+#let slop-stack-guides = chart-stack-guides
 
 // --- Social furniture ---
 
