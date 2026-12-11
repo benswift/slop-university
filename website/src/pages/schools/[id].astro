@@ -38,8 +38,7 @@ const childKinds = [
   heroImage={hero}
   heroImageAlt={hero ? `Illustration for the ${school.name}` : undefined}
   {...siteConfig}
-  socialImage={hero}
-  socialImageAlt={hero ? `Illustration for the ${school.name}` : undefined}
+  {...(hero && { socialImage: hero, socialImageAlt: `Illustration for the ${school.name}` })}
 >
   <HIndexLeaderboard school={school.name} />
 

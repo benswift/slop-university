@@ -4,6 +4,7 @@ import { defineSiteConfig } from "astro-theme-university/types";
 // identity. Spread into the site config (and from there into BaseLayout);
 // never import a real institution's brand layer here.
 import { slopBranding } from "astro-theme-slop";
+import card from "./assets/images/hero.avif";
 
 export const siteConfig = defineSiteConfig({
   ...slopBranding,
@@ -18,6 +19,12 @@ export const siteConfig = defineSiteConfig({
     { text: "Outputs", href: "/outputs/" },
     { text: "About", href: "/about/" },
   ],
+
+  // The link-preview card for every page that sets none of its own: the
+  // homepage hero, which the theme re-encodes as a JPEG card.
+  socialImage: card,
+  socialImageAlt:
+    "Students walking between concrete buildings and gum trees on the Slop University campus, in gold and black ink",
 
   // Outputs are CC BY 4.0 — the open-access repository default; reuse
   // requires a human choosing to attribute Slop University.

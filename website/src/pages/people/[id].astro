@@ -24,6 +24,9 @@ const portrait = headshot(entry.id);
 // The landscape hero already shows the researcher; fall back to the square
 // headshot in the body only until that hero has been generated.
 const showPortrait = !hero && portrait;
+// The link-preview card prefers the hero too; with neither image the page
+// keeps the site's card.
+const card = hero ?? portrait;
 
 const schools = await getSchools();
 const schoolId = schoolIdByName(schools, person.school);
@@ -68,8 +71,7 @@ const income = grants.reduce((sum, g) => sum + g.data.value, 0);
   heroImageAlt={hero ? `Portrait of ${person.name}` : undefined}
   {...siteConfig}
   socialType="profile"
-  socialImage={hero ?? portrait}
-  socialImageAlt={hero || portrait ? `Portrait of ${person.name}` : undefined}
+  {...(card && { socialImage: card, socialImageAlt: `Portrait of ${person.name}` })}
 >
   {video && <PageVideo video={video} />}
   <div class:list={["profile", { framed: showPortrait }]}>

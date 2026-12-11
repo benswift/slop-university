@@ -46,8 +46,7 @@ const grantees = (grant?.data.grantees ?? []).map((name) => ({
   heroImageAlt={hero ? entry.data.title : undefined}
   {...siteConfig}
   socialType="article"
-  socialImage={og}
-  socialImageAlt={og ? entry.data.title : undefined}
+  {...(og && { socialImage: og, socialImageAlt: entry.data.title })}
 >
   {entry.data.subtitle && <p class="deck">{entry.data.subtitle}</p>}
   <p class="dateline">
