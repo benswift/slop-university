@@ -2,12 +2,13 @@
 // driven by the video's spec.json, a list of beats in a fixed vocabulary.
 // A run writes the script and the spec and never animation code, which is what
 // lets a video be made unattended (skills/video/SKILL.md is the method, and
-// lists the beats and their fields). fetch.py fills assets/ from the spec.
+// lists the beats and their fields). `templated.py fetch` fills assets/ from the
+// spec.
 //
 // A beat starts on its line (`line`, an index into the script's spoken lines)
 // and holds until the next beat starts; `at` puts a cue on a word, as a word
 // of the beat's line ("fence"), [line, word] or [line, word, nth]. Images are
-// references, resolved to the files fetch.py writes:
+// references, resolved to the files `templated.py fetch` writes:
 //   { output: id }   the output's hero      { thumb: id }    its first page
 //   { page: [id, n] } page n of its PDF      { person: id }   a person's hero
 //   { headshot: id } a roster headshot      { file: "assets/x.png" }

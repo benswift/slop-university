@@ -13,7 +13,8 @@ University.
   direction and a `_Reads:_` list per stretch of picture.
 - `<slug>/`: the HyperFrames project: `index.html` (the main cut),
   `compositions/portrait.html` (a second, portrait cut, when there is one),
-  `<slug>.js` (the shared `build`), `timing.json` and `captions.vtt` (written by
+  `<slug>.js` (the shared `build`; a templated video has `spec.json` and
+  `scenes.js` instead), `timing.json` and `captions.vtt` (written by
   `video.py voice`), `assets/` (audio and the output's fetched images, not
   committed) and a `kit -> ../_kit` symlink.
 - `_kit/`: `kit.css`, `kit-dark.css` (an ink cut) and two symlinks into
