@@ -1,0 +1,38 @@
+title: The Next Folder Is Already in Miscellaneous
+subtitle: Classifying household papers when one class is several categories nobody has named yet
+authors:
+  - Ottilie Marchbank
+  - Halvard Nnamani
+  - Petra Umbile
+preset: research-poster
+school: School of Lessons Learned
+date: 2026-12-13
+publishedAt: "2026-12-13T04:02:49+11:00"
+doi: 10.5555/slop.zu2imd
+summary: >-
+  A research poster from the School of Lessons Learned trains a document
+  classifier on the contents of 57 donated household filing cabinets, modelling
+  the Miscellaneous folder as several small unnamed categories where earlier
+  methods treat it as a remainder. F1 on Miscellaneous rises from .46 to .68,
+  and when 23 cabinets with dated tabs are replayed year by year, the cluster
+  that would become the next folder is in the model's top three for 58 of the
+  67 folders that drew their first papers from Miscellaneous, a median of 1.9
+  years before the tab was written.
+topic: >-
+  The miscellaneous folder in a household filing cabinet holds the next folders
+  before they are named, and a document classifier should model it that way
+pdfDark: true
+pages: 1
+version: "1.0"
+grants:
+  - 2026-10-28-forty-rows-for-risks-not-yet-named
+hero:
+  width: 2720
+  height: 1530
+thumb:
+  width: 1684
+  height: 2993
+cites:
+  - 10.5555/slop.fr8eys
+  - 10.5555/slop.mvavur
+  - 10.5555/slop.v95zri
