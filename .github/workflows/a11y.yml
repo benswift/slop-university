@@ -39,9 +39,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('website/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          key: ${{ runner.os }}-pnpm-v2-${{ hashFiles('website/pnpm-lock.yaml', 'website/mise.lock') }}
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

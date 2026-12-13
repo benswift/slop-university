@@ -7,8 +7,7 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: pages
@@ -45,9 +44,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('website/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          key: ${{ runner.os }}-pnpm-v2-${{ hashFiles('website/pnpm-lock.yaml', 'website/mise.lock') }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v6.0.0
@@ -55,14 +52,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # node_modules/.astro holds the image service's transform cache (~270
-      # encodes, most of a cold build's cost), astro-theme-university's
-      # accessibility-check results and the content layer store. Keyed on sha
-      # so each run saves its updated cache; restore-keys picks up the most
-      # recent. Note the path is workspace-relative, so it needs the website/
-      # prefix that defaults.run.working-directory supplies for run steps but
-      # not for uses.
-      #
       # The v<N> segment is a manual cache lineage. Astro keys transforms by
       # content hash and never prunes, so changing image format or srcset
       # widths orphans every existing entry and the cache carries both
@@ -73,9 +62,12 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: website/node_modules/.astro
-          key: ${{ runner.os }}-astro-build-v3-${{ github.sha }}
+          key: ${{ runner.os }}-astro-build-v3-${{ hashFiles('website/pnpm-lock.yaml', 'website/astro.config.ts', 'website/src/assets/**', 'canon/heroes/**', 'canon/headshots/**', 'website/src/content/**/*.avif') }}
           restore-keys: |
             ${{ runner.os }}-astro-build-v3-
+
+      - name: Format check
+        run: pnpm run format:check
 
       # Typecheck before lint: astro check generates the .astro/ types that
       # oxlint's type-aware rules resolve CollectionEntry against.
@@ -84,9 +76,6 @@ jobs:
 
       - name: Lint
         run: pnpm run lint
-
-      - name: Format check
-        run: pnpm run format:check
 
       - name: Test
         run: pnpm run test
@@ -107,6 +96,9 @@ jobs:
           include-hidden-files: true
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
