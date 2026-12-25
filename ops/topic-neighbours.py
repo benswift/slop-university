@@ -2,6 +2,9 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["pyyaml>=6", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Retrieval side of the 2A dedup check, so the agent reads a shortlist, not the ledger.
 

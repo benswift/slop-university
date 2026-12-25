@@ -2,6 +2,9 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Measure what one publish tick cost in tokens, for whichever agent ran it.
 

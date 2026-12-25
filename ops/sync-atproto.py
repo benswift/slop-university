@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx>=0.27", "pyyaml>=6", "typer"]
+# dependencies = ["httpx2", "pyyaml>=6", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Reconcile the University's ATproto records with the committed outputs.
 
@@ -56,7 +59,7 @@ import time
 from pathlib import Path
 from typing import Annotated, Any
 
-import httpx
+import httpx2
 import typer
 import yaml
 
@@ -300,7 +303,7 @@ class Pds:
             raise SystemExit(
                 "SLOPU_TOKEN must be set (the @slop.university app password)"
             )
-        resp = httpx.post(
+        resp = httpx2.post(
             f"{DEFAULT_PDS}/xrpc/com.atproto.server.createSession",
             json={"identifier": HANDLE, "password": password},
             timeout=TIMEOUT,
@@ -321,13 +324,13 @@ class Pds:
         self.reset_at = 0.0
         self.blobs_left: int | None = None
         self.blobs_reset_at = 0.0
-        self.http = httpx.Client(
+        self.http = httpx2.Client(
             base_url=f"{pds}/xrpc/",
             headers={"Authorization": f"Bearer {session['accessJwt']}"},
             timeout=TIMEOUT,
         )
 
-    def _send(self, method: str, nsid: str, **kwargs: Any) -> httpx.Response:
+    def _send(self, method: str, nsid: str, **kwargs: Any) -> httpx2.Response:
         while True:
             resp = self.http.request(method, nsid, **kwargs)
             blob = nsid == "com.atproto.repo.uploadBlob"
@@ -367,7 +370,7 @@ class Pds:
         self.pause(blob=True)
         return True
 
-    def get(self, nsid: str, **params: Any) -> httpx.Response:
+    def get(self, nsid: str, **params: Any) -> httpx2.Response:
         return self._send("GET", nsid, params=params)
 
     def post(self, nsid: str, **kwargs: Any) -> dict:
@@ -417,8 +420,8 @@ class Pds:
     def upload_cover(self, entry_id: str) -> dict | None:
         """The entry's OG card as a blob, or None (fail-open) when it can't be had."""
         try:
-            img = httpx.get(f"{IMG_BASE}/og/outputs/{entry_id}.jpg", timeout=TIMEOUT)
-        except httpx.HTTPError:
+            img = httpx2.get(f"{IMG_BASE}/og/outputs/{entry_id}.jpg", timeout=TIMEOUT)
+        except httpx2.HTTPError:
             return None
         if (
             img.status_code != 200

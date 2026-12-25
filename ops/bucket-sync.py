@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["boto3>=1.35", "httpx"]
+# dependencies = ["boto3>=1.35", "httpx2"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Manage the Tigris buckets that serve slop.university's output PDFs and images.
 
@@ -64,7 +67,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import boto3
-import httpx
+import httpx2
 
 # Every origin that reads a PDF cross-origin: the live site (output landing
 # pages and the signage route) and a local `astro dev` while working on them.
@@ -390,7 +393,7 @@ def verify(target: Target, sample: str | None) -> None:
     ok = True
 
     def fetch(url: str, headers: dict[str, str] | None = None):
-        r = httpx.get(url, headers=headers, timeout=30, follow_redirects=True)
+        r = httpx2.get(url, headers=headers, timeout=30, follow_redirects=True)
         r.raise_for_status()
         return r
 
@@ -404,7 +407,7 @@ def verify(target: Target, sample: str | None) -> None:
         else:
             print(f"robots.txt: WRONG BODY\n{body}")
             ok = False
-    except httpx.HTTPError as e:
+    except httpx2.HTTPError as e:
         print(f"robots.txt: FAILED --- {e}")
         ok = False
 
@@ -432,7 +435,7 @@ def verify(target: Target, sample: str | None) -> None:
             if "immutable" not in cache:
                 print(f"  Cache-Control: FAILED (wanted immutable, got {cache!r})")
                 ok = False
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             print(f"{key}: FAILED --- {e}")
             ok = False
 

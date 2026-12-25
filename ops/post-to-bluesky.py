@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx>=0.27"]
+# dependencies = ["httpx2"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Publish the staged social post (data/pending-post.json) to Bluesky.
 
@@ -55,7 +58,7 @@ import re
 import sys
 from pathlib import Path
 
-import httpx
+import httpx2
 
 DEFAULT_PDS = "https://bsky.social"
 BSKY_HANDLE = (
@@ -88,7 +91,7 @@ def get_session() -> dict:
     password = os.environ.get("SLOPU_TOKEN")
     if not password:
         fail("SLOPU_TOKEN must be set (the @slop.university Bluesky app password)")
-    resp = httpx.post(
+    resp = httpx2.post(
         f"{DEFAULT_PDS}/xrpc/com.atproto.server.createSession",
         json={"identifier": BSKY_HANDLE, "password": password},
         timeout=TIMEOUT,
@@ -160,7 +163,7 @@ def _parse_og(page: str) -> dict[str, str]:
 def upload_blob(session: dict, data: bytes, mime: str) -> dict | None:
     """uploadBlob and return the blob ref, or None (fail-open) on any failure."""
     try:
-        resp = httpx.post(
+        resp = httpx2.post(
             f"{session['pds']}/xrpc/com.atproto.repo.uploadBlob",
             headers={
                 "Authorization": f"Bearer {session['jwt']}",
@@ -184,7 +187,7 @@ def external_embed(session: dict, url: str) -> dict | None:
     fetch OG tags itself --- the card only exists if we assemble it here.
     """
     try:
-        resp = httpx.get(url, follow_redirects=True, timeout=TIMEOUT)
+        resp = httpx2.get(url, follow_redirects=True, timeout=TIMEOUT)
         if resp.status_code != 200:
             return None
         og = _parse_og(resp.text)
@@ -203,7 +206,7 @@ def external_embed(session: dict, url: str) -> dict | None:
     img_url = og.get("og:image") or og.get("twitter:image")
     if img_url:
         try:
-            img = httpx.get(img_url, follow_redirects=True, timeout=TIMEOUT)
+            img = httpx2.get(img_url, follow_redirects=True, timeout=TIMEOUT)
         except Exception:  # noqa: BLE001 --- fail-open by design
             img = None
         if img is not None and img.status_code == 200:
@@ -220,7 +223,7 @@ def external_embed(session: dict, url: str) -> dict | None:
 def recent_duplicate(session: dict, text: str) -> str | None:
     """Best-effort, fail-open: the URI of a recent identical post, else None."""
     try:
-        resp = httpx.get(
+        resp = httpx2.get(
             f"{session['pds']}/xrpc/com.atproto.repo.listRecords",
             params={
                 "repo": session["did"],
@@ -303,7 +306,7 @@ def main() -> None:
         "collection": "app.bsky.feed.post",
         "record": record,
     }
-    resp = httpx.post(
+    resp = httpx2.post(
         f"{session['pds']}/xrpc/com.atproto.repo.createRecord",
         headers={"Authorization": f"Bearer {session['jwt']}"},
         json=body,

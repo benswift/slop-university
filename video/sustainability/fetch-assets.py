@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx>=0.27", "pyyaml>=6", "segno>=1.6"]
+# dependencies = ["httpx2", "pyyaml>=6", "segno>=1.6"]
 # ///
 """Fetch the sustainability film's images into assets/ (gitignored): the
 newest A-series output covers for the grid, one cover of each kind the script
@@ -16,7 +16,7 @@ import json
 import shutil
 from pathlib import Path
 
-import httpx
+import httpx2
 import segno
 import yaml
 
@@ -36,7 +36,7 @@ KINDS = {
 }
 
 
-def fetch(http: httpx.Client, oid: str, size: int, out: Path) -> None:
+def fetch(http: httpx2.Client, oid: str, size: int, out: Path) -> None:
     if out.is_file():
         return
     r = http.get(f"{IMG}/{oid}-{size}.avif")
@@ -66,7 +66,7 @@ def main() -> None:
     )  # noqa: E731
 
     grid, kinds, theses = [], {}, []
-    with httpx.Client(timeout=60) as http:
+    with httpx2.Client(timeout=60) as http:
         for _, oid, e in entries:
             if len(grid) < GRID and 1.40 <= shape(e) <= 1.43:
                 fetch(http, oid, 320, ASSETS / "thumbs" / f"{len(grid):03d}.avif")

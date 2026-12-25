@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx"]
+# dependencies = ["httpx2"]
 # ///
 """Memorisation probe: is near-perfect discrimination actually recall?
 
@@ -29,7 +29,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import httpx
+import httpx2
 
 ROOT = Path(__file__).resolve().parent.parent
 STIM = ROOT / "stimuli" / "stimuli.json"
@@ -92,7 +92,7 @@ def _ask_once(model: str, text: str) -> dict:
             return {"recognised": None}
 
     url, keyvar = ENDPOINTS["deepseek" if model.startswith("deepseek") else ""]
-    with httpx.Client() as c:
+    with httpx2.Client() as c:
         r = c.post(
             url,
             headers={"Authorization": f"Bearer {os.environ[keyvar]}"},

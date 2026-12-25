@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["pyyaml>=6", "httpx>=0.27", "typer"]
+# dependencies = ["pyyaml>=6", "httpx2", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Assess the /publish gap ladder deterministically, outside the model.
 
@@ -65,7 +68,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Annotated
 
-import httpx
+import httpx2
 import typer
 import yaml
 
@@ -388,10 +391,10 @@ def assess_bluesky(root: Path, now: dt.datetime, no_network: bool) -> SocialsChe
         )
 
     try:
-        response = httpx.get(BLUESKY_FEED_URL, timeout=10.0, headers=BLUESKY_HEADERS)
+        response = httpx2.get(BLUESKY_FEED_URL, timeout=10.0, headers=BLUESKY_HEADERS)
         response.raise_for_status()
         payload = response.json()
-    except (httpx.HTTPError, json.JSONDecodeError) as exc:
+    except (httpx2.HTTPError, json.JSONDecodeError) as exc:
         return SocialsCheck(
             due=False,
             reason=f"feed fetch failed: {exc}",

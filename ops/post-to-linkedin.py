@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx>=0.27"]
+# dependencies = ["httpx2"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Publish the staged LinkedIn post (data/pending-linkedin-post.json).
 
@@ -21,7 +24,7 @@ environment (run_agent in ops/publish-lib.sh).
 Credentials, from the untracked mise [env] block:
   SLOPU_LINKEDIN_WEBHOOK       the Make catch-hook URL
   SLOPU_LINKEDIN_WEBHOOK_KEY   the hook's API key, sent as x-make-apikey
-The URL is never printed: an httpx error message would carry it into the
+The URL is never printed: an httpx2 error message would carry it into the
 publish log, which is why the hook also demands the key.
 
 pending-linkedin-post.json schema:
@@ -62,7 +65,7 @@ import sys
 from pathlib import Path
 from typing import NoReturn
 
-import httpx
+import httpx2
 
 TIMEOUT = 30.0
 DEDUP_WINDOW = dt.timedelta(hours=24)
@@ -156,15 +159,15 @@ def main() -> None:
         "text": text,
     }
     try:
-        resp = httpx.post(
+        resp = httpx2.post(
             url,
             json=payload,
             headers={"x-make-apikey": key},
             timeout=TIMEOUT,
         )
-    except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+    except (httpx2.ConnectError, httpx2.ConnectTimeout) as exc:
         fail(f"could not reach the webhook ({type(exc).__name__}); nothing sent")
-    except httpx.TransportError as exc:
+    except httpx2.TransportError as exc:
         append_ledger(ledger_path, entry | {"status": "uncertain"})
         fail(
             f"request may have been delivered ({type(exc).__name__}); "

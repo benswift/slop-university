@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx"]
+# dependencies = ["httpx2"]
 # ///
 """Second-pass leakage audit.
 
@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-import httpx
+import httpx2
 
 SCRATCH = Path(__file__).resolve().parent.parent
 STIM = SCRATCH / "stimuli" / "pool.json"
@@ -98,7 +98,7 @@ def parse_leaks(content: str) -> tuple[list, bool]:
     return leaks, True
 
 
-def detect_one(client: httpx.Client, stim: dict) -> dict:
+def detect_one(client: httpx2.Client, stim: dict) -> dict:
     last: Exception | None = None
     for attempt in range(3):
         try:
@@ -153,7 +153,7 @@ def detect() -> None:
 
     fresh: dict[str, dict] = {}
     if todo:
-        with httpx.Client() as client, ThreadPoolExecutor(max_workers=8) as pool:
+        with httpx2.Client() as client, ThreadPoolExecutor(max_workers=8) as pool:
             for r in pool.map(lambda s: detect_one(client, s), todo):
                 fresh[r["item"]] = r
 

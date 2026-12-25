@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx", "pyyaml", "typer"]
+# dependencies = ["httpx2", "pyyaml", "typer"]
 # ///
 """Scaffold, fill and stage a templated video: one whose picture is the beat
 engine (_kit/beats.js) driven by its spec.json, so a run writes a script and a
@@ -41,7 +41,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Annotated
 
-import httpx
+import httpx2
 import typer
 import yaml
 
@@ -88,7 +88,7 @@ def download(url: str, dest: Path) -> None:
     if dest.is_file():
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
-    r = httpx.get(url, timeout=120, follow_redirects=True)
+    r = httpx2.get(url, timeout=120, follow_redirects=True)
     r.raise_for_status()
     dest.write_bytes(r.content)
 

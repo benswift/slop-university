@@ -2,6 +2,9 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["pyyaml>=6", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Harvest the canon's internal citation graph from published source files.
 

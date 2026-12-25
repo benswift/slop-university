@@ -2,6 +2,9 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = []
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Git merge driver for canon/roster.yml: replay an admission as an append.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx"]
+# dependencies = ["httpx2"]
 # [tool.ty.environment]
 # extra-paths = ["."]
 # ///
@@ -31,7 +31,7 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import httpx
+import httpx2
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ids import text_sha  # noqa: E402
@@ -96,7 +96,7 @@ def parse(raw: str) -> dict:
 
 def ask_chat_completions(url: str, key: str, model: str, text: str) -> dict:
     """One turn against any OpenAI-schema chat-completions endpoint."""
-    with httpx.Client() as c:
+    with httpx2.Client() as c:
         r = c.post(
             url,
             headers={"Authorization": f"Bearer {key}"},

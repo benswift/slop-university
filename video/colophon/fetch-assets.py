@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx>=0.27", "pyyaml>=6"]
+# dependencies = ["httpx2", "pyyaml>=6"]
 # ///
 """Fetch the colophon video's images into assets/ (gitignored): the colophon
 page's hero, the roster's headshots, and the thumbnails of the newest A-series
@@ -12,7 +12,7 @@ import json
 import shutil
 from pathlib import Path
 
-import httpx
+import httpx2
 import yaml
 
 HERE = Path(__file__).resolve().parent
@@ -43,7 +43,7 @@ def main() -> None:
         entries.append((str(e["publishedAt"]), f.stem, e))
     entries.sort(reverse=True)
     picked = []
-    with httpx.Client(timeout=60) as http:
+    with httpx2.Client(timeout=60) as http:
         for _, oid, e in entries:
             t = e.get("thumb")
             if not t or not 1.40 <= t["height"] / t["width"] <= 1.43:

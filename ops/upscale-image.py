@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["replicate", "httpx", "typer"]
+# dependencies = ["replicate", "httpx2", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Double an image's pixel dimensions for large-format print.
 
@@ -26,7 +29,7 @@ Usage:
 from pathlib import Path
 from typing import Annotated
 
-import httpx
+import httpx2
 import replicate
 import typer
 
@@ -54,7 +57,9 @@ def main(
             },
         )
     url = str(output[0] if isinstance(output, list) else output)
-    data = httpx.get(url, timeout=600, follow_redirects=True).raise_for_status().content
+    data = (
+        httpx2.get(url, timeout=600, follow_redirects=True).raise_for_status().content
+    )
     if out is None:
         src.rename(src.with_stem(f"{src.stem}-1x"))
         out = src

@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx>=0.27", "typer"]
+# dependencies = ["httpx2", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Print real, recent paper titles on a drawn subject, to prime a 2A run.
 
@@ -30,7 +33,7 @@ import re
 import sys
 from typing import Annotated
 
-import httpx
+import httpx2
 import typer
 
 USER_AGENT = "slop-university-subject-primer/1.0 (+https://slop.university)"
@@ -63,12 +66,12 @@ def main(
         "select": "title",
     }
     try:
-        response = httpx.get(
+        response = httpx2.get(
             WORKS_URL, params=params, headers={"User-Agent": USER_AGENT}, timeout=20
         )
         response.raise_for_status()
         results = response.json()["results"]
-    except (httpx.HTTPError, KeyError, ValueError) as exc:
+    except (httpx2.HTTPError, KeyError, ValueError) as exc:
         print(f"subject-primer: no primer ({type(exc).__name__})", file=sys.stderr)
         return
 

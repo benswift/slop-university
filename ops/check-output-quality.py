@@ -2,6 +2,9 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Reject a generated PDF whose last content page has collapsed.
 

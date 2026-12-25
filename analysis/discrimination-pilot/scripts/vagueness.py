@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx", "typer"]
+# dependencies = ["httpx2", "typer"]
 # [tool.ty.environment]
 # extra-paths = ["."]
 # ///
@@ -300,9 +300,9 @@ def parse_rating(raw: str) -> dict:
 
 
 def ask_chat(url: str, key_env: str, model: str, text: str) -> dict:
-    import httpx
+    import httpx2
 
-    with httpx.Client() as c:
+    with httpx2.Client() as c:
         r = c.post(
             url,
             headers={"Authorization": f"Bearer {os.environ[key_env]}"},

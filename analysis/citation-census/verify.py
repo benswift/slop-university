@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx"]
+# dependencies = ["httpx2"]
 # ///
 """
 Verification pass: take a random sample of distinct external works
@@ -17,7 +17,7 @@ import re
 import time
 from pathlib import Path
 
-import httpx
+import httpx2
 
 OUT = Path(__file__).parent
 random.seed(20260801)
@@ -118,7 +118,7 @@ def extract_arxiv_id(entry: dict) -> str | None:
 
 # Crossref 301s some DOIs (case-normalised suffixes); without following them
 # a live, correct record reads as an HTTP failure rather than a resolution.
-client = httpx.Client(
+client = httpx2.Client(
     timeout=15,
     follow_redirects=True,
     headers={"User-Agent": "slop-census/1.0 (mailto:ben@benswift.me)"},

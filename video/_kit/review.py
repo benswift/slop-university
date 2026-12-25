@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx", "numpy", "pyloudnorm", "pyyaml", "scipy", "soundfile", "typer"]
+# dependencies = ["httpx2", "numpy", "pyloudnorm", "pyyaml", "scipy", "soundfile", "typer"]
 # ///
 """The mechanical review of a templated video: the faults the contact sheets
 cannot show, measured, so a run can fail closed on them without a human
@@ -52,7 +52,7 @@ import unicodedata
 from pathlib import Path
 from typing import Annotated
 
-import httpx
+import httpx2
 import numpy as np
 import pyloudnorm
 import soundfile
@@ -413,7 +413,7 @@ def transcribe(audio: Path) -> list[dict]:
     cached = OUT / "_stt-cache" / f"{key}.json"
     if not cached.is_file():
         with audio.open("rb") as f:
-            r = httpx.post(
+            r = httpx2.post(
                 f"{API}/speech-to-text",
                 headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
                 data={

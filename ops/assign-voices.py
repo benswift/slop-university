@@ -1,7 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx", "pyyaml", "typer"]
+# dependencies = ["httpx2", "pyyaml", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Give each roster researcher without one an ElevenLabs Voice Library voice,
 recorded in canon/voices.yml (researcher id -> voice id).
@@ -30,7 +33,7 @@ import re
 from pathlib import Path
 from typing import Annotated
 
-import httpx
+import httpx2
 import typer
 import yaml
 
@@ -79,7 +82,7 @@ def candidates(key: str, g: str, a: str, acc: str) -> list[dict]:
     params = {"language": "en", "gender": g, "age": a, "accent": acc, "page_size": 100}
     voices = []
     for use in USES:
-        r = httpx.get(
+        r = httpx2.get(
             API,
             params={**params, "use_cases": use},
             headers={"xi-api-key": key},

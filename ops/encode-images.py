@@ -2,6 +2,9 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["pillow>=11.2", "pyyaml>=6", "typer"]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Encode per-publish images into the ladders the img bucket serves.
 

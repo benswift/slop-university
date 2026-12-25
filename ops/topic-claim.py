@@ -1,6 +1,9 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Claim a 2A topic before generating it, so two runs can't compose the same one.
 

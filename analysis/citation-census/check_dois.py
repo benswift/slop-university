@@ -1,12 +1,12 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx"]
+# dependencies = ["httpx2"]
 # ///
 import json
 import time
 
-import httpx
+import httpx2
 
 dois = [
     "10.5555/slop.zxua1o",
@@ -22,7 +22,7 @@ dois = [
 ]
 
 results = {}
-client = httpx.Client(timeout=15, follow_redirects=True)
+client = httpx2.Client(timeout=15, follow_redirects=True)
 
 for doi in dois:
     row = {}

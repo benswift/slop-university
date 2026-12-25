@@ -2,9 +2,12 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#     "httpx",
+#     "httpx2",
 #     "typer",
 # ]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """Compare a draft PDF with recent same-preset outputs for stock language.
 
@@ -40,7 +43,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated
 
-import httpx
+import httpx2
 import typer
 
 # A label in at least this share of the recent outputs is the preset's standing
@@ -389,7 +392,7 @@ def check(
             for entry in entries:
                 target = Path(directory) / f"{entry.id}.pdf"
                 try:
-                    response = httpx.get(
+                    response = httpx2.get(
                         f"{base_url.rstrip('/')}/{entry.id}.pdf",
                         timeout=30,
                         follow_redirects=True,
@@ -398,7 +401,7 @@ def check(
                     target.write_bytes(response.content)
                     references.append((entry.id, pdf_text(target)))
                 except (
-                    httpx.HTTPError,
+                    httpx2.HTTPError,
                     OSError,
                     subprocess.CalledProcessError,
                 ) as error:
