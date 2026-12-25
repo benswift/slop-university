@@ -103,36 +103,44 @@ const transitionName = cardTitleTransitionName(Astro.url.pathname);
 
   <table class="metadata">
     <tbody>
-      {authors.length > 0 && <tr>
-        <th scope="row">Authors</th>
-        <td>
-          {authors.map((author, i) => (
-            <>
-              {i > 0 && ", "}
-              {author.id ? <a href={`/people/${author.id}/`}>{author.name}</a> : author.name}
-            </>
-          ))}
-        </td>
-      </tr>}
-      {data.school && <tr>
-        <th scope="row">School</th>
-        <td>
-          {schoolId ? <a href={`/schools/${schoolId}/`}>{data.school}</a> : data.school}
-        </td>
-      </tr>}
+      {authors.length > 0 && (
+        <tr>
+          <th scope="row">Authors</th>
+          <td>
+            {authors.map((author, i) => (
+              <>
+                {i > 0 && ", "}
+                {author.id ? <a href={`/people/${author.id}/`}>{author.name}</a> : author.name}
+              </>
+            ))}
+          </td>
+        </tr>
+      )}
+      {data.school && (
+        <tr>
+          <th scope="row">School</th>
+          <td>
+            {schoolId ? <a href={`/schools/${schoolId}/`}>{data.school}</a> : data.school}
+          </td>
+        </tr>
+      )}
       <tr>
         <th scope="row">Output type</th>
         <td>{presetLabels[data.preset]}</td>
       </tr>
-      {funding.length > 0 && <tr>
-        <th scope="row">Funding</th>
-        <td>
-          {funding.map(({ grant, scheme }) => <span class="funding-line">
-            {scheme?.data.name ?? grant.data.scheme}: {grant.data.name} (
-            {formatAud(grant.data.value)})
-          </span>)}
-        </td>
-      </tr>}
+      {funding.length > 0 && (
+        <tr>
+          <th scope="row">Funding</th>
+          <td>
+            {funding.map(({ grant, scheme }) => (
+              <span class="funding-line">
+                {scheme?.data.name ?? grant.data.scheme}: {grant.data.name} (
+                {formatAud(grant.data.value)})
+              </span>
+            ))}
+          </td>
+        </tr>
+      )}
       <tr>
         <th scope="row">Published</th>
         <td>
@@ -143,14 +151,18 @@ const transitionName = cardTitleTransitionName(Astro.url.pathname);
         <th scope="row">DOI</th>
         <td><a href={doiUrl}>{data.doi}</a></td>
       </tr>
-      {data.pages && <tr>
-        <th scope="row">Pages</th>
-        <td>{data.pages}</td>
-      </tr>}
-      {citing.length > 0 && <tr>
-        <th scope="row">Cited by</th>
-        <td>{citing.length} output{citing.length === 1 ? "" : "s"}</td>
-      </tr>}
+      {data.pages && (
+        <tr>
+          <th scope="row">Pages</th>
+          <td>{data.pages}</td>
+        </tr>
+      )}
+      {citing.length > 0 && (
+        <tr>
+          <th scope="row">Cited by</th>
+          <td>{citing.length} output{citing.length === 1 ? "" : "s"}</td>
+        </tr>
+      )}
       <tr>
         <th scope="row">Version</th>
         <td>{data.version}</td>
@@ -164,31 +176,39 @@ const transitionName = cardTitleTransitionName(Astro.url.pathname);
     </tbody>
   </table>
 
-  {cited.length > 0 && <section class="graph" aria-labelledby="references-heading">
-    <h2 id="references-heading">Cites</h2>
-    <ul role="list">
-      {cited.map((o) => <li>
-        <a href={`/outputs/${o.id}/`}>{o.data.title}</a>
-        <span class="meta">
-          {" "}
-          · {o.data.authors.join(", ")} · {dayMonthYear.format(o.data.date)}
-        </span>
-      </li>)}
-    </ul>
-  </section>}
+  {cited.length > 0 && (
+    <section class="graph" aria-labelledby="references-heading">
+      <h2 id="references-heading">Cites</h2>
+      <ul role="list">
+        {cited.map((o) => (
+          <li>
+            <a href={`/outputs/${o.id}/`}>{o.data.title}</a>
+            <span class="meta">
+              {" "}
+              · {o.data.authors.join(", ")} · {dayMonthYear.format(o.data.date)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
-  {citing.length > 0 && <section class="graph" aria-labelledby="cited-by-heading">
-    <h2 id="cited-by-heading">Cited by</h2>
-    <ul role="list">
-      {citing.map((o) => <li>
-        <a href={`/outputs/${o.id}/`}>{o.data.title}</a>
-        <span class="meta">
-          {" "}
-          · {o.data.authors.join(", ")} · {dayMonthYear.format(o.data.date)}
-        </span>
-      </li>)}
-    </ul>
-  </section>}
+  {citing.length > 0 && (
+    <section class="graph" aria-labelledby="cited-by-heading">
+      <h2 id="cited-by-heading">Cited by</h2>
+      <ul role="list">
+        {citing.map((o) => (
+          <li>
+            <a href={`/outputs/${o.id}/`}>{o.data.title}</a>
+            <span class="meta">
+              {" "}
+              · {o.data.authors.join(", ")} · {dayMonthYear.format(o.data.date)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section class="cite-as" aria-labelledby="cite-as-heading">
     <h2 id="cite-as-heading">Cite as</h2>

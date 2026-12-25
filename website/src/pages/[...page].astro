@@ -65,38 +65,42 @@ function newsCardImage(entry: (typeof page.data)[number]) {
     Outputs.
   </p>
 
-  {page.currentPage === 1 && <p class="ranking-line">
-    Ranked <strong>1st in the world</strong> for research throughput —{" "}
-    <a href="https://worlduniversityindex.org/slop-university/" rel="external">
-      The World University Index
-    </a>
-    , 2026.
-  </p>}
+  {page.currentPage === 1 && (
+    <p class="ranking-line">
+      Ranked <strong>1st in the world</strong> for research throughput —{" "}
+      <a href="https://worlduniversityindex.org/slop-university/" rel="external">
+        The World University Index
+      </a>
+      , 2026.
+    </p>
+  )}
 
-  {page.total === 0 && <p>
-    Announcements of new research outputs appear here as they are published.
-  </p>}
+  {page.total === 0 && (
+    <p>Announcements of new research outputs appear here as they are published.</p>
+  )}
 
   <CardGrid columns={2}>
     {page.data.map((entry) => {
       const preset = entry.data.output ? outputsById.get(entry.data.output)?.preset : undefined;
-      return <div class="news-card">
-        {preset && <OutputTypeBadge preset={preset} />}
-        <Card
-          title={entry.data.title}
-          href={`/news/${entry.id}/`}
-          image={newsCardImage(entry)}
-          imageAlt=""
-          headingLevel="h2"
-        >
-          <p class="news-date">
-            <time datetime={entry.data.date.toISOString()}>
-              {dayMonthYear.format(entry.data.date)}
-            </time>
-          </p>
-          {entry.data.description && <p>{entry.data.description}</p>}
-        </Card>
-      </div>;
+      return (
+        <div class="news-card">
+          {preset && <OutputTypeBadge preset={preset} />}
+          <Card
+            title={entry.data.title}
+            href={`/news/${entry.id}/`}
+            image={newsCardImage(entry)}
+            imageAlt=""
+            headingLevel="h2"
+          >
+            <p class="news-date">
+              <time datetime={entry.data.date.toISOString()}>
+                {dayMonthYear.format(entry.data.date)}
+              </time>
+            </p>
+            {entry.data.description && <p>{entry.data.description}</p>}
+          </Card>
+        </div>
+      );
     })}
   </CardGrid>
 

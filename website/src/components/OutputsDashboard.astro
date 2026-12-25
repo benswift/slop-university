@@ -8,10 +8,12 @@ const { stats, chart } = await dashboard();
 ---
 
 <dl class="stat-row">
-  {stats.map((stat) => <div class="stat">
-    <dd>{stat.value}</dd>
-    <dt>{stat.label}</dt>
-  </div>)}
+  {stats.map((stat) => (
+    <div class="stat">
+      <dd>{stat.value}</dd>
+      <dt>{stat.label}</dt>
+    </div>
+  ))}
 </dl>
 
 {chart && (

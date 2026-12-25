@@ -30,18 +30,22 @@ const description = school
     : "The University's researchers, ranked by h-index, counted across every output in the repository.";
 ---
 
-{rows.length > 0 && <details class="most-cited">
-  <summary><h2 id="most-cited">Most-cited researchers</h2></summary>
-  <p>{description}</p>
-  <ol class="leaderboard" role="list" aria-labelledby="most-cited">
-    {rows.map((row) => <li style={`--share: ${(row.hIndex / max) * 100}%`}>
-      <a href={`/people/${row.id}/`}>{row.name}</a>
-      <span class="bar">
-        <span class="value"><span class="visually-hidden">h-index </span>{row.hIndex}</span>
-      </span>
-    </li>)}
-  </ol>
-</details>}
+{rows.length > 0 && (
+  <details class="most-cited">
+    <summary><h2 id="most-cited">Most-cited researchers</h2></summary>
+    <p>{description}</p>
+    <ol class="leaderboard" role="list" aria-labelledby="most-cited">
+      {rows.map((row) => (
+        <li style={`--share: ${(row.hIndex / max) * 100}%`}>
+          <a href={`/people/${row.id}/`}>{row.name}</a>
+          <span class="bar">
+            <span class="value"><span class="visually-hidden">h-index </span>{row.hIndex}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </details>
+)}
 
 <style>
   .most-cited {

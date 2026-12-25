@@ -34,9 +34,11 @@ const video = data.preset.startsWith("video-") ? (await getEntry("videos", id))?
 {video ? (
   <>
     <PageVideo video={video} />
-    {showRecord && <p class="callout-meta">
-      <a href={`/outputs/${id}/`}>Full record and citation</a>
-    </p>}
+    {showRecord && (
+      <p class="callout-meta">
+        <a href={`/outputs/${id}/`}>Full record and citation</a>
+      </p>
+    )}
   </>
 ) : (
   <aside class="callout">
