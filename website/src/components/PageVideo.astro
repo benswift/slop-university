@@ -58,7 +58,7 @@ const cuts = (["landscape", "portrait"] as const).flatMap((cut) => {
     display: none;
   }
 
-  @media (max-width: 40rem) {
+  @media (width <= 40rem) {
     .page-video.both .landscape {
       display: none;
     }
