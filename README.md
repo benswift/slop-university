@@ -4,7 +4,9 @@ The document press of Slop University --- a fictional institution with a crest,
 a gold-and-black identity, a small roster of researchers who do not exist, and
 one real output: glossy, plausible scholarship. Strategic plans, impact reports,
 research posters, in the full dress of a real university, none of it true and
-all of it, by the only measures the sector actually counts, research.
+all of it, by the only measures the sector actually counts, research. It's
+published at [slop.university](https://slop.university), which is built from
+`website/`.
 
 **The satirical path:** named presets generate complete institutional
 documents --- a "Slop University Strategic Plan 2026-2031", a five-year school
@@ -27,14 +29,16 @@ source's, not ours.
 Slop University's name announces the joke. Its branding --- lockup, palette, the
 two-ink illustration style of every image it publishes --- is drawn from scratch
 rather than borrowed from anyone real, which is the difference between a
-critique and a fraud. The institution is fictional by construction: no real
-university's marks, no real person's name or face, anywhere in its outputs.
+critique and a fraud. The institution is fictional by construction: its
+documents carry no real university's marks, and no real person's name or face
+outside their reference lists.
 
 The faithful path borrows the same press for honest work: feed it a real
-document and it comes back typeset, prose untouched. Set the two side by side
-and they read alike --- once an institutional identity has been pressed over the
-content, invented or real, the page looks equally like something an institution
-issued.[^1]
+document and it comes back typeset, prose untouched. It uses the genuine ANU
+template, so it's a tool for local use and its output isn't published here. Set
+the two side by side and they read alike --- once an institutional identity has
+been pressed over the content, invented or real, the page looks equally like
+something an institution issued.[^1]
 
 [^1]:
     Previously named _imprint_ (the mark left when one surface is pressed into
@@ -54,9 +58,11 @@ Two slash commands:
   Current presets: `strategy` and `impact-report` (multi-page booklets),
   `brochure` (a glossy marketing booklet), `research-poster` (a single-page,
   screen-format, chart-heavy poster), `marketing-poster` (a display ad for the
-  signage screens), `banner` (a two-metre printed pull-up banner), and `paper`
-  (an A4 two-column research paper whose bibliography is real, verified
-  literature). New presets land by dropping a file in
+  signage screens), `banner` (a two-metre printed pull-up banner), `paper` (an
+  A4 two-column research paper whose bibliography is real, verified literature),
+  `thesis` (a PhD thesis of 100 to 180 pages), and three for the university's
+  dealings with a fictional Department of Policy Settings: `consultation-paper`,
+  `submission` and `questions-on-notice`. New presets land by dropping a file in
   `skills/from-preset/presets/`.
 
 - `/from-source <source>` --- ingest a URL or local document and typeset it
@@ -81,8 +87,8 @@ doctrine lives in `skills/_shared/`.
 
 ## Running
 
-`bin/slopu` sends all three workflows through the shared `agent-run` dispatcher.
-It defaults to the Claude Code subscription, retains maximum effort for document
+`bin/slopu` sends each workflow through the shared `agent-run` dispatcher. It
+defaults to the Claude Code subscription, retains maximum effort for document
 generation, and keeps `publish` on Sonnet. The launcher expands each slash
 command into its underlying skill prompt so the same invocation also works with
 Codex.
@@ -104,6 +110,18 @@ Autonomous publication:
 ```sh
 bin/slopu publish
 ```
+
+To publish one document by hand, generate it with `--land`, look at the PDF,
+then land it:
+
+```sh
+bin/slopu --land from-preset paper <steering prompt>
+bin/slopu land --list      # what is staged, with the run ids
+bin/slopu land <run-id>
+```
+
+`bin/slopu --help` lists the other commands, which make theses and videos and
+release the ones held for review.
 
 Switch the provider and model without changing the workflow:
 
@@ -131,6 +149,7 @@ Each command writes a typst file to `output/` and the final PDF to
 `output/pdf/<preset>/` (e.g. `output/pdf/research-poster/`). Outputs are
 gitignored.
 
-## License
+## Licence
 
-[MIT](LICENSE).
+The code is [MIT](LICENSE) licensed. The published outputs are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
