@@ -1,6 +1,6 @@
 ---
 name: marketing-poster
-description:
+description: >-
   Slop University marketing poster --- a single-page 16:9 landscape or 9:16
   portrait display ad (the e-signage panels' native aspect): the snazzy,
   image-led recruitment/brand piece a university runs on bus-stop and campus
