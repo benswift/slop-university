@@ -10,8 +10,8 @@ published at [slop.university](https://slop.university), which is built from
 
 There are two ways to make a document. The satirical path generates a complete
 one from a named preset, such as a "Slop University Strategic Plan 2026-2031", a
-five-year school impact report or a chart-heavy A3 research poster. It comes out
-as a print-ready PDF in the Slop University identity, by researchers from the
+five-year school impact report or a chart-heavy research poster. It comes out as
+a print-ready PDF in the Slop University identity, by researchers from the
 fictional roster in `canon/`.
 
 The genre suits an LLM: vague nouns, bridging verbs, transformations between
@@ -43,22 +43,17 @@ real, the page looks like something an institution issued.[^1]
 
 ## How it works
 
-Two slash commands:
+Each path is a slash command:
 
 - `/from-preset <preset-name> <steering>` --- single Claude invocation steered
   by a high-level prompt (e.g.
   `/from-preset strategy lean into sovereign capability`), generates a complete
   satirical typst document from a named preset. The prompt is the document's
   topic. A short brief sets the minimum requirements and leaves the rest to the
-  model. Current presets: `strategy` and `impact-report` (multi-page booklets),
-  `brochure` (a glossy marketing booklet), `research-poster` (a single-page,
-  screen-format, chart-heavy poster), `marketing-poster` (a display ad for the
-  signage screens), `banner` (a two-metre printed pull-up banner), `paper` (an
-  A4 two-column research paper whose bibliography is real, verified literature),
-  `thesis` (a PhD thesis of 100 to 180 pages), and three for the university's
-  dealings with a fictional Department of Policy Settings: `consultation-paper`,
-  `submission` and `questions-on-notice`. To add a preset, put a file in
-  `skills/from-preset/presets/`.
+  model. The presets include `strategy` (a multi-page booklet),
+  `research-poster` (a chart-heavy poster) and `paper` (a research paper whose
+  bibliography is real, verified literature). To add one, follow
+  [the preset authoring guide](skills/from-preset/presets/README.md).
 
 - `/from-source <source>` --- typesets a URL or local document with the same
   layouts. The source's prose and structure stay as they are, apart from small
@@ -132,9 +127,8 @@ of tokens to spend. It runs in a generator slot named `thesis`, on a stronger
 model and with no time limit, and slot 1 doesn't run again until it finishes.
 The lander then lands the candidate like any other. `bin/slopu --slot N thesis`
 starts another one beside it. Start at the beginning of a fresh session window
-and run no more than two at once, because it's the subscription's five-hour
-session limit that ends a thesis run early. Four concurrent runs use up a fresh
-window in under an hour.
+and run no more than two at once, because it's the subscription's session limit
+that ends a thesis run early.
 
 Each command writes a typst file to `output/` and the final PDF to
 `output/pdf/<preset>/` (e.g. `output/pdf/research-poster/`). Outputs are
