@@ -23,6 +23,43 @@ the project.
 The faithful path typesets a real source (URL, Word doc, ODT, markdown) with the
 same layouts, and keeps its prose verbatim.
 
+## Usage
+
+`bin/slopu` runs each workflow through the shared `agent-run` dispatcher. It
+defaults to the Claude Code subscription, with maximum effort for document
+generation and Sonnet for `publish`. It expands each slash command into the
+skill's prompt, so the same command also works with Codex.
+
+Satirical:
+
+```sh
+bin/slopu from-preset strategy <steering prompt>
+```
+
+Faithful:
+
+```sh
+bin/slopu from-source <URL or path>
+```
+
+Autonomous publication:
+
+```sh
+bin/slopu publish
+```
+
+`bin/slopu --help` lists the other commands, which make theses and videos and
+release the ones held for review.
+
+`bin/slopu` can also
+[publish one document by hand](bin/README.md#publishing-by-hand),
+[switch provider and model](bin/README.md#providers-and-models) and
+[start a doctoral thesis](bin/README.md#theses).
+
+Each command writes a typst file to `output/` and the final PDF to
+`output/pdf/<preset>/` (e.g. `output/pdf/research-poster/`). Outputs are
+gitignored.
+
 ## The name
 
 Slop University's name announces the joke. Its branding (the lockup, the palette
@@ -72,67 +109,6 @@ and [skills/from-source/SKILL.md](skills/from-source/SKILL.md), and each preset
 has a blueprint in `skills/from-preset/presets/`. The guide to the satirical
 path's voice is [skills/from-preset/genre.md](skills/from-preset/genre.md), and
 both paths share the visual guides in `skills/_shared/`.
-
-## Running
-
-`bin/slopu` runs each workflow through the shared `agent-run` dispatcher. It
-defaults to the Claude Code subscription, with maximum effort for document
-generation and Sonnet for `publish`. It expands each slash command into the
-skill's prompt, so the same command also works with Codex.
-
-Satirical:
-
-```sh
-bin/slopu from-preset strategy <steering prompt>
-```
-
-Faithful:
-
-```sh
-bin/slopu from-source <URL or path>
-```
-
-Autonomous publication:
-
-```sh
-bin/slopu publish
-```
-
-To publish one document by hand, generate it with `--land`, look at the PDF,
-then land it:
-
-```sh
-bin/slopu --land from-preset paper <steering prompt>
-bin/slopu land --list      # what is staged, with the run ids
-bin/slopu land <run-id>
-```
-
-`bin/slopu --help` lists the other commands, which make theses and videos and
-release the ones held for review.
-
-Switch the provider and model without changing the workflow:
-
-```sh
-bin/slopu --profile codex-sub from-preset strategy <steering prompt>
-bin/slopu --profile openrouter --model "provider/model:free" publish
-```
-
-Profiles are defined in `~/.config/agent-run/profiles.toml`, and credentials
-stay in each CLI or in the untracked mise environment. `--model` overrides the
-profile's default. With the default `claude-sub` profile, `publish` uses Sonnet;
-the other profiles keep their own default.
-
-`bin/slopu thesis [steering]` starts a doctoral thesis, for when there are a lot
-of tokens to spend. It runs in a generator slot named `thesis`, on a stronger
-model and with no time limit, and slot 1 doesn't run again until it finishes.
-The lander then lands the candidate like any other. `bin/slopu --slot N thesis`
-starts another one beside it. Start at the beginning of a fresh session window
-and run no more than two at once, because it's the subscription's session limit
-that ends a thesis run early.
-
-Each command writes a typst file to `output/` and the final PDF to
-`output/pdf/<preset>/` (e.g. `output/pdf/research-poster/`). Outputs are
-gitignored.
 
 ## Licence
 

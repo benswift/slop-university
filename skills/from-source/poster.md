@@ -95,8 +95,8 @@ compiling A0 poster; read it and adapt it to the source's sections:
 ~/.local/share/typst/packages/local/anu-typst-template/0.3.0/examples/poster.typ
 ```
 
-Its README section (`…/0.3.0/README.md` › "Posters") carries the reasoning. The
-parts that matter and are easy to get wrong:
+Its poster page (`…/0.3.0/docs/posters.md`) carries the reasoning. The parts
+that matter and are easy to get wrong:
 
 - **The hero band is reserved in the top margin.** `margin.top` is the band
   height plus the gap beneath it; the image is `place`d flush to the page edge
