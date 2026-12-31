@@ -201,8 +201,8 @@ take_lock() {
   return 1
 }
 
-# mise activates tool shims into PATH (node, pnpm, typst, etc.) and exports the
-# untracked env block (REPLICATE_API_TOKEN and friends).
+# mise activates tool shims into PATH (node, pnpm, typst, etc.) and exports this
+# project's keys (REPLICATE_API_TOKEN and friends).
 activate_mise() { eval "$(/home/ben/.local/bin/mise activate bash)"; }
 
 # Keep two months of run logs; they grow without bound otherwise.
@@ -769,8 +769,8 @@ ${extra}"
 # unattended path can only ever run public slop presets (and in a worktree
 # private/ does not exist to begin with).
 #
-# `env -u` strips the credentials the agent must never hold. mise exports the
-# whole untracked [env] block into this shell and the agent runs as a child, so
+# `env -u` strips the credentials the agent must never hold. mise exports this
+# project's keys into this shell and the agent runs as a child, so
 # without this it would inherit the posting and bucket keys and could bypass
 # the compose/publish split directly. That matters because the agent reads
 # attacker-influenceable input every run (the RSS sources and the Bluesky search

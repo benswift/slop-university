@@ -35,9 +35,8 @@ Two buckets, two policies, selected with `--target` (default `pdf`):
   has something to assert) and applies no CORS — every consumer is a plain
   `<img>` or a link-preview scraper, and neither preflights.
 
-Credentials come from the untracked `[env]` block in
-`~/.config/mise/config.local.toml`, which the cron wrapper's `mise activate`
-already exports --- the same channel as REPLICATE_API_TOKEN and SLOPU_TOKEN.
+Credentials come from the encrypted files that `mise.toml` lists, which the cron
+wrapper's `mise activate` already exports --- the same channel as SLOPU_TOKEN.
 They are deliberately not named AWS_* so they cannot hijack unrelated S3
 clients. The buckets share the endpoint but carry SEPARATE upload key pairs
 (SLOPU_S3_* for pdf, SLOPU_IMG_* for img): Tigris only lets a credential
@@ -151,10 +150,10 @@ IAM_ENDPOINT = "https://fly.iam.storage.tigris.dev"
 
 # The credential the unattended publish tick carries. It can add an object to
 # these buckets and do nothing else: no delete, no listing, no read, no reach
-# into any other bucket. That matters because the tick's key lives in the mise
-# [env] block, which every service on the host can read --- so the useful
-# question is not "can it leak" but "what can the holder of a leaked copy do".
-# The answer is: upload a PDF or an image to buckets of fabricated documents.
+# into any other bucket. That matters because the tick's key is in the
+# environment of everything that runs in this repo --- so the useful question is
+# not "can it leak" but "what can the holder of a leaked copy do". The answer
+# is: upload a PDF or an image to buckets of fabricated documents.
 # It cannot destroy the archive, enumerate it, or pivot.
 #
 # The multipart actions are here because boto3's upload_file silently switches
@@ -275,7 +274,7 @@ def client(target: Target):
     if missing:
         sys.exit(
             f"missing bucket credentials in env: {', '.join(missing)}\n"
-            "they live in the [env] block of ~/.config/mise/config.local.toml; "
+            "mise.toml lists the files they come from; "
             "run this under `mise exec` or an activated shell"
         )
     return boto3.client(

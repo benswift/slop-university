@@ -21,7 +21,7 @@ composes the staged file, and the cron wrapper runs this script after its
 validated push. The wrapper strips both credentials from the agent's
 environment (run_agent in ops/publish-lib.sh).
 
-Credentials, from the untracked mise [env] block:
+Credentials, from the encrypted files that mise.toml lists:
   SLOPU_LINKEDIN_WEBHOOK       the Make catch-hook URL
   SLOPU_LINKEDIN_WEBHOOK_KEY   the hook's API key, sent as x-make-apikey
 The URL is never printed: an httpx2 error message would carry it into the

@@ -21,9 +21,9 @@ bin/slopu --profile openrouter --model "provider/model:free" publish
 ```
 
 Profiles are defined in `~/.config/agent-run/profiles.toml`, and credentials
-stay in each CLI or in the untracked mise environment. `--model` overrides the
-profile's default. With the default `claude-sub` profile, `publish` uses Sonnet;
-the other profiles keep their own default.
+stay in each CLI or in the mise environment. `--model` overrides the profile's
+default. With the default `claude-sub` profile, `publish` uses Sonnet; the other
+profiles keep their own default.
 
 ## Theses
 
