@@ -555,8 +555,17 @@ draw_school() { # <preset-args...>
 }
 SCHOOLS="$(for _ in 1 2 3 4 5 6 7 8; do draw_school --preset impact-report; done | sort -u)"
 check "impact-report always leads from its own school" "School of Continuous Improvement" "$SCHOOLS"
-check "a preset that fixes no school still draws freely" ok \
-  "$( [ "$(for _ in 1 2 3 4 5 6 7 8; do draw_school --preset paper; done | sort -u | wc -l)" -gt 1 ] && echo ok || echo "only one school in 8 draws" )"
+# The draw favours schools with few outputs, so one of them can win most draws:
+# keep drawing until two differ.
+draws_freely() { # draws_freely <preset>
+  local first _
+  first="$(draw_school --preset "$1")"
+  for _ in $(seq 60); do
+    [ "$(draw_school --preset "$1")" = "$first" ] || { echo ok; return; }
+  done
+  echo "only ${first} in 61 draws"
+}
+check "a preset that fixes no school still draws freely" ok "$(draws_freely paper)"
 check "a misspelt preset fails loudly rather than drawing unconstrained" 1 \
   "$( ( cd "$REPO" && ./ops/draw-axes.py --json --preset no-such-preset >/dev/null 2>&1 ); echo $? )"
 
