@@ -10,7 +10,6 @@ typst = "0.15.1"
 # Ben's encrypted API keys. On any other machine the files don't exist, and mise
 # skips them.
 _.file = [
-  { path = "~/.dotfiles/private/secrets/slop-university.env.json", redact = true },
   { path = "~/.dotfiles/private/secrets/deepseek.env.json", redact = true },
   { path = "~/.dotfiles/private/secrets/openrouter.env.json", redact = true },
 ]

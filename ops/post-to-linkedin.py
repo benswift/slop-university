@@ -18,10 +18,9 @@ admin. Make is only a sink here: swapping vendors is a URL and a header.
 
 The trust split is the same as ops/post-to-bluesky.py's: the /publish agent
 composes the staged file, and the cron wrapper runs this script after its
-validated push. The wrapper strips both credentials from the agent's
-environment (run_agent in ops/publish-lib.sh).
+validated push, with credentials that the agent isn't given.
 
-Credentials, from the encrypted files that mise.toml lists:
+Credentials, which mise loads only with MISE_ENV=land (mise.land.toml):
   SLOPU_LINKEDIN_WEBHOOK       the Make catch-hook URL
   SLOPU_LINKEDIN_WEBHOOK_KEY   the hook's API key, sent as x-make-apikey
 The URL is never printed: an httpx2 error message would carry it into the
@@ -141,7 +140,10 @@ def main() -> None:
     url = os.environ.get("SLOPU_LINKEDIN_WEBHOOK")
     key = os.environ.get("SLOPU_LINKEDIN_WEBHOOK_KEY")
     if not url or not key:
-        fail("SLOPU_LINKEDIN_WEBHOOK and SLOPU_LINKEDIN_WEBHOOK_KEY must be set")
+        fail(
+            "SLOPU_LINKEDIN_WEBHOOK and SLOPU_LINKEDIN_WEBHOOK_KEY must be set"
+            " (run under `MISE_ENV=land mise exec --`)"
+        )
 
     ledger_path = path.parent / LEDGER_NAME
     now = dt.datetime.now(dt.UTC)

@@ -35,17 +35,16 @@ Two buckets, two policies, selected with `--target` (default `pdf`):
   has something to assert) and applies no CORS — every consumer is a plain
   `<img>` or a link-preview scraper, and neither preflights.
 
-Credentials come from the encrypted files that `mise.toml` lists, which the cron
-wrapper's `mise activate` already exports --- the same channel as SLOPU_TOKEN.
-They are deliberately not named AWS_* so they cannot hijack unrelated S3
-clients. The buckets share the endpoint but carry SEPARATE upload key pairs
+Credentials load only with MISE_ENV=land (`mise.land.toml`), which the landers set
+for this script alone. They are deliberately not named AWS_* so they cannot
+hijack unrelated S3 clients. The buckets share the endpoint but carry SEPARATE upload key pairs
 (SLOPU_S3_* for pdf, SLOPU_IMG_* for img): Tigris only lets a credential
 create policies for buckets it owns, so per-bucket keys are what a
 non-org-admin can actually mint --- and a second key also means adding the img
 bucket never required touching the pdf key the hourly tick was already using.
 
-The credentials the publish tick carries are each scoped to upload-only on
-their one bucket (see `upload_policy`). `setup` and `create-upload-key` need
+Those credentials are each scoped to upload-only on their one bucket (see
+`upload_policy`). `setup` and `create-upload-key` need
 an admin key instead --- they are rare, deliberate operations, so supply it
 inline for the one run rather than leaving it in the env.
 
@@ -148,13 +147,11 @@ TARGETS = {
 
 IAM_ENDPOINT = "https://fly.iam.storage.tigris.dev"
 
-# The credential the unattended publish tick carries. It can add an object to
-# these buckets and do nothing else: no delete, no listing, no read, no reach
-# into any other bucket. That matters because the tick's key is in the
-# environment of everything that runs in this repo --- so the useful question is
-# not "can it leak" but "what can the holder of a leaked copy do". The answer
-# is: upload a PDF or an image to buckets of fabricated documents.
-# It cannot destroy the archive, enumerate it, or pivot.
+# The credential the unattended landers use. It can add an object to these
+# buckets and do nothing else: no delete, no listing, no read, no reach into any
+# other bucket. So the holder of a leaked copy could upload a PDF or an image to
+# buckets of fabricated documents, but not destroy the archive, enumerate it, or
+# pivot.
 #
 # The multipart actions are here because boto3's upload_file silently switches
 # to multipart above 8 MB; a PutObject-only key would work for years and then
@@ -274,8 +271,8 @@ def client(target: Target):
     if missing:
         sys.exit(
             f"missing bucket credentials in env: {', '.join(missing)}\n"
-            "mise.toml lists the files they come from; "
-            "run this under `mise exec` or an activated shell"
+            "run this under `MISE_ENV=land mise exec --`, which loads them "
+            "(mise.land.toml)"
         )
     return boto3.client(
         "s3",

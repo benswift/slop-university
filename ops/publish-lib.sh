@@ -41,11 +41,22 @@ log() { echo "$*" >> "$LOG_FILE"; }
 # The pipeline can be exercised end-to-end against a scratch clone by setting
 # SLOPU_PROJECT_DIR. Git is safe under that: a clone has its own origin, so a
 # push can only reach the fixture's own bare repo. The BUCKETS are not --- the
-# credentials come from the mise env block and address one global bucket, so an
-# upload from a fixture would write junk objects into the live image tree. A
-# fixture run does everything except touch shared external infrastructure.
+# keys address one global bucket, so an upload from a fixture would write junk
+# objects into the live image tree. A fixture run does everything except touch
+# shared external infrastructure.
 IS_FIXTURE=0
 [ -n "${SLOPU_PROJECT_DIR:-}" ] && [ "${SLOPU_PROJECT_DIR}" != "/home/ben/projects/slop-university" ] && IS_FIXTURE=1
+
+# Run a command with the upload and posting keys. mise loads them only with
+# MISE_ENV=land (mise.land.toml), so nothing else in the pipeline has them. A
+# fixture never gets them.
+with_land_keys() {
+  if [ "$IS_FIXTURE" = 1 ]; then
+    "$@"
+  else
+    MISE_ENV=land /home/ben/.local/bin/mise --cd "$PROJECT_DIR" exec -- "$@"
+  fi
+}
 
 # Returns 0 when the upload may proceed. Shouts rather than failing silently:
 # a skipped upload in a fixture is correct, and a human reading the log must be
@@ -78,8 +89,8 @@ bucket_upload_allowed() {
 #
 # Posting is shared external infrastructure, like the buckets, so a fixture
 # never posts to Bluesky, and posts to LinkedIn only through the loopback stub
-# named in SLOPU_SELFTEST_LINKEDIN_WEBHOOK. It is a separate variable because
-# activate_mise re-exports the live webhook into every wrapper, fixture or not.
+# named in SLOPU_SELFTEST_LINKEDIN_WEBHOOK. It is a separate variable so that a
+# live webhook in the caller's environment is never used.
 STAGED_POSTS=(
   "pending-post.json:post-to-bluesky.py"
   "pending-linkedin-post.json:post-to-linkedin.py"
@@ -115,7 +126,7 @@ flush_staged_posts() {
     fi
     log "=== posting data/${staged} at $(date -Iseconds) ==="
     status=0
-    env "${fixture_env[@]}" uv run "${PROJECT_DIR}/ops/${poster}" "${PROJECT_DIR}/data/${staged}" >> "$LOG_FILE" 2>&1 || status=$?
+    with_land_keys env "${fixture_env[@]}" uv run "${PROJECT_DIR}/ops/${poster}" "${PROJECT_DIR}/data/${staged}" >> "$LOG_FILE" 2>&1 || status=$?
     if [ "$status" = 0 ]; then
       rm -f "${PROJECT_DIR}/data/${staged}"
       POSTED="yes"
@@ -144,7 +155,7 @@ sync_atproto() {
     return 0
   fi
   log "=== ATproto sync at $(date -Iseconds) ==="
-  timeout 600 uv run "${PROJECT_DIR}/ops/sync-atproto.py" --root "$1" --limit 100 >> "$LOG_FILE" 2>&1 \
+  with_land_keys timeout 600 uv run "${PROJECT_DIR}/ops/sync-atproto.py" --root "$1" --limit 100 >> "$LOG_FILE" 2>&1 \
     || log "ATproto sync failed; the next landing repairs it"
 }
 
@@ -608,7 +619,7 @@ upload_staged_assets() {
   local pending="$1"
   if [ ${#STAGED_FILES[@]} -gt 0 ] && bucket_upload_allowed; then
     log "=== uploading ${#STAGED_FILES[@]} file(s) to the bucket at $(date -Iseconds) ==="
-    if ! "${PROJECT_DIR}/ops/bucket-sync.py" upload "${STAGED_FILES[@]}" >> "$LOG_FILE" 2>&1; then
+    if ! with_land_keys "${PROJECT_DIR}/ops/bucket-sync.py" upload "${STAGED_FILES[@]}" >> "$LOG_FILE" 2>&1; then
       log "BUCKET UPLOAD FAILED --- refusing to push an entry whose PDF is not served"
       result "failed-upload" "bucket upload failed; the entry's PDF would not be served"
       return 1
@@ -620,7 +631,7 @@ upload_staged_assets() {
 
   if [ -d "${pending}/img" ] && bucket_upload_allowed; then
     log "=== uploading the staged image tree to the img bucket at $(date -Iseconds) ==="
-    if ! "${PROJECT_DIR}/ops/bucket-sync.py" upload --target img "${pending}/img" >> "$LOG_FILE" 2>&1; then
+    if ! with_land_keys "${PROJECT_DIR}/ops/bucket-sync.py" upload --target img "${pending}/img" >> "$LOG_FILE" 2>&1; then
       log "IMG BUCKET UPLOAD FAILED --- refusing to push an entry whose images are not served"
       result "failed-upload" "img bucket upload failed; the entry's images would not be served"
       return 1
@@ -769,14 +780,13 @@ ${extra}"
 # unattended path can only ever run public slop presets (and in a worktree
 # private/ does not exist to begin with).
 #
-# `env -u` strips the credentials the agent must never hold. mise exports this
-# project's keys into this shell and the agent runs as a child, so
-# without this it would inherit the posting and bucket keys and could bypass
-# the compose/publish split directly. That matters because the agent reads
-# attacker-influenceable input every run (the RSS sources and the Bluesky search
-# in 2A): stripping the tokens turns "the agent has no code path to post" into
-# "the agent has no credential to post with". REPLICATE_API_TOKEN deliberately
-# stays: image generation genuinely needs it, so that key carries a spend cap.
+# Neither the agent nor anything it runs through mise is given the posting and
+# upload keys, which only with_land_keys loads. That matters because the agent
+# reads attacker-influenceable input every run (the RSS sources and the Bluesky
+# search in 2A). `env -u` covers a run started by hand from a shell that has
+# them. None of this is a sandbox: the agent runs as Ben, who can load any key.
+# REPLICATE_API_TOKEN deliberately stays: image generation genuinely needs it,
+# so that key carries a spend cap.
 run_agent() {
   local worktree="$1" model="$2"
   local started
@@ -797,7 +807,8 @@ run_agent() {
     GIT_AUTHOR_EMAIL="$AGENT_EMAIL" \
     SLOPU_PUBLIC_ONLY=1 \
     SLOPU_PUBLISHED_AT="$PUBLISHED_AT" \
-    env -u SLOPU_TOKEN \
+    env -u MISE_ENV \
+        -u SLOPU_TOKEN \
         -u SLOPU_LINKEDIN_WEBHOOK \
         -u SLOPU_LINKEDIN_WEBHOOK_KEY \
         -u SLOPU_S3_ACCESS_KEY_ID \
@@ -807,8 +818,6 @@ run_agent() {
         -u SLOPU_IMG_BUCKET \
         -u SLOPU_IMG_ACCESS_KEY_ID \
         -u SLOPU_IMG_SECRET_ACCESS_KEY \
-        -u SLOPU_IMG_ADMIN_ACCESS_KEY_ID \
-        -u SLOPU_IMG_ADMIN_SECRET_ACCESS_KEY \
     "$AGENT_RUN" \
       --profile "$AGENT_PROFILE" \
       --model "$model" \

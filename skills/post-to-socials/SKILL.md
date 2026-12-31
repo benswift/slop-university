@@ -219,8 +219,7 @@ whole deliverable, and the wrapper takes it from here. Then exit.
 
 ## Credentials
 
-The agent side needs no credentials and has none: the wrapper strips the posting
-tokens (and the bucket keys) with `env -u` before invoking the agent, so an agent
-talked into posting by something it read in a feed has nothing to post with. The
-posters' docstrings (`ops/post-to-bluesky.py`, `ops/post-to-linkedin.py`) name
-the variables they read.
+The agent side needs no credentials and is given none: mise loads the posting
+tokens and the bucket keys only for the lander's own commands
+(`mise.land.toml`). The posters' docstrings (`ops/post-to-bluesky.py`,
+`ops/post-to-linkedin.py`) name the variables they read.

@@ -1,0 +1,9 @@
+# The keys that upload to the buckets and post as the University. mise loads
+# this file only with MISE_ENV=land, which ops/publish-lib.sh sets for the
+# commands that need them (with_land_keys), so no agent has them. By hand:
+#   MISE_ENV=land mise exec -- ops/bucket-sync.py upload FILE
+
+[env]
+_.file = [
+  { path = "~/.dotfiles/private/secrets/slop-university.env.json", redact = true },
+]

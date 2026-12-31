@@ -22,6 +22,9 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # must not depend on the network, and fail-closed means "not due" anyway.
 export SLOPU_ASSESS_NO_NETWORK=1
 FIXTURE="$(mktemp -d -t slopu-selftest-XXXXXX)"
+# mise won't load a config file in a new folder until it's trusted, and without
+# it the uv shim fails.
+export MISE_TRUSTED_CONFIG_PATHS="$FIXTURE"
 KEEP=0
 [ "${1:-}" = "--keep" ] && KEEP=1
 
@@ -76,6 +79,7 @@ for f in ops/publish-lib.sh ops/publish-generate.sh ops/publish-land.sh \
          ops/topic-neighbours.py ops/verify-site.sh \
          ops/post-to-bluesky.py ops/post-to-linkedin.py \
          ops/sync-atproto.py website/src/lib/atproto.json \
+         mise.toml mise.land.toml \
          canon/axes.yml canon/burnt-shapes.yml skills/publish/SKILL.md \
          skills/from-preset/presets/*.md; do
   mkdir -p "$(dirname "${REPO}/${f}")"
@@ -240,12 +244,14 @@ git add video/scripts/slop-explainer-stray-000000.md
 git commit -qm "publish: news — a run that wandered into video/"
 AGENT
 
-# Stages a LinkedIn post and commits nothing (a 2G tick), and records whether
-# the posting credentials reached it.
+# Stages a LinkedIn post and commits nothing (a 2G tick), and records how many
+# posting and upload keys it has, itself and through mise.
 cat > "${FIXTURE}/agent-socials" <<'AGENT'
 #!/usr/bin/env bash
 set -euo pipefail
-env | grep -c '^SLOPU_LINKEDIN_WEBHOOK' > data/agent-saw-linkedin-creds || true
+KEYS='^SLOPU_(TOKEN|LINKEDIN_WEBHOOK|S3_|IMG_)'
+env | grep -cE "$KEYS" > data/agent-land-keys || true
+{ mise exec -- env || echo SLOPU_TOKEN=mise-failed; } | grep -cE "$KEYS" > data/agent-land-keys-via-mise || true
 printf '%s' '{"text":"Staged by the self-test.","link":"https://slop.university","subject":"institution"}' \
   > data/pending-linkedin-post.json
 AGENT
@@ -651,7 +657,11 @@ requests() { cat "${FIXTURE}/stub-requests.jsonl" 2>/dev/null | wc -l | tr -d ' 
 staged() { [ -f "${REPO}/data/$1" ] && echo staged || echo cleared; }
 
 check "a generator that only stages a post hands it to the lander" staged-post "$(gen 1 socials)"
-check "...and the agent never saw the LinkedIn credentials" 0 "$(cat "${REPO}/data/agent-saw-linkedin-creds")"
+check "...and the agent never had the posting or upload keys" 0 "$(cat "${REPO}/data/agent-land-keys")"
+check "...nor got them through mise" 0 "$(cat "${REPO}/data/agent-land-keys-via-mise")"
+check "...while the commands that post and upload do get them" yes \
+  "$( ( PROJECT_DIR="$REPO_ROOT" LOG_FILE=/dev/null; source "${REPO_ROOT}/ops/publish-lib.sh"
+        with_land_keys sh -c '[ -n "$SLOPU_TOKEN" ] && [ -n "$SLOPU_S3_SECRET_ACCESS_KEY" ] && echo yes || echo no' ) )"
 rm -f "${REPO}/data/pending-linkedin-post.json"
 
 printf '%s' '{"text":"Bluesky copy."}' > "${REPO}/data/pending-post.json"

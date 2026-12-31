@@ -301,7 +301,8 @@ class Pds:
         password = os.environ.get("SLOPU_TOKEN")
         if not password:
             raise SystemExit(
-                "SLOPU_TOKEN must be set (the @slop.university app password)"
+                "SLOPU_TOKEN must be set (the @slop.university app password;"
+                " run under `MISE_ENV=land mise exec --`)"
             )
         resp = httpx2.post(
             f"{DEFAULT_PDS}/xrpc/com.atproto.server.createSession",

@@ -90,7 +90,10 @@ def reject(msg: str):
 def get_session() -> dict:
     password = os.environ.get("SLOPU_TOKEN")
     if not password:
-        fail("SLOPU_TOKEN must be set (the @slop.university Bluesky app password)")
+        fail(
+            "SLOPU_TOKEN must be set (the @slop.university Bluesky app password;"
+            " run under `MISE_ENV=land mise exec --`)"
+        )
     resp = httpx2.post(
         f"{DEFAULT_PDS}/xrpc/com.atproto.server.createSession",
         json={"identifier": BSKY_HANDLE, "password": password},
